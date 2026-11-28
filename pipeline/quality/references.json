@@ -1,0 +1,40 @@
+{
+ "would-you-rather": {
+  "id": "wyr01",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 3,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.83
+ },
+ "marble-race": {
+  "id": "race01",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 3,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.83
+ },
+ "petty-court": {
+  "id": "ep02",
+  "scores": {
+   "hook": 3,
+   "pacing": 3,
+   "captions": 3,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.5,
+  "legacy_baseline": true,
+  "must_fix": "New episodes must beat this: hook text inside frame at t=0, <=20s (cut to ~5 beats), keep crowd + witness surprise."
+ }
+}

@@ -15,6 +15,13 @@ Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
 
+## Quality gate (mandatory for EVERY video, every series — no human review)
+1. **Idea bank** before writing: `python pipeline/quality/ideas.py check --series S --topic "..." --hook "..." --opening "..."`. BLOCKED -> pick another idea. After posting: `ideas.py add ... --id ID`.
+2. Render, then `kit.loudnorm()` (~-14 LUFS; formats do it automatically).
+3. **Auto QC**: `python pipeline/quality/qc.py VIDEO --series S` — any hard fail = not posted.
+4. **Rubric**: Read the contact sheet + `pipeline/quality/refs/<series>.png`, score with `pipeline/quality/rubric.md`, record with `score.py` (pass bar: all >=3, avg >=3.8, hook not below reference). Fail -> fix + re-render (max 2), else use another format for the slot and say so in the report.
+5. Better than the reference -> it becomes the new reference automatically. A brand-new series' first passing episode becomes its reference.
+
 ## 2. Produce videos for the next open slots (Petty Court steps below; other formats: write a spec JSON, run the generator, QC stills)
 Slots (Asia/Jerusalem): 23:00 and 03:00 (next day). Check `state.json` "scheduled" and Metricool `getScheduledPosts` so no slot is double-booked.
 

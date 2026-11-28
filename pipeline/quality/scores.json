@@ -1,0 +1,50 @@
+[
+ {
+  "id": "wyr01",
+  "series": "would-you-rather",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 3,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.83,
+  "passed": true,
+  "note": "first episode; sound is VO + beeps only, could use a music bed",
+  "at": "2026-11-28T13:54"
+ },
+ {
+  "id": "race01",
+  "series": "marble-race",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 3,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.83,
+  "passed": true,
+  "note": "first race; sparse SFX, add music bed + closer finish next time",
+  "at": "2026-11-28T13:54"
+ },
+ {
+  "id": "ep02",
+  "series": "petty-court",
+  "scores": {
+   "hook": 3,
+   "pacing": 3,
+   "captions": 3,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.5,
+  "passed": false,
+  "note": "legacy baseline: frame-0 hook text overflows edges, 30s too long. Kept as published but below bar.",
+  "at": "2026-11-28T13:54"
+ }
+]

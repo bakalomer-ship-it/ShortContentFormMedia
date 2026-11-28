@@ -62,3 +62,13 @@ def encode(frame_fn, nframes, audio, out):
     for i in range(nframes):
         p.stdin.write(frame_fn(i).convert("RGB").tobytes())
     p.stdin.close(); p.wait(); os.remove(out + '.wav')
+
+def loudnorm(path, target=-14.0):
+    """Normalize integrated loudness to ~-14 LUFS (Shorts standard) in place. Call after encode()."""
+    import re, shutil
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    I = [float(l.split()[1]) for l in m.splitlines() if l.strip().startswith('I:')][-1]
+    tmp = path + '.norm.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-c:v', 'copy', '-af', f'volume={target - I:.2f}dB,alimiter=limit=0.89:level=false',
+                    '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp], check=True)
+    shutil.move(tmp, path); return I

@@ -119,5 +119,5 @@ def frame(f):
     if f < 4: img = Image.blend(img, Image.new("RGB", (W, H), "white"), .6 * (1 - f / 4))
     return img
 for st in STILLS: frame(min(NF - 1, int(st * FPS))).save(f"still_{st}.png")
-encode(frame, NF, audio[:int(NF / FPS * SR)], OUT); print("done", OUT, "winner", R[win][1], "dur", round(NF / FPS, 1))
+encode(frame, NF, audio[:int(NF / FPS * SR)], OUT); loudnorm(OUT); print("done", OUT, "winner", R[win][1], "dur", round(NF / FPS, 1))
 json.dump({"winner": R[win][1], "seed": sd, "duration": NF / FPS}, open(OUT + '.json', 'w'))
