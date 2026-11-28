@@ -35,6 +35,6 @@
   },
   "avg": 3.5,
   "legacy_baseline": true,
-  "must_fix": "New episodes must beat this: hook text inside frame at t=0, <=20s (cut to ~5 beats), keep crowd + witness surprise."
+  "must_fix": "New episodes must beat this: hook text inside frame at t=0, <=20s (cut to ~5 beats), keep crowd + witness surprise. Open directly on the crime/verdict moment (ep1 stayed-to-watch was only 24%)."
  }
 }

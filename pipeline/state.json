@@ -23,7 +23,8 @@
     "alarm clock (ep4)",
     "fridge/pizza (ep5)"
    ],
-   "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats)."
+   "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats).",
+   "hook_fix": "Open directly on the crime or verdict moment (e.g. the sock alone in the dryer / gavel slam 'GUILTY?'), not the case card. ep1 kept only 24% of viewers."
   }
  },
  "scheduled": [
@@ -123,5 +124,17 @@
    "character comedy duo (two recurring characters, e.g. talking pet + owner) built with script -> character -> storyboard -> animate -> captions"
   ]
  },
- "open_slots_note": "Open as of 2026-11-28: 2026-11-30 03:00, 2026-11-30 23:00, 2026-12-02 03:00, 2026-12-02 23:00, then everything from 2026-12-03 23:00."
+ "open_slots_note": "Open as of 2026-11-28: 2026-11-30 03:00, 2026-11-30 23:00, 2026-12-02 03:00, 2026-12-02 23:00, then everything from 2026-12-03 23:00.",
+ "kpi": {
+  "main": "Stayed-to-watch % (YouTube Studio 'Shown in feed -> chose to view'). <35% = fix the hook; 45%+ = promising. Secondary: avg % viewed, views, comments, shares.",
+  "baselines": {
+   "petty-court ep1": "505 views in 80 min, 24.1% stayed, ~5s avg of 28s (hook too weak)",
+   "best past short": "45.6% stayed, 1,412 views"
+  },
+  "data_sources": [
+   "Metricool per-video YouTube metrics (YTVV*/YTVP*) came back EMPTY on 2026-11-28; only channel-level daily views (YTEV02) work. Retry each run (may fill once Metricool syncs posts it published).",
+   "Instagram per-reel metrics via Metricool (network instagram, connector reels).",
+   "Fallback for per-video YouTube + stayed-to-watch: YouTube Studio via the built-in browser on Omer's computer, if the device/browser tools are reachable in the run. If not reachable, report channel-level numbers and say per-video data was not available."
+  ]
+ }
 }
