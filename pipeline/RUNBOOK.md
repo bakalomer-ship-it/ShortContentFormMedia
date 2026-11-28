@@ -18,6 +18,8 @@ Every run, if fewer than ~8 formats are live, build one new format generator fro
 ## Week plan
 Follow state.json `week_plan` (category x format x visual style per slot). Categories: humor, explainer (incl. Claude/AI), history, engagement. Visual styles from `styles` (Blender Cycles CPU works for 3D; Eevee does not). Build 2+ new formats per run when the next 48h needs them. After the week, the Friday report compares categories, formats and styles.
 
+**Browser hygiene:** when using the built-in browser on Omer's computer (YouTube Studio, watching references), pause media and close every tab you opened before finishing.
+
 ## Celebrity commentary guardrails (format "celebrity-commentary")
 Only real events from the last 7 days, verified via WebSearch in 2+ reliable sources (links saved in the spec). Opinion framing, no invented quotes/facts. NO likeness of real people (no photos, AI faces, caricatures, voice clones). No copyrighted clips/logos/music. Critique the action, never the person; skip legal/health/tragedy topics.
 
