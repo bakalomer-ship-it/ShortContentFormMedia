@@ -22,7 +22,7 @@ d = tts(S.get("outro_vo", "Comment your answers. A or B, for each one."), 'vo_wy
 segs.append(dict(k='out', t0=t, t1=t + d + 1.2, wav='vo_wyr/out.wav')); TOTAL = segs[-1]['t1']
 NF = int(math.ceil(TOTAL * FPS)); print("total", round(TOTAL, 1))
 audio = np.zeros(int((TOTAL + 1) * SR), np.float32)
-mix_place(audio, tone(55, .6, .5, 5) + tone(110, .6, .25, 7), 0)  # bass hit at frame 0
+mix_place(audio, tone(55, .6, .5, 5), 0); mix_place(audio, tone(110, .6, .25, 7), 0)  # bass hit
 import soundfile as sf
 for s in segs:
     if 'wav' in s: mix_place(audio, sf.read(s['wav'])[0].astype(np.float32) * 0.95, s['t0'])
