@@ -31,47 +31,42 @@
   {
    "id": "would-you-rather/wyr01",
    "when": "2026-11-28T23:00",
-   "uuid": "-6601052195393156076",
-   "metricool_id": "445450311"
+   "uuid": "-6601052195393156076"
   },
   {
    "id": "marble-race/race01",
    "when": "2026-11-29T03:00",
-   "uuid": "2381653422768865632",
-   "metricool_id": "445450320"
+   "uuid": "2381653422768865632"
   },
   {
    "id": "petty-court/ep02",
    "when": "2026-11-29T23:00",
-   "uuid": "4242404754206378538",
-   "metricool_id": "445450334"
-  },
-  {
-   "id": "petty-court/ep03",
-   "when": "2026-12-01T03:00",
-   "uuid": "-5884640275015645892",
-   "metricool_id": "445450341"
-  },
-  {
-   "id": "petty-court/ep04",
-   "when": "2026-12-01T23:00",
-   "uuid": "-6813555624282994174",
-   "metricool_id": "445450351"
+   "uuid": "4242404754206378538"
   },
   {
    "id": "petty-court/ep05",
-   "when": "2026-12-03T03:00",
-   "uuid": "-3191701288534261215",
-   "metricool_id": "445450360"
+   "when": "2026-12-04T23:00",
+   "uuid": "-3191701288534261215"
+  },
+  {
+   "id": "petty-court/ep03",
+   "when": "2026-12-06T23:00",
+   "uuid": "-5884640275015645892"
+  },
+  {
+   "id": "petty-court/ep04",
+   "when": "2026-12-07T23:00",
+   "uuid": "-6813555624282994174"
   }
  ],
  "strategy": {
   "mode": "format experiment (Omer, 2026-11-28): test as many content types as possible for the next few weeks, then double down on winners. Quantity over quality, but quality must not erode over time.",
   "hook_rule": "Every video must open with something explosive in the FIRST SECOND: content already on screen at frame 0, big shaking banner, flash + bass hit, no title cards or fade-ins.",
   "rules": [
-   "2 videos/day, always 2 DIFFERENT formats; max 1 per format per day.",
-   "Rotate formats across the two slots so slot and format are not confounded.",
-   "Build one new format generator every 1-2 days until ~8 formats are live; retire the weakest after 2 weeks of data."
+   "2 posts/day, 2 different formats AND ideally different categories per day.",
+   "Follow week_plan; Petty Court max 1-2 per week.",
+   "Build as many new formats as needed to fill the next 48h of week_plan (2+ per run), quality gate still mandatory.",
+   "Each new video also varies the visual STYLE (styles list) - anti-template."
   ],
   "shorts_rules": [
    "Target <=20s (hard max 30s).",
@@ -88,7 +83,8 @@
    "Packaging: curiosity-gap title (no hashtags) + SEO description (keywords in first line, ~3 hashtags at end).",
    "ALWAYS set youtubeData.isAiGeneratedContent=true and instagramData.isAiGenerated=true (Omer's rule)."
   ],
-  "anti_template_rule": "YouTube can demonetize repetitive template channels. Within a format, vary every episode: different visual theme/colors, characters, script structure, voice, music/sfx, hook style. Never reuse the same intro or layout twice in a row. Mix formats every day."
+  "anti_template_rule": "YouTube can demonetize repetitive template channels. Within a format, vary every episode: different visual theme/colors, characters, script structure, voice, music/sfx, hook style. Never reuse the same intro or layout twice in a row. Mix formats every day.",
+  "categories": "Omer 2026-11-28: compare 3 CATEGORIES (humor, explainer incl. explaining Claude/AI, history) plus engagement games, each with several formats. Past best: history fact (da Vinci) 46% stayed."
  },
  "formats": {
   "petty-court": {
@@ -124,7 +120,7 @@
    "character comedy duo (two recurring characters, e.g. talking pet + owner) built with script -> character -> storyboard -> animate -> captions"
   ]
  },
- "open_slots_note": "Open as of 2026-11-28: 2026-11-30 03:00, 2026-11-30 23:00, 2026-12-02 03:00, 2026-12-02 23:00, then everything from 2026-12-03 23:00.",
+ "open_slots_note": "See week_plan; every 'to build' slot must be filled by the daily run (build 2+ formats per run if needed).",
  "kpi": {
   "main": "Stayed-to-watch % (YouTube Studio 'Shown in feed -> chose to view'). <35% = fix the hook; 45%+ = promising. Secondary: avg % viewed, views, comments, shares.",
   "baselines": {
@@ -136,5 +132,121 @@
    "Instagram per-reel metrics via Metricool (network instagram, connector reels).",
    "Fallback for per-video YouTube + stayed-to-watch: YouTube Studio via the built-in browser on Omer's computer, if the device/browser tools are reachable in the run. If not reachable, report channel-level numbers and say per-video data was not available."
   ]
- }
+ },
+ "styles": {
+  "source": "Omer's reference Short (10 animation styles): Pixel Art, Watercolor, Chalkboard, Comic Book, PS2 3D, Flat Vector, Shadow Puppet, 3D CGI, Lego Style, Clay 3D",
+  "how": {
+   "pixel-art": "PIL low-res canvas + nearest upscale",
+   "watercolor": "PIL soft shapes + paper texture + edge bleed filters",
+   "chalkboard": "dark green board, chalk-texture strokes, hand-drawn reveal",
+   "comic-book": "panels, halftone dots, thick ink lines, speech bubbles, POW text",
+   "flat-vector": "current PIL style",
+   "shadow-puppet": "black silhouettes on warm backlit cloth",
+   "ps2-3d": "Blender Cycles CPU, low-poly, low-res textures, upscale nearest",
+   "3d-cgi": "Blender Cycles CPU, smooth shading",
+   "lego": "Blender, bricks from primitives with studs",
+   "clay-3d": "Blender, soft subsurf blobs, matte clay material, fingerprint noise"
+  },
+  "blender": "pip install bpy works (Blender 5.3). Eevee FAILS (no GPU). Use Cycles CPU: ~4s/frame at 540x960 16 samples simple scene -> render 12-15fps at 540x960 and upscale, or keep 3D scenes simple. No paid tool needed; AI-video tools (Kling/Veo/Runway) would need a paid account Omer does not have connected."
+ },
+ "week_plan": [
+  {
+   "slot": "2026-11-28 23:00",
+   "cat": "engagement",
+   "format": "would-you-rather",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-11-29 03:00",
+   "cat": "engagement",
+   "format": "marble-race",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-11-29 23:00",
+   "cat": "humor",
+   "format": "petty-court ep02",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-11-30 03:00",
+   "cat": "history",
+   "format": "one crazy history fact (curiosity explainer)",
+   "style": "chalkboard",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-11-30 23:00",
+   "cat": "explainer",
+   "format": "Claude/AI explained (e.g. 'Claude made this whole video. Here's how.')",
+   "style": "pixel-art",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-01 03:00",
+   "cat": "humor",
+   "format": "text-message story (original chat UI)",
+   "style": "flat UI",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-01 23:00",
+   "cat": "history",
+   "format": "Actually Happened (other thread) if ready, else shadow-puppet legend/true story",
+   "style": "cartoon 3D / shadow-puppet",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-02 03:00",
+   "cat": "explainer",
+   "format": "science 'why?' question (e.g. why we forget dreams) - facts verified",
+   "style": "comic-book",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-02 23:00",
+   "cat": "humor",
+   "format": "character comedy duo (recurring pair)",
+   "style": "clay-3d (Blender)",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-03 03:00",
+   "cat": "history",
+   "format": "ranking / tier list (e.g. worst jobs in history)",
+   "style": "pixel-art or watercolor",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-03 23:00",
+   "cat": "explainer",
+   "format": "AI/Claude tool tip or 'what if' explainer",
+   "style": "ps2-3d or lego (Blender)",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-04 03:00",
+   "cat": "humor",
+   "format": "emoji quiz or micro-drama Part 1",
+   "style": "watercolor or comic-book",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-04 23:00",
+   "cat": "humor",
+   "format": "petty-court ep05",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-12-05 03:00",
+   "cat": "history",
+   "format": "history myth vs truth",
+   "style": "shadow-puppet or 3d-cgi",
+   "status": "to build"
+  }
+ ]
 }

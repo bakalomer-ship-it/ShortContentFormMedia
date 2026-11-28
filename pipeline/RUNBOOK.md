@@ -15,6 +15,9 @@ Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
 
+## Week plan
+Follow state.json `week_plan` (category x format x visual style per slot). Categories: humor, explainer (incl. Claude/AI), history, engagement. Visual styles from `styles` (Blender Cycles CPU works for 3D; Eevee does not). Build 2+ new formats per run when the next 48h needs them. After the week, the Friday report compares categories, formats and styles.
+
 ## Quality gate (mandatory for EVERY video, every series — no human review)
 1. **Idea bank** before writing: `python pipeline/quality/ideas.py check --series S --topic "..." --hook "..." --opening "..."`. BLOCKED -> pick another idea. After posting: `ideas.py add ... --id ID`.
 2. Render, then `kit.loudnorm()` (~-14 LUFS; formats do it automatically).
