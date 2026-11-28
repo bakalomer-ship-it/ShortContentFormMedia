@@ -1,18 +1,104 @@
 {
-  "metricool": {"blogId": "7388276", "timezone": "Asia/Jerusalem", "networks": ["youtube", "instagram"]},
-  "slots_israel_time": ["14:30", "19:00", "23:00", "03:00"],
-  "slots_note": "US-focused: 7:30 AM / 12:00 PM / 4:00 PM / 8:00 PM US Eastern. 03:00 belongs to the previous Israel day's batch.",
-  "series": {
-    "petty-court": {
-      "next_episode": 6,
-      "running_gag": "Sock escaped (ep5). Continue the sock saga in each ending line / custody card.",
-      "cases_done": ["sock (ep1)", "phone charger (ep2)", "wi-fi router (ep3)", "alarm clock (ep4)", "fridge/pizza (ep5)"]
-    }
-  },
-  "scheduled": [
-    {"id": "petty-court/ep02", "when": "2026-11-28T19:00", "uuid": "4242404754206378538"},
-    {"id": "petty-court/ep03", "when": "2026-11-28T23:00", "uuid": "-5884640275015645892"},
-    {"id": "petty-court/ep04", "when": "2026-11-29T03:00", "uuid": "-6813555624282994174"},
-    {"id": "petty-court/ep05", "when": "2026-11-29T14:30", "uuid": "-3191701288534261215"}
+ "metricool": {
+  "blogId": "7388276",
+  "timezone": "Asia/Jerusalem",
+  "networks": [
+   "youtube",
+   "instagram"
   ]
+ },
+ "slots_israel_time": [
+  "14:30",
+  "19:00",
+  "23:00",
+  "03:00"
+ ],
+ "slots_note": "US-focused: 7:30 AM / 12:00 PM / 4:00 PM / 8:00 PM US Eastern. 03:00 belongs to the previous Israel day's batch.",
+ "series": {
+  "petty-court": {
+   "next_episode": 6,
+   "running_gag": "Sock escaped (ep5). Continue the sock saga in each ending line / custody card.",
+   "cases_done": [
+    "sock (ep1)",
+    "phone charger (ep2)",
+    "wi-fi router (ep3)",
+    "alarm clock (ep4)",
+    "fridge/pizza (ep5)"
+   ]
+  }
+ },
+ "scheduled": [
+  {
+   "id": "petty-court/ep02",
+   "when": "2026-11-28T19:00",
+   "uuid": "4242404754206378538"
+  },
+  {
+   "id": "would-you-rather/wyr01",
+   "when": "2026-11-28T23:00",
+   "uuid": "-6601052195393156076"
+  },
+  {
+   "id": "marble-race/race01",
+   "when": "2026-11-29T03:00",
+   "uuid": "2381653422768865632"
+  },
+  {
+   "id": "petty-court/ep03",
+   "when": "2026-11-29T19:00",
+   "uuid": "-5884640275015645892"
+  },
+  {
+   "id": "petty-court/ep04",
+   "when": "2026-11-30T23:00",
+   "uuid": "-6813555624282994174"
+  },
+  {
+   "id": "petty-court/ep05",
+   "when": "2026-12-01T14:30",
+   "uuid": "-3191701288534261215"
+  }
+ ],
+ "strategy": {
+  "mode": "format experiment (Omer, 2026-11-28): test as many content types as possible for the next few weeks, then double down on winners. Quantity over quality, but quality must not erode over time.",
+  "hook_rule": "Every video must open with something explosive in the FIRST SECOND: content already on screen at frame 0, big shaking banner, flash + bass hit, no title cards or fade-ins.",
+  "rules": [
+   "Max 1 video per format per day (Petty Court included).",
+   "Rotate formats across slots so slot and format are not confounded.",
+   "Each day: 4 videos = 4 different formats.",
+   "Build one new format generator every 1-2 days until ~8 formats are live; retire the weakest after 2 weeks of data."
+  ]
+ },
+ "formats": {
+  "petty-court": {
+   "status": "live",
+   "generator": "pipeline/petty-court/",
+   "media": "media/petty-court/",
+   "next": 6
+  },
+  "would-you-rather": {
+   "status": "live",
+   "generator": "pipeline/formats/wyr/wyr.py spec.json out.mp4",
+   "media": "media/would-you-rather/",
+   "next": 2
+  },
+  "marble-race": {
+   "status": "live",
+   "generator": "pipeline/formats/marble/race.py spec.json out.mp4 (themes: snacks, countries, animals, school subjects, etc.)",
+   "media": "media/marble-race/",
+   "next": 2
+  },
+  "actually-happened": {
+   "status": "built by another thread (crazy true stories, cartoon 3D style). Use mp4s it drops in media/actually-happened*/ (check repo), do not regenerate.",
+   "media": "media/<series>/"
+  },
+  "ideas-to-build": [
+   "3 facts that sound fake but are true (kinetic text + TTS; facts must be verified real)",
+   "fake text-message story (generic chat UI, original story)",
+   "emoji quiz: guess the word/phrase in 3 seconds",
+   "tier list / ranking (rank teen-life things)",
+   "satisfying physics sim (balls/escape-the-circle) with a question to comment on"
+  ]
+ },
+ "open_slots_note": "Open as of 2026-11-28: 2026-11-29 14:30, 23:00; 2026-11-30 03:00, 14:30, 19:00; ..."
 }

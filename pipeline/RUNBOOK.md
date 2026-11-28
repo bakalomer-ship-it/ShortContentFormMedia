@@ -7,7 +7,12 @@ Runs once a day ~10:45 Israel time. Owner approved fully autonomous posting (202
 cd pipeline/petty-court && ./setup.sh      # pip deps + Kokoro TTS models from GitHub releases (~350MB)
 ```
 
-## 2. Produce 4 episodes for the next 4 open slots
+## Strategy (read state.json "strategy" first)
+Format experiment: 4 videos/day, each a DIFFERENT format, max 1 per format per day. Rotate which format gets which slot.
+**HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
+Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
+
+## 2. Produce videos for the next open slots (Petty Court steps below; other formats: write a spec JSON, run the generator, QC stills)
 Slots (Asia/Jerusalem): 19:00, 23:00, 03:00 (next day), 14:30 (next day). Check `state.json` "scheduled" and Metricool `getScheduledPosts` so no slot is double-booked.
 
 For each new episode N (`state.json` next_episode):
