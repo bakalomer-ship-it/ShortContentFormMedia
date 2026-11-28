@@ -30,32 +30,38 @@
   {
    "id": "would-you-rather/wyr01",
    "when": "2026-11-28T23:00",
-   "uuid": "-6601052195393156076"
+   "uuid": "-6601052195393156076",
+   "metricool_id": "445450311"
   },
   {
    "id": "marble-race/race01",
    "when": "2026-11-29T03:00",
-   "uuid": "2381653422768865632"
+   "uuid": "2381653422768865632",
+   "metricool_id": "445450320"
   },
   {
    "id": "petty-court/ep02",
    "when": "2026-11-29T23:00",
-   "uuid": "4242404754206378538"
+   "uuid": "4242404754206378538",
+   "metricool_id": "445450334"
   },
   {
    "id": "petty-court/ep03",
    "when": "2026-12-01T03:00",
-   "uuid": "-5884640275015645892"
+   "uuid": "-5884640275015645892",
+   "metricool_id": "445450341"
   },
   {
    "id": "petty-court/ep04",
    "when": "2026-12-01T23:00",
-   "uuid": "-6813555624282994174"
+   "uuid": "-6813555624282994174",
+   "metricool_id": "445450351"
   },
   {
    "id": "petty-court/ep05",
    "when": "2026-12-03T03:00",
-   "uuid": "-3191701288534261215"
+   "uuid": "-3191701288534261215",
+   "metricool_id": "445450360"
   }
  ],
  "strategy": {
@@ -73,6 +79,13 @@
    "Description: exactly ~3 hashtags at the end (#shorts + 2 niche).",
    "Tags: 3-4 post-specific + 3-4 niche + 3-4 broad (viral, shorts, for you).",
    "If a Short is under 100 views after 2 days: propose to Omer delete + retitle + re-upload on another day (ask first, do not delete live videos without OK)."
+  ],
+  "content_rules": [
+   "Pick a search-friendly topic with built-in curiosity (things people actually search: 'would you rather hard', 'which wins', 'weird facts').",
+   "Hook = a curiosity-gap opening LINE (spoken + on screen) in the first 1-2s, not just visual noise.",
+   "Scripts: never one-shot. Write at least 3 drafts of hook + script, critique each, keep the best. Log the chosen hook in the spec JSON.",
+   "Packaging: curiosity-gap title (no hashtags) + SEO description (keywords in first line, ~3 hashtags at end).",
+   "ALWAYS set youtubeData.isAiGeneratedContent=true and instagramData.isAiGenerated=true (Omer's rule)."
   ]
  },
  "formats": {

@@ -9,6 +9,7 @@ cd pipeline/petty-court && ./setup.sh      # pip deps + Kokoro TTS models from G
 
 ## Strategy (read state.json "strategy" first)
 Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max 1 per format per day. Rotate which format gets which slot.
+**Content rules** (state.json strategy.content_rules): curiosity topics, curiosity-gap hook line, 3+ drafts per script (never one-shot), curiosity-gap titles + SEO descriptions, and ALWAYS isAiGeneratedContent=true (YouTube) + isAiGenerated=true (Instagram).
 **Shorts rules** (state.json strategy.shorts_rules): <=20s, no hashtags in titles, ~3 hashtags in description, tags 3-4 post-specific + 3-4 niche + 3-4 broad. Under 100 views after 2 days: propose delete/retitle/re-upload to Omer first.
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
@@ -24,7 +25,7 @@ For each new episode N (`state.json` next_episode):
    `python3 vo_ep.py N && python3 engine.py N epNN.mp4 3 12 20` (extra args dump stills at those seconds).
 5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Video 25-40s.
 6. Copy to `media/petty-court/epNN.mp4`, commit + push to main.
-7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, instagramData {type REEL}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
+7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, isAiGeneratedContent true, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, instagramData {type REEL, isAiGenerated true}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
 8. Metricool copies media on schedule, so after scheduling `git rm` the mp4s of already-scheduled episodes to keep the repo small.
 9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
 
