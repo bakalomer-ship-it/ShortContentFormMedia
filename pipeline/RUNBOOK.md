@@ -8,12 +8,13 @@ cd pipeline/petty-court && ./setup.sh      # pip deps + Kokoro TTS models from G
 ```
 
 ## Strategy (read state.json "strategy" first)
-Format experiment: 4 videos/day, each a DIFFERENT format, max 1 per format per day. Rotate which format gets which slot.
+Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max 1 per format per day. Rotate which format gets which slot.
+**Shorts rules** (state.json strategy.shorts_rules): <=20s, no hashtags in titles, ~3 hashtags in description, tags 3-4 post-specific + 3-4 niche + 3-4 broad. Under 100 views after 2 days: propose delete/retitle/re-upload to Omer first.
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
 
 ## 2. Produce videos for the next open slots (Petty Court steps below; other formats: write a spec JSON, run the generator, QC stills)
-Slots (Asia/Jerusalem): 19:00, 23:00, 03:00 (next day), 14:30 (next day). Check `state.json` "scheduled" and Metricool `getScheduledPosts` so no slot is double-booked.
+Slots (Asia/Jerusalem): 23:00 and 03:00 (next day). Check `state.json` "scheduled" and Metricool `getScheduledPosts` so no slot is double-booked.
 
 For each new episode N (`state.json` next_episode):
 1. Pick a fresh teen-life case (objects vs. a petty crime: school, phones, gaming, food, siblings). Not in cases_done. Audience 13+, keep jokes clean.
@@ -23,7 +24,7 @@ For each new episode N (`state.json` next_episode):
    `python3 vo_ep.py N && python3 engine.py N epNN.mp4 3 12 20` (extra args dump stills at those seconds).
 5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Video 25-40s.
 6. Copy to `media/petty-court/epNN.mp4`, commit + push to main.
-7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, category COMEDY, title "The People vs. The X <emoji>⚖️ #PettyCourt #shorts"}, instagramData {type REEL}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
+7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, instagramData {type REEL}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
 8. Metricool copies media on schedule, so after scheduling `git rm` the mp4s of already-scheduled episodes to keep the repo small.
 9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
 

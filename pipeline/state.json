@@ -8,12 +8,10 @@
   ]
  },
  "slots_israel_time": [
-  "14:30",
-  "19:00",
   "23:00",
   "03:00"
  ],
- "slots_note": "US-focused: 7:30 AM / 12:00 PM / 4:00 PM / 8:00 PM US Eastern. 03:00 belongs to the previous Israel day's batch.",
+ "slots_note": "2/day (Omer, 2026-11-28). 23:00 = 4 PM US Eastern (after school), 03:00 = 8 PM Eastern / 5 PM Pacific. The 03:00 slot belongs to the previous Israel day's batch.",
  "series": {
   "petty-court": {
    "next_episode": 6,
@@ -24,15 +22,11 @@
     "wi-fi router (ep3)",
     "alarm clock (ep4)",
     "fridge/pizza (ep5)"
-   ]
+   ],
+   "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats)."
   }
  },
  "scheduled": [
-  {
-   "id": "petty-court/ep02",
-   "when": "2026-11-28T19:00",
-   "uuid": "4242404754206378538"
-  },
   {
    "id": "would-you-rather/wyr01",
    "when": "2026-11-28T23:00",
@@ -44,18 +38,23 @@
    "uuid": "2381653422768865632"
   },
   {
+   "id": "petty-court/ep02",
+   "when": "2026-11-29T23:00",
+   "uuid": "4242404754206378538"
+  },
+  {
    "id": "petty-court/ep03",
-   "when": "2026-11-29T19:00",
+   "when": "2026-12-01T03:00",
    "uuid": "-5884640275015645892"
   },
   {
    "id": "petty-court/ep04",
-   "when": "2026-11-30T23:00",
+   "when": "2026-12-01T23:00",
    "uuid": "-6813555624282994174"
   },
   {
    "id": "petty-court/ep05",
-   "when": "2026-12-01T14:30",
+   "when": "2026-12-03T03:00",
    "uuid": "-3191701288534261215"
   }
  ],
@@ -63,10 +62,17 @@
   "mode": "format experiment (Omer, 2026-11-28): test as many content types as possible for the next few weeks, then double down on winners. Quantity over quality, but quality must not erode over time.",
   "hook_rule": "Every video must open with something explosive in the FIRST SECOND: content already on screen at frame 0, big shaking banner, flash + bass hit, no title cards or fade-ins.",
   "rules": [
-   "Max 1 video per format per day (Petty Court included).",
-   "Rotate formats across slots so slot and format are not confounded.",
-   "Each day: 4 videos = 4 different formats.",
+   "2 videos/day, always 2 DIFFERENT formats; max 1 per format per day.",
+   "Rotate formats across the two slots so slot and format are not confounded.",
    "Build one new format generator every 1-2 days until ~8 formats are live; retire the weakest after 2 weeks of data."
+  ],
+  "shorts_rules": [
+   "Target <=20s (hard max 30s).",
+   "Hook in the first 1-2s (see hook_rule).",
+   "Title: NO hashtags; curiosity + natural keywords.",
+   "Description: exactly ~3 hashtags at the end (#shorts + 2 niche).",
+   "Tags: 3-4 post-specific + 3-4 niche + 3-4 broad (viral, shorts, for you).",
+   "If a Short is under 100 views after 2 days: propose to Omer delete + retitle + re-upload on another day (ask first, do not delete live videos without OK)."
   ]
  },
  "formats": {
@@ -100,5 +106,5 @@
    "satisfying physics sim (balls/escape-the-circle) with a question to comment on"
   ]
  },
- "open_slots_note": "Open as of 2026-11-28: 2026-11-29 14:30, 23:00; 2026-11-30 03:00, 14:30, 19:00; ..."
+ "open_slots_note": "Open as of 2026-11-28: 2026-11-30 03:00, 2026-11-30 23:00, 2026-12-02 03:00, 2026-12-02 23:00, then everything from 2026-12-03 23:00."
 }
