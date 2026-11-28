@@ -9,6 +9,7 @@ cd pipeline/petty-court && ./setup.sh      # pip deps + Kokoro TTS models from G
 
 ## Strategy (read state.json "strategy" first)
 Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max 1 per format per day. Rotate which format gets which slot.
+**Anti-template rule**: YouTube demonetizes repetitive template channels. Vary theme, colors, characters, voice, structure and hook style every episode, even within a format.
 **Content rules** (state.json strategy.content_rules): curiosity topics, curiosity-gap hook line, 3+ drafts per script (never one-shot), curiosity-gap titles + SEO descriptions, and ALWAYS isAiGeneratedContent=true (YouTube) + isAiGenerated=true (Instagram).
 **Shorts rules** (state.json strategy.shorts_rules): <=20s, no hashtags in titles, ~3 hashtags in description, tags 3-4 post-specific + 3-4 niche + 3-4 broad. Under 100 views after 2 days: propose delete/retitle/re-upload to Omer first.
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.

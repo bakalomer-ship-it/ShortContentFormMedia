@@ -86,7 +86,8 @@
    "Scripts: never one-shot. Write at least 3 drafts of hook + script, critique each, keep the best. Log the chosen hook in the spec JSON.",
    "Packaging: curiosity-gap title (no hashtags) + SEO description (keywords in first line, ~3 hashtags at end).",
    "ALWAYS set youtubeData.isAiGeneratedContent=true and instagramData.isAiGenerated=true (Omer's rule)."
-  ]
+  ],
+  "anti_template_rule": "YouTube can demonetize repetitive template channels. Within a format, vary every episode: different visual theme/colors, characters, script structure, voice, music/sfx, hook style. Never reuse the same intro or layout twice in a row. Mix formats every day."
  },
  "formats": {
   "petty-court": {
@@ -116,7 +117,10 @@
    "fake text-message story (generic chat UI, original story)",
    "emoji quiz: guess the word/phrase in 3 seconds",
    "tier list / ranking (rank teen-life things)",
-   "satisfying physics sim (balls/escape-the-circle) with a question to comment on"
+   "satisfying physics sim (balls/escape-the-circle) with a question to comment on",
+   "curiosity explainer ('why do we forget dreams?') with animated diagrams; facts verified before posting",
+   "serialized micro-drama with recurring cast (Part 1/Part 2 cliffhangers, 'in a world where...' rules)",
+   "character comedy duo (two recurring characters, e.g. talking pet + owner) built with script -> character -> storyboard -> animate -> captions"
   ]
  },
  "open_slots_note": "Open as of 2026-11-28: 2026-11-30 03:00, 2026-11-30 23:00, 2026-12-02 03:00, 2026-12-02 23:00, then everything from 2026-12-03 23:00."
