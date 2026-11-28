@@ -107,7 +107,8 @@
   },
   "actually-happened": {
    "status": "built by another thread (crazy true stories, cartoon 3D style). Use mp4s it drops in media/actually-happened*/ (check repo), do not regenerate.",
-   "media": "media/<series>/"
+   "media": "media/<series>/",
+   "note": "Ep1 Emu War has 20s + 60s A/B versions in PR #1 on this repo. Once merged, schedule 20s Tue 2026-12-01 23:00 and 60s Sat 2026-12-05 03:00 (same story, compare stayed-to-watch % and avg view duration). Both still go through qc.py (60s exempt from duration check)."
   },
   "ideas-to-build": [
    "3 facts that sound fake but are true (kinetic text + TTS; facts must be verified real)",
@@ -211,9 +212,9 @@
   {
    "slot": "2026-12-01 23:00",
    "cat": "history",
-   "format": "Actually Happened (other thread) if ready, else shadow-puppet legend/true story",
-   "style": "cartoon 3D / shadow-puppet",
-   "status": "to build"
+   "format": "actually-happened ep1 Emu War - 20s version (A/B test A)",
+   "style": "cartoon 3D",
+   "status": "waiting for PR #1 merge (other thread); if not on main by run time, fall back to shadow-puppet legend and move A/B later"
   },
   {
    "slot": "2026-12-02 03:00",
@@ -260,9 +261,9 @@
   {
    "slot": "2026-12-05 03:00",
    "cat": "history",
-   "format": "history myth vs truth",
-   "style": "shadow-puppet or 3d-cgi",
-   "status": "to build"
+   "format": "actually-happened ep1 Emu War - 60s version (A/B test B; exempt from <=30s rule for this test only)",
+   "style": "cartoon 3D",
+   "status": "waiting for PR #1 merge"
   }
  ]
 }
