@@ -27,7 +27,7 @@ For each new episode N (`state.json` next_episode):
 5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Video 25-40s.
 6. Copy to `media/petty-court/epNN.mp4`, commit + push to main.
 7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, isAiGeneratedContent true, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, instagramData {type REEL, isAiGenerated true}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
-8. Metricool copies media on schedule, so after scheduling `git rm` the mp4s of already-scheduled episodes to keep the repo small.
+8. Metricool copies media to its own storage at schedule time (verified: media URL becomes static.metricool.com). Still, to be safe, only `git rm` mp4s whose post has ACTUALLY PUBLISHED (status published in Metricool), never ones still pending.
 9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
 
 ## 3. Report
