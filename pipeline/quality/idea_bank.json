@@ -1,0 +1,58 @@
+[
+ {
+  "id": "ep01",
+  "series": "petty-court",
+  "topic": "sock lost in the dryer",
+  "hook": "A sock went into the dryer with a partner. He came out alone",
+  "opening": "courtroom, sock defendant, case card",
+  "at": "2026-11-28"
+ },
+ {
+  "id": "ep02",
+  "series": "petty-court",
+  "topic": "phone charger only charges to 12 percent",
+  "hook": "Your charger promised 100 percent. It delivered 12",
+  "opening": "courtroom case card, charger defendant",
+  "at": "2026-11-28"
+ },
+ {
+  "id": "ep03",
+  "series": "petty-court",
+  "topic": "wifi router disconnects gamer mid match",
+  "hook": "One kill away from winning then connection lost",
+  "opening": "courtroom case card, router defendant",
+  "at": "2026-11-28"
+ },
+ {
+  "id": "ep04",
+  "series": "petty-court",
+  "topic": "alarm clock rings 6:30 on school day",
+  "hook": "6:30 AM on a school day five alarms",
+  "opening": "courtroom case card, alarm defendant",
+  "at": "2026-11-28"
+ },
+ {
+  "id": "ep05",
+  "series": "petty-court",
+  "topic": "fridge and the missing last pizza slice",
+  "hook": "There was one slice of pizza last night",
+  "opening": "courtroom case card, fridge defendant",
+  "at": "2026-11-28"
+ },
+ {
+  "id": "wyr01",
+  "series": "would-you-rather",
+  "topic": "horse sized duck, whisper or shout, phone 1 percent or no wifi",
+  "hook": "You get 2 seconds. Pick one. Go",
+  "opening": "split red blue, duck vs horses, yellow banner YOU GET 2 SECONDS",
+  "at": "2026-11-28"
+ },
+ {
+  "id": "race01",
+  "series": "marble-race",
+  "topic": "snack race pizza burger taco donut fries sushi cookie hot dog",
+  "hook": "Pick your marble. Now",
+  "opening": "8 food emoji marbles at top, yellow banner PICK ONE NOW",
+  "at": "2026-11-28"
+ }
+]

@@ -75,4 +75,4 @@ def frame(i):
     d.rounded_rectangle([40, 40, 220, 120], 30, fill=(0, 0, 0)); d.text((130, 80), f"{s['q']+1}/{len(S['questions'])}", font=font(50), fill="white", anchor="mm")
     return img
 for st in STILLS: frame(int(st * FPS)).save(f"still_{st}.png")
-encode(frame, NF, audio[:int(TOTAL * SR)], OUT); print("done", OUT)
+encode(frame, NF, audio[:int(TOTAL * SR)], OUT); loudnorm(OUT); print("done", OUT)

@@ -15,6 +15,21 @@ Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
 
+## Week plan
+Follow state.json `week_plan` (category x format x visual style per slot). Categories: humor, explainer (incl. Claude/AI), history, engagement. Visual styles from `styles` (Blender Cycles CPU works for 3D; Eevee does not). Build 2+ new formats per run when the next 48h needs them. After the week, the Friday report compares categories, formats and styles.
+
+**Browser hygiene:** when using the built-in browser on Omer's computer (YouTube Studio, watching references), pause media and close every tab you opened before finishing.
+
+## Celebrity commentary guardrails (format "celebrity-commentary")
+Only real events from the last 7 days, verified via WebSearch in 2+ reliable sources (links saved in the spec). Opinion framing, no invented quotes/facts. NO likeness of real people (no photos, AI faces, caricatures, voice clones). No copyrighted clips/logos/music. Critique the action, never the person; skip legal/health/tragedy topics.
+
+## Quality gate (mandatory for EVERY video, every series — no human review)
+1. **Idea bank** before writing: `python pipeline/quality/ideas.py check --series S --topic "..." --hook "..." --opening "..."`. BLOCKED -> pick another idea. After posting: `ideas.py add ... --id ID`.
+2. Render, then `kit.loudnorm()` (~-14 LUFS; formats do it automatically).
+3. **Auto QC**: `python pipeline/quality/qc.py VIDEO --series S` — any hard fail = not posted.
+4. **Rubric**: Read the contact sheet + `pipeline/quality/refs/<series>.png`, score with `pipeline/quality/rubric.md`, record with `score.py` (pass bar: all >=3, avg >=3.8, hook not below reference). Fail -> fix + re-render (max 2), else use another format for the slot and say so in the report.
+5. Better than the reference -> it becomes the new reference automatically. A brand-new series' first passing episode becomes its reference.
+
 ## 2. Produce videos for the next open slots (Petty Court steps below; other formats: write a spec JSON, run the generator, QC stills)
 Slots (Asia/Jerusalem): 23:00 and 03:00 (next day). Check `state.json` "scheduled" and Metricool `getScheduledPosts` so no slot is double-booked.
 
@@ -31,6 +46,8 @@ For each new episode N (`state.json` next_episode):
 9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
 
 ## 3. Report
+**Main KPI: stayed-to-watch %** (<35% fix hook, 45%+ promising). See state.json "kpi" for data sources: Metricool per-video YouTube data was empty on day 1 (retry each run), Instagram reels via Metricool, YouTube Studio via the built-in browser on Omer's computer as fallback when reachable. Never invent numbers; say which data was unavailable.
+
 Pull Metricool analytics (YouTube + Instagram) for posts in the last 24h and since launch: views, likes, comments, shares, avg view %, follower change. Short daily summary in Hebrew in the project thread: top/bottom post and one change to try. On Fridays: deeper weekly report (which case types and slots win) and adjust the next week's case choices.
 
 ## Failure rule
