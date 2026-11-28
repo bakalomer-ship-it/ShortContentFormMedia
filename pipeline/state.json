@@ -118,7 +118,20 @@
    "curiosity explainer ('why do we forget dreams?') with animated diagrams; facts verified before posting",
    "serialized micro-drama with recurring cast (Part 1/Part 2 cliffhangers, 'in a world where...' rules)",
    "character comedy duo (two recurring characters, e.g. talking pet + owner) built with script -> character -> storyboard -> animate -> captions"
-  ]
+  ],
+  "celebrity-commentary": {
+   "status": "to build (Omer 2026-11-28)",
+   "what": "Weekly critique / hot take on what big names did THIS WEEK (MrBeast videos, Messi, Ronaldo, Hollywood stars, other high-interest names). Category: commentary.",
+   "guardrails": [
+    "Only real events from the past 7 days, verified with WebSearch in 2+ reliable sources; keep source links in the spec JSON.",
+    "Frame as opinion ('my take', 'hot take'), never as fact; never invent quotes, numbers or events.",
+    "NO likeness of real people: no photos, no AI faces, no caricatures, no voice clones, no deepfakes. Use text, icons, generic graphics, stats, or an original narrator character.",
+    "No copyrighted clips, thumbnails, logos or music.",
+    "Criticize what they DID (the video, the match, the movie choice), never personal attacks, appearance, family, or anything defamatory.",
+    "Avoid sensitive topics (health, legal accusations, tragedies) entirely.",
+    "AI disclosure on, like every post."
+   ]
+  }
  },
  "open_slots_note": "See week_plan; every 'to build' slot must be filled by the daily run (build 2+ formats per run if needed).",
  "kpi": {
@@ -150,6 +163,9 @@
   "blender": "pip install bpy works (Blender 5.3). Eevee FAILS (no GPU). Use Cycles CPU: ~4s/frame at 540x960 16 samples simple scene -> render 12-15fps at 540x960 and upscale, or keep 3D scenes simple. No paid tool needed; AI-video tools (Kling/Veo/Runway) would need a paid account Omer does not have connected."
  },
  "week_plan": [
+  {
+   "note": "Commentary also gets a 2nd slot early: 2026-12-01 23:00 if Actually Happened isn't ready."
+  },
   {
    "slot": "2026-11-28 23:00",
    "cat": "engagement",
@@ -229,9 +245,9 @@
   },
   {
    "slot": "2026-12-04 03:00",
-   "cat": "humor",
-   "format": "emoji quiz or micro-drama Part 1",
-   "style": "watercolor or comic-book",
+   "cat": "commentary",
+   "format": "celebrity-commentary: hot take on a big name's move this week",
+   "style": "comic-book or flat-vector, text + icons only",
    "status": "to build"
   },
   {
