@@ -1,0 +1,29 @@
+# Daily production run (Claude)
+
+Runs once a day ~10:45 Israel time. Owner approved fully autonomous posting (2026-11-28): no per-post approval.
+
+## 1. Setup (each fresh container)
+```
+cd pipeline/petty-court && ./setup.sh      # pip deps + Kokoro TTS models from GitHub releases (~350MB)
+```
+
+## 2. Produce 4 episodes for the next 4 open slots
+Slots (Asia/Jerusalem): 19:00, 23:00, 03:00 (next day), 14:30 (next day). Check `state.json` "scheduled" and Metricool `getScheduledPosts` so no slot is double-booked.
+
+For each new episode N (`state.json` next_episode):
+1. Pick a fresh teen-life case (objects vs. a petty crime: school, phones, gaming, food, siblings). Not in cases_done. Audience 13+, keep jokes clean.
+2. Add sprites for defendant, witness and exhibit to `sprites3.py` (same PIL style as existing ones).
+3. Add an `EPISODES[N]` spec to `episodes.py` (same 9-beat template: 8 lines, crowd beat at index 4, last line ends with "Court is" for the gavel). Advance the sock running gag in custody_text + last line.
+4. Render in a scratch dir with copies of the .py files:
+   `python3 vo_ep.py N && python3 engine.py N epNN.mp4 3 12 20` (extra args dump stills at those seconds).
+5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Video 25-40s.
+6. Copy to `media/petty-court/epNN.mp4`, commit + push to main.
+7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, category COMEDY, title "The People vs. The X <emoji>⚖️ #PettyCourt #shorts"}, instagramData {type REEL}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
+8. Metricool copies media on schedule, so after scheduling `git rm` the mp4s of already-scheduled episodes to keep the repo small.
+9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
+
+## 3. Report
+Pull Metricool analytics (YouTube + Instagram) for posts in the last 24h and since launch: views, likes, comments, shares, avg view %, follower change. Short daily summary in Hebrew in the project thread: top/bottom post and one change to try. On Fridays: deeper weekly report (which case types and slots win) and adjust the next week's case choices.
+
+## Failure rule
+If a render or schedule fails, still fill the slots with what works, and tell Omer clearly what failed. Never schedule a video that failed QC.
