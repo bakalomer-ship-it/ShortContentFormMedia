@@ -109,8 +109,11 @@
    "next": 2
   },
   "actually-happened": {
-   "status": "built by another thread (crazy true stories, cartoon 3D style). Use mp4s it drops in media/actually-happened*/ (check repo), do not regenerate.",
-   "media": "media/<series>/"
+   "status": "ready (ep1 rendered)",
+   "generator": "pipeline/formats/actually-happened/make.sh <ep> <script> out.mp4 (see its README; new story = scripts/<name>.json + ep/<story>.js)",
+   "media": "media/actually-happened/",
+   "next": 2,
+   "note": "Ep1 Emu War exists as a length A/B: emu-war-20s.mp4 and emu-war-60s.mp4 (Omer chose to test both). Post on different days; titles/desc/tags in media/actually-happened/PACKAGING.md."
   },
   "ideas-to-build": [
    "3 facts that sound fake but are true (kinetic text + TTS; facts must be verified real)",
