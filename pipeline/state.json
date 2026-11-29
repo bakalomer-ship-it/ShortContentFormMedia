@@ -73,6 +73,24 @@
       "metricool_id": 446110993,
       "uuid": "-4716177268762000712",
       "network": "youtube"
+    },
+    {
+      "id": "hist01",
+      "slot": "2026-11-30 03:00",
+      "uuid": "7589314241706279596",
+      "network": "youtube"
+    },
+    {
+      "id": "ai01",
+      "slot": "2026-11-30 23:00",
+      "uuid": "1475184836950508368",
+      "network": "youtube"
+    },
+    {
+      "id": "text01",
+      "slot": "2026-12-01 03:00",
+      "uuid": "-1876051222873159297",
+      "network": "youtube"
     }
   ],
   "strategy": {
@@ -151,6 +169,24 @@
         "Avoid sensitive topics (health, legal accusations, tragedies) entirely.",
         "AI disclosure on, like every post."
       ]
+    },
+    "history-fact": {
+      "generator": "pipeline/formats/chalk/chalk.py",
+      "style": "chalkboard",
+      "spec": "hist01.json",
+      "notes": "beats with chalk-drawn elements; 'until' erases; ~3.5 min render"
+    },
+    "ai-explained": {
+      "generator": "pipeline/formats/pixel/pixel.py",
+      "style": "pixel-art 8-bit",
+      "spec": "ai01.json",
+      "notes": "180x320 canvas x6; scenes hook/typing/voice/pixels/upload/vote"
+    },
+    "text-story": {
+      "generator": "pipeline/formats/textstory/textstory.py",
+      "style": "original dark chat UI",
+      "spec": "text01.json",
+      "notes": "two TTS voices; needs 'hook' banner for frame 0"
     }
   },
   "open_slots_note": "See week_plan; every 'to build' slot must be filled by the daily run (build 2+ formats per run if needed).",
@@ -191,14 +227,14 @@
       "cat": "engagement",
       "format": "would-you-rather",
       "style": "flat-vector",
-      "status": "scheduled"
+      "status": "published"
     },
     {
       "slot": "2026-11-29 03:00",
       "cat": "engagement",
       "format": "marble-race",
       "style": "flat-vector",
-      "status": "scheduled"
+      "status": "published"
     },
     {
       "slot": "2026-11-29 23:00",
@@ -212,21 +248,27 @@
       "cat": "history",
       "format": "one crazy history fact (curiosity explainer)",
       "style": "chalkboard",
-      "status": "to build"
+      "status": "scheduled",
+      "video": "history-fact hist01: Cleopatra closer to the iPhone than to the pyramids",
+      "metricool_uuid": "7589314241706279596"
     },
     {
       "slot": "2026-11-30 23:00",
       "cat": "explainer",
       "format": "Claude/AI explained (e.g. 'Claude made this whole video. Here's how.')",
       "style": "pixel-art",
-      "status": "to build"
+      "status": "scheduled",
+      "video": "ai-explained ai01: No human edited this video",
+      "metricool_uuid": "1475184836950508368"
     },
     {
       "slot": "2026-12-01 03:00",
       "cat": "humor",
       "format": "text-message story (original chat UI)",
       "style": "flat UI",
-      "status": "to build"
+      "status": "scheduled",
+      "video": "text-story text01: pizza kidnapped by seagulls",
+      "metricool_uuid": "-1876051222873159297"
     },
     {
       "slot": "2026-12-01 23:00",
@@ -285,6 +327,18 @@
       "style": "cartoon 3D",
       "status": "scheduled",
       "metricool_uuid": "-4716177268762000712"
+    }
+  ],
+  "published": [
+    {
+      "id": "wyr01",
+      "url": "https://www.youtube.com/shorts/q6LL4HstNwk",
+      "at": "2026-11-28 23:00"
+    },
+    {
+      "id": "race01",
+      "url": "https://www.youtube.com/shorts/F-ZUzkAygcc",
+      "at": "2026-11-29 03:00"
     }
   ]
 }
