@@ -10,7 +10,7 @@ cd pipeline/petty-court && ./setup.sh      # pip deps + Kokoro TTS models from G
 ## Strategy (read state.json "strategy" first)
 Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max 1 per format per day. Rotate which format gets which slot.
 **Anti-template rule**: YouTube demonetizes repetitive template channels. Vary theme, colors, characters, voice, structure and hook style every episode, even within a format.
-**Content rules** (state.json strategy.content_rules): curiosity topics, curiosity-gap hook line, 3+ drafts per script (never one-shot), curiosity-gap titles + SEO descriptions, and ALWAYS isAiGeneratedContent=true (YouTube) + isAiGenerated=true (Instagram).
+**Content rules** (state.json strategy.content_rules): curiosity topics, curiosity-gap hook line, 3+ drafts per script (never one-shot), curiosity-gap titles + SEO descriptions, and ALWAYS isAiGeneratedContent=true (YouTube).
 **Shorts rules** (state.json strategy.shorts_rules): <=20s, no hashtags in titles, ~3 hashtags in description, tags 3-4 post-specific + 3-4 niche + 3-4 broad. Never delete or re-upload published Shorts; low performers stay up as data.
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
@@ -41,7 +41,7 @@ For each new episode N (`state.json` next_episode):
    `python3 vo_ep.py N && python3 engine.py N epNN.mp4 3 12 20` (extra args dump stills at those seconds).
 5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Video 25-40s.
 6. Copy to `media/petty-court/epNN.mp4`, commit + push to main.
-7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube + instagram, youtubeData {type: short, privacy public, madeForKids false, isAiGeneratedContent true, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, instagramData {type REEL, isAiGenerated true}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
+7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube ONLY (Instagram dropped 2026-11-29), youtubeData {type: short, privacy public, madeForKids false, isAiGeneratedContent true, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
 8. Metricool copies media to its own storage at schedule time (verified: media URL becomes static.metricool.com). Still, to be safe, only `git rm` mp4s whose post has ACTUALLY PUBLISHED (status published in Metricool), never ones still pending.
 9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
 

@@ -3,9 +3,9 @@
   "blogId": "7388276",
   "timezone": "Asia/Jerusalem",
   "networks": [
-   "youtube",
-   "instagram"
-  ]
+   "youtube"
+  ],
+  "note": "Instagram DROPPED by Omer on 2026-11-29: YouTube Shorts only. Do not include instagram provider or instagramData."
  },
  "slots_israel_time": [
   "23:00",
