@@ -36,5 +36,41 @@
   "avg": 3.5,
   "legacy_baseline": true,
   "must_fix": "New episodes must beat this: hook text inside frame at t=0, <=20s (cut to ~5 beats), keep crowd + witness surprise. Open directly on the crime/verdict moment (ep1 stayed-to-watch was only 24%)."
+ },
+ "ai-explained": {
+  "id": "ai01",
+  "scores": {
+   "hook": 4,
+   "pacing": 5,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33
+ },
+ "text-story": {
+  "id": "text01",
+  "scores": {
+   "hook": 4,
+   "pacing": 5,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33
+ },
+ "history-fact": {
+  "id": "hist01",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 3,
+   "originality": 5
+  },
+  "avg": 4.0
  }
 }

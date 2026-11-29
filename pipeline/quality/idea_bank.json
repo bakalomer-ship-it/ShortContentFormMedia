@@ -62,5 +62,29 @@
   "hook": "Australia lost a war to birds",
   "opening": "soldiers with machine guns facing emus",
   "at": "2026-11-29"
+ },
+ {
+  "id": "ai01",
+  "series": "ai-explained",
+  "topic": "How an AI made this whole YouTube Short by itself",
+  "hook": "No human edited this video",
+  "opening": "pixel robot typing, then pixels assembling",
+  "at": "2026-11-29"
+ },
+ {
+  "id": "text01",
+  "series": "text-story",
+  "topic": "Pizza delivery driver texts increasingly dramatic updates",
+  "hook": "Your pizza has been kidnapped",
+  "opening": "phone chat, first text already on screen",
+  "at": "2026-11-29"
+ },
+ {
+  "id": "hist01",
+  "series": "history-fact",
+  "topic": "Cleopatra lived closer to the iPhone than to the Great Pyramid",
+  "hook": "Cleopatra is closer to the iPhone than to the pyramids",
+  "opening": "chalkboard timeline with pyramid, question mark and phone",
+  "at": "2026-11-29"
  }
 ]

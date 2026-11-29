@@ -1,0 +1,197 @@
+{
+ "id": "hist01",
+ "voice": "bm_george",
+ "speed": 1.25,
+ "drafts": [
+  "Cleopatra lived closer to the Moon landing than to the pyramids",
+  "The pyramids were ancient history to Cleopatra",
+  "Cleopatra lived closer to the iPhone than to the pyramids (chosen: most modern, most surprising)"
+ ],
+ "sources": [
+  "Great Pyramid of Giza completed c. 2560 BC (Britannica/Wikipedia)",
+  "Cleopatra VII born 69 BC, died 30 BC (Britannica)",
+  "First iPhone released 2007 (Apple)"
+ ],
+ "beats": [
+  {
+   "vo": "Cleopatra lived closer to the iPhone than to the pyramids.",
+   "draw": [
+    {
+     "type": "text",
+     "t": "Cleopatra lived closer to the iPHONE than to the PYRAMIDS",
+     "x": 540,
+     "y": 380,
+     "sz": 104,
+     "color": "y",
+     "maxw": 900
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       110,
+       1020
+      ],
+      [
+       940,
+       1020
+      ]
+     ],
+     "w": 12
+    },
+    {
+     "type": "tri",
+     "pts": [
+      [
+       60,
+       1020
+      ],
+      [
+       180,
+       790
+      ],
+      [
+       300,
+       1020
+      ]
+     ],
+     "color": "o",
+     "w": 12
+    },
+    {
+     "type": "rect",
+     "box": [
+      830,
+      780,
+      940,
+      1010
+     ],
+     "w": 12,
+     "color": "b"
+    },
+    {
+     "type": "circle",
+     "c": [
+      885,
+      980
+     ],
+     "r": 12,
+     "w": 8,
+     "color": "b"
+    },
+    {
+     "type": "text",
+     "t": "?",
+     "x": 550,
+     "y": 900,
+     "sz": 180,
+     "color": "w",
+     "until": 2
+    }
+   ],
+   "gap": 0.1
+  },
+  {
+   "vo": "The Great Pyramid? Around 2560 BC.",
+   "draw": [
+    {
+     "type": "text",
+     "t": "2560 BC",
+     "x": 180,
+     "y": 1100,
+     "sz": 72
+    }
+   ],
+   "gap": 0.1
+  },
+  {
+   "vo": "Cleopatra? 69 BC. Almost 2,500 years later.",
+   "draw": [
+    {
+     "type": "circle",
+     "c": [
+      555,
+      940
+     ],
+     "r": 60,
+     "color": "p",
+     "w": 11
+    },
+    {
+     "type": "tri",
+     "pts": [
+      [
+       495,
+       880
+      ],
+      [
+       555,
+       785
+      ],
+      [
+       615,
+       880
+      ]
+     ],
+     "color": "y",
+     "w": 11
+    },
+    {
+     "type": "text",
+     "t": "69 BC",
+     "x": 555,
+     "y": 1100,
+     "sz": 72
+    },
+    {
+     "type": "brace",
+     "x0": 180,
+     "x1": 555,
+     "y": 1210,
+     "label": "~2,500 yrs",
+     "sz": 68,
+     "color": "o"
+    }
+   ],
+   "gap": 0.1
+  },
+  {
+   "vo": "The iPhone? 2007. Just 2,000 years after her.",
+   "draw": [
+    {
+     "type": "text",
+     "t": "2007",
+     "x": 885,
+     "y": 1100,
+     "sz": 72
+    },
+    {
+     "type": "brace",
+     "x0": 555,
+     "x1": 900,
+     "y": 1360,
+     "label": "~2,000 yrs",
+     "sz": 68,
+     "color": "b"
+    }
+   ],
+   "gap": 0.1
+  },
+  {
+   "vo": "What else is older than you think? Comment it.",
+   "draw": [
+    {
+     "type": "text",
+     "t": "What else is older than you think?",
+     "x": 540,
+     "y": 1560,
+     "sz": 66,
+     "color": "y",
+     "maxw": 860
+    }
+   ],
+   "gap": 0.1
+  }
+ ],
+ "tail": 1.0
+}

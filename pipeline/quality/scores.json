@@ -46,5 +46,53 @@
   "passed": false,
   "note": "legacy baseline: frame-0 hook text overflows edges, 30s too long. Kept as published but below bar.",
   "at": "2026-11-28T13:54"
+ },
+ {
+  "id": "ai01",
+  "series": "ai-explained",
+  "scores": {
+   "hook": 4,
+   "pacing": 5,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33,
+  "passed": true,
+  "note": "pixel art, first AI-explainer",
+  "at": "2026-11-29T09:00+00:00"
+ },
+ {
+  "id": "text01",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 5,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33,
+  "passed": true,
+  "note": "original chat UI, pizza/seagull",
+  "at": "2026-11-29T09:00+00:00"
+ },
+ {
+  "id": "hist01",
+  "series": "history-fact",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 3,
+   "originality": 5
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "chalkboard timeline; lower third sparse, CTA text small",
+  "at": "2026-11-29T09:03+00:00"
  }
 ]

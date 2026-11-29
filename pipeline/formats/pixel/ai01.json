@@ -1,0 +1,45 @@
+{
+ "id": "ai01",
+ "voice": "am_eric",
+ "speed": 1.18,
+ "drafts": [
+  "Claude made this whole video. Here's how.",
+  "This video cost zero dollars and zero humans",
+  "No human edited this video. Not one frame. (chosen: strongest frame-0 claim, true)"
+ ],
+ "facts": "Script written by Claude; voice = Kokoro TTS run by Claude; frames drawn by Python code Claude wrote; upload scheduled by Claude via Metricool. Omer set the system up but does not edit videos.",
+ "beats": [
+  {
+   "scene": "hook",
+   "vo": "No human edited this video. Not one frame."
+  },
+  {
+   "scene": "typing",
+   "vo": "An AI called Claude wrote the script.",
+   "lines": [
+    "HOOK: NO HUMAN",
+    "EDITED THIS...",
+    "STEP 1: SCRIPT",
+    "STEP 2: VOICE",
+    "STEP 3: PIXELS"
+   ]
+  },
+  {
+   "scene": "voice",
+   "vo": "Then it turned the words into this voice."
+  },
+  {
+   "scene": "pixels",
+   "vo": "It drew every pixel with code. Even this one."
+  },
+  {
+   "scene": "upload",
+   "vo": "And it scheduled the upload. By itself."
+  },
+  {
+   "scene": "vote",
+   "vo": "Should it make the next one? Yes or no?"
+  }
+ ],
+ "tail": 1.6
+}

@@ -1,0 +1,113 @@
+{
+ "id": "text01",
+ "contact": "Pizza Guy",
+ "avatar": "🍕",
+ "them_voice": "am_adam",
+ "me_voice": "af_sky",
+ "speed": 1.25,
+ "gap": 0.06,
+ "drafts": [
+  "Mom discovers what LOL means (overused, rejected)",
+  "Landlord texts about the 'small' leak",
+  "Pizza driver texts increasingly unhinged updates (chosen: absurd escalation, strong first line)"
+ ],
+ "theme": {
+  "bg": [
+   18,
+   18,
+   26
+  ],
+  "head": [
+   30,
+   30,
+   44
+  ],
+  "them": [
+   52,
+   54,
+   70
+  ],
+  "me": [
+   124,
+   82,
+   240
+  ],
+  "text": [
+   250,
+   250,
+   250
+  ],
+  "sub": [
+   150,
+   150,
+   170
+  ]
+ },
+ "msgs": [
+  {
+   "who": "them",
+   "t": "your pizza has been kidnapped"
+  },
+  {
+   "who": "me",
+   "t": "WHAT",
+   "vo": "what?"
+  },
+  {
+   "who": "them",
+   "t": "a seagull is chasing my car"
+  },
+  {
+   "who": "me",
+   "t": "just drive faster"
+  },
+  {
+   "who": "them",
+   "t": "he brought friends"
+  },
+  {
+   "who": "me",
+   "t": "how many friends",
+   "vo": "how many friends?"
+  },
+  {
+   "who": "them",
+   "t": "all of them"
+  },
+  {
+   "who": "them",
+   "t": "we lost the pepperoni"
+  },
+  {
+   "who": "me",
+   "t": "BRO",
+   "vo": "bro!"
+  },
+  {
+   "who": "them",
+   "t": "good news: they respect me now",
+   "vo": "good news. they respect me now."
+  },
+  {
+   "who": "them",
+   "t": "bad news: i'm their king and can't leave",
+   "vo": "bad news. I'm their king, and I can't leave."
+  },
+  {
+   "who": "me",
+   "t": "can i at least get a refund",
+   "vo": "can I at least get a refund?"
+  },
+  {
+   "who": "them",
+   "t": "",
+   "emoji": "👑",
+   "vo": "squawk."
+  }
+ ],
+ "end": {
+  "text": "Refund or seagull army?",
+  "emoji": "👇"
+ },
+ "hook": "MY PIZZA GOT KIDNAPPED"
+}
