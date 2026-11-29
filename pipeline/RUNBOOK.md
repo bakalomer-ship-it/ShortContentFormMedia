@@ -52,3 +52,7 @@ Pull YouTube analytics (Metricool channel-level + YouTube Studio per-video) for 
 
 ## Failure rule
 If a render or schedule fails, still fill the slots with what works, and tell Omer clearly what failed. Never schedule a video that failed QC.
+
+## Pull requests to this repo
+Merge them yourself, no need to ask Omer (Omer, 2026-11-29). gh GraphQL is blocked, use REST:
+`gh api -X PUT repos/bakalomer-ship-it/ShortContentFormMedia/pulls/<N>/merge -f merge_method=squash`
