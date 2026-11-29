@@ -63,12 +63,28 @@ def encode(frame_fn, nframes, audio, out):
         p.stdin.write(frame_fn(i).convert("RGB").tobytes())
     p.stdin.close(); p.wait(); os.remove(out + '.wav')
 
-def loudnorm(path, target=-14.0):
+def loudnorm(path, target=-14.0, _second=False):
     """Normalize integrated loudness to ~-14 LUFS (Shorts standard) in place. Call after encode()."""
     import re, shutil
     m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     I = [float(l.split()[1]) for l in m.splitlines() if l.strip().startswith('I:')][-1]
     tmp = path + '.norm.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-c:v', 'copy', '-af', f'volume={target - I:.2f}dB,alimiter=limit=0.89:level=false',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-c:v', 'copy', '-af', f'volume={target - I:.2f}dB,alimiter=limit=0.75:level=false',
                     '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp], check=True)
-    shutil.move(tmp, path); return I
+    shutil.move(tmp, path)
+    if not _second:  # limiter can pull loudness down; one corrective pass
+        m2 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        I2 = [float(l.split()[1]) for l in m2.splitlines() if l.strip().startswith('I:')][-1]
+        if abs(I2 - target) > .8: loudnorm(path, target, _second=True)
+    return I
+
+def mix_report(out, vo, rest):
+    """Write <out>.mix.json with how far the voice sits above music+SFX (dB, median over voiced 0.25s windows).
+    qc.py hard-fails a video whose voice margin is under 8 dB. Call with the VO stem and everything-else stem."""
+    import json
+    n = int(SR * .25); m = []
+    for i in range(0, min(len(vo), len(rest)) - n, n):
+        v = float(np.sqrt((vo[i:i+n] ** 2).mean())); r = float(np.sqrt((rest[i:i+n] ** 2).mean()))
+        if v > 0.01: m.append(20 * np.log10(v / (r + 1e-5)))
+    rep = dict(vo_margin_db=round(float(np.median(m)), 1) if m else None, vo_margin_p10=round(float(np.percentile(m, 10)), 1) if m else None)
+    json.dump(rep, open(out + '.mix.json', 'w')); return rep

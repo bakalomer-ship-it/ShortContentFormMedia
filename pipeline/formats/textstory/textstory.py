@@ -4,7 +4,7 @@ Optional hook/hook_secs: big banner over the chat for the first ~1.4s. Frame 0 =
 import sys, os, json, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from kit import W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, font, emoji, wrap, text_block
+from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, font, emoji, wrap, text_block
 TOP, BOT_Y = 300, 1560  # chat area (keeps clear of Shorts UI at bottom)
 
 def bubble_img(m, th):
@@ -29,6 +29,7 @@ def main():
     end_t = t + .1; total = end_t + s.get('end_hold', 2.0); N = int(total * FPS)
     A = np.zeros(int(total * SR) + SR, np.float32)
     for i, m in enumerate(M): mix_place(A, sf.read(f'{tmp}/{i}.wav')[0].astype(np.float32), m['t0'])
+    vo = A.copy()
     mix_place(A, tone(52, .7, .6, 5) + tone(104, .7, .2, 7), 0)
     buzz = (np.sign(np.sin(2 * np.pi * 170 * np.arange(int(.25 * SR)) / SR)) * .07).astype(np.float32); mix_place(A, buzz, 0)
     for m in M[1:]: mix_place(A, tone(1250 if m['who'] == 'me' else 900, .08, .12, 30), m['t0'])
@@ -56,8 +57,12 @@ def main():
         d.text((200, 150), s['contact'], font=hf, fill=th['text']); d.text((200, 212), 'typing...' if last + 1 < len(M) and M[last + 1]['who'] == 'them' and tt > M[last]['t0'] + M[last]['dur'] - .2 else 'online', font=sf_, fill=th['sub'])
         if s.get('hook') and tt < s.get('hook_secs', 1.4):  # frame-0 hook banner
             a = 1 if tt < s.get('hook_secs', 1.4) - .2 else (s.get('hook_secs', 1.4) - tt) / .2
-            ban = Image.new('RGBA', (W, 330), (230, 40, 60, int(235 * a))); img.paste(ban, (0, 1080), ban)
-            d = ImageDraw.Draw(img); text_block(d, W // 2, 1245, s['hook'], 104, fill=(255, 235, 90), stroke=7, maxw=960)
+            pul = 1 + .07 * abs(np.sin(tt * 7))  # pulsing banner keeps the first second moving
+            ban = Image.new('RGBA', (W, 400), (0, 0, 0, 0)); bd = ImageDraw.Draw(ban)
+            bd.rectangle([0, 35, W, 365], fill=(230, 40, 60, 235)); text_block(bd, W // 2, 200, s['hook'], 104, fill=(255, 235, 90), stroke=7, maxw=960)
+            ban = ban.rotate(np.sin(tt * 9) * 2.5, resample=Image.BICUBIC).resize((int(W * pul), int(400 * pul)))
+            if a < 1: ban.putalpha(ban.getchannel('A').point(lambda v: int(v * a)))
+            img.paste(ban, ((W - ban.width) // 2, 1245 - ban.height // 2), ban); d = ImageDraw.Draw(img)
         if tt >= end_t:
             a = min(1, (tt - end_t) / .2); ov = Image.new('RGBA', (W, H), (0, 0, 0, int(170 * a))); img.paste(ov, (0, 0), ov)
             d = ImageDraw.Draw(img); text_block(d, W // 2, 800, s['end']['text'], 96, fill=(255, 225, 90), stroke=6, maxw=880)
@@ -65,6 +70,7 @@ def main():
         if tt < .3 and f > 0:  # phone shake
             dx = int(np.sin(tt * 120) * 14 * (1 - tt / .3)); img = img.transform(img.size, Image.AFFINE, (1, 0, dx, 0, 1, 0))
         return img
-    encode(frame, N, A[:int(total * SR)], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
+    k = int(total * SR); print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
+    encode(frame, N, A[:k], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
 
 if __name__ == '__main__': main()

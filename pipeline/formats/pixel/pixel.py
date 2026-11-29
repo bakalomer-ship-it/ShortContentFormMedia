@@ -4,7 +4,7 @@ Scenes: hook, typing, voice, pixels, upload, vote. Frame 0 = hook scene fully on
 import sys, os, json, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from kit import W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm
+from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm
 FD = os.path.join(os.path.dirname(__file__), '..', 'common', 'fonts')
 S = 6; w, h = W // S, H // S
 def F(sz): return ImageFont.truetype(os.path.join(FD, 'PressStart2P-Regular.ttf'), sz)
@@ -119,6 +119,7 @@ def main():
         big = im.resize((W, H), Image.NEAREST)
         if f == 0 or tt < .12: pass
         return big
-    encode(frame, N, A[:int(total * SR)], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
+    k = int(total * SR); print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
+    encode(frame, N, A[:k], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
 
 if __name__ == '__main__': main()

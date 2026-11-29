@@ -5,7 +5,7 @@ Frame 0 = hook beat fully written + chalk-dust flash + bass hit (hook rule)."""
 import sys, os, json, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from kit import W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, wrap
+from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, wrap
 FD = os.path.join(os.path.dirname(__file__), '..', 'common', 'fonts')
 def F(sz): return ImageFont.truetype(os.path.join(FD, 'Kalam-Bold.ttf'), sz)
 COL = {'w': (240, 240, 232), 'y': (250, 222, 110), 'p': (245, 160, 190), 'b': (140, 200, 250), 'o': (250, 170, 90)}
@@ -62,6 +62,7 @@ def main():
     A = np.zeros(int(total * SR) + SR, np.float32)
     for i, b in enumerate(beats):
         mix_place(A, sf.read(f'{tmp}/{i}.wav')[0].astype(np.float32), b['t0'])
+    vo = A.copy()
     # SFX: bass hit + chalk-dust burst at 0, chalk taps at each beat start
     mix_place(A, tone(55, .7, .55, 5) + tone(110, .7, .2, 7), 0)
     def tap(): n = rng.normal(0, 1, int(.06 * SR)).astype(np.float32); return n * np.exp(-np.arange(len(n)) / SR * 60) * .25
@@ -87,9 +88,13 @@ def main():
             img.paste(Image.new('RGB', (W, H), c), (0, 0), m)
         if 1 / FPS <= tt < .3:  # chalk-dust flash (frame 0 stays crisp)
             a = 1 - tt / .3; img = Image.blend(img, Image.new('RGB', (W, H), (235, 240, 230)), a * .4)
+        if tt < 1.6:  # slow push-in through the first 1.6s so the opening keeps moving
+            z = 1 + .07 * min(1, tt / 1.6); cw, ch = int(W / z), int(H / z); x0, y0 = (W - cw) // 2, int((H - ch) * .3)
+            img = img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BICUBIC)
         if tt < .5:  # shake
             dx = int(np.sin(tt * 90) * 16 * (1 - tt / .5)); img = img.transform(img.size, Image.AFFINE, (1, 0, dx, 0, 1, 0))
         return img
-    encode(frame, N, A[:int(total * SR)], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
+    k = int(total * SR); print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
+    encode(frame, N, A[:k], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
 
 if __name__ == '__main__': main()
