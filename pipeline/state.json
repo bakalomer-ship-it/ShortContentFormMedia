@@ -106,9 +106,11 @@
    "next": 2
   },
   "actually-happened": {
-   "status": "built by another thread (crazy true stories, cartoon 3D style). Use mp4s it drops in media/actually-happened*/ (check repo), do not regenerate.",
-   "media": "media/<series>/",
-   "note": "Ep1 Emu War has 20s + 60s A/B versions in PR #1 on this repo. Once merged, schedule 20s Tue 2026-12-01 23:00 and 60s Sat 2026-12-05 03:00 (same story, compare stayed-to-watch % and avg view duration). Both still go through qc.py (60s exempt from duration check)."
+   "status": "ready (ep1 rendered, generator in repo)",
+   "generator": "pipeline/formats/actually-happened/make.sh <ep> <script> out.mp4 (see its README; new story = scripts/<name>.json + ep/<story>.js)",
+   "media": "media/actually-happened/",
+   "next": 2,
+   "note": "Ep1 Emu War A/B: emu-war-20s.mp4 + emu-war-60s.mp4 (titles/desc/tags in media/actually-happened/PACKAGING.md). Schedule 20s Tue 2026-12-01 23:00 and 60s Sat 2026-12-05 03:00 (same story, compare stayed-to-watch % and avg view duration). Both still go through qc.py (60s exempt from duration check)."
   },
   "ideas-to-build": [
    "3 facts that sound fake but are true (kinetic text + TTS; facts must be verified real)",

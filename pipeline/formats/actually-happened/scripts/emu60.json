@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "In 1932, Australia brought machine guns to a war against birds.",
+  "And lost.",
+  "Out west, farmers are watching twenty thousand emus eat their entire wheat crop.",
+  "So they ask the government for help, and the government sends machine guns.",
+  "Major Meredith rolls in with two soldiers, two machine guns, and ten thousand bullets.",
+  "How hard can it be? They're birds.",
+  "The first flock spots them, and just jogs away, out of range.",
+  "Then a thousand emus line up at a watering hole. Perfect shot.",
+  "The gun jams.",
+  "So they bolt a machine gun onto a truck and give chase.",
+  "Emus run thirty miles an hour. The truck can't keep up, and the ride is so bumpy nobody can aim.",
+  "You see, emus don't panic like a herd. Shoot at a flock, and it splits into tiny groups running in every direction, each with its own leader.",
+  "You're not fighting one target. You're fighting a hundred, and they're all faster than your truck.",
+  "After a month, the army has fired almost ten bullets per emu, and it goes home.",
+  "The Major said the birds could face machine guns like tanks.",
+  "And the wheat? The emus finished it."
+ ],
+ "beats": {
+  "hook": 0,
+  "lost": 1,
+  "farm": 2,
+  "ask": 3,
+  "arrive": 4,
+  "smug": 5,
+  "flee": 6,
+  "pond": 7,
+  "jam": 8,
+  "truck": 9,
+  "chase": 10,
+  "split": 11,
+  "split2": 12,
+  "tally": 13,
+  "tank": 14,
+  "end": 15
+ },
+ "gap": 0.25,
+ "voice": "am_michael",
+ "speed": 1.25,
+ "episode": "ep/emu.js",
+ "facts": "Great Emu War, Western Australia, Nov-Dec 1932: ~20,000 emus raiding wheat; Maj. G.P.W. Meredith, 2 soldiers, 2 Lewis guns, 10,000 rounds; gun jammed at a dam; truck-mounted gun could not keep up/aim; emus split into small groups 'each with its own leader' (Meredith); 986 kills claimed for 9,860 rounds; army withdrew. Meredith compared the birds' resilience to tanks. Source: Wikipedia 'Emu War'."
+}
