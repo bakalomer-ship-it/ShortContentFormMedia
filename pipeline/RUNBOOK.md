@@ -46,9 +46,9 @@ For each new episode N (`state.json` next_episode):
 9. Update `state.json` (next_episode, cases_done, scheduled, running_gag) and commit.
 
 ## 3. Report
-**Main KPI: stayed-to-watch %** (<35% fix hook, 45%+ promising). See state.json "kpi" for data sources: Metricool per-video YouTube data was empty on day 1 (retry each run), Instagram reels via Metricool, YouTube Studio via the built-in browser on Omer's computer as fallback when reachable. Never invent numbers; say which data was unavailable.
+**Main KPI: stayed-to-watch %** (<35% fix hook, 45%+ promising). See state.json "kpi" for data sources: Metricool per-video YouTube data was empty on day 1 (retry each run), YouTube Studio via the built-in browser on Omer's computer as fallback when reachable. Never invent numbers; say which data was unavailable.
 
-Pull Metricool analytics (YouTube + Instagram) for posts in the last 24h and since launch: views, likes, comments, shares, avg view %, follower change. Short daily summary in Hebrew in the project thread: top/bottom post and one change to try. On Fridays: deeper weekly report (which case types and slots win) and adjust the next week's case choices.
+Pull YouTube analytics (Metricool channel-level + YouTube Studio per-video) for posts in the last 24h and since launch: views, likes, comments, shares, avg view %, follower change. Short daily summary in Hebrew in the project thread: top/bottom post and one change to try. On Fridays: deeper weekly report (which case types and slots win) and adjust the next week's case choices.
 
 ## Failure rule
 If a render or schedule fails, still fill the slots with what works, and tell Omer clearly what failed. Never schedule a video that failed QC.

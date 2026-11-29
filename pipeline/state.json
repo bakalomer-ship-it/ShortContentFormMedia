@@ -143,8 +143,8 @@
   },
   "data_sources": [
    "Metricool per-video YouTube metrics (YTVV*/YTVP*) came back EMPTY on 2026-11-28; only channel-level daily views (YTEV02) work. Retry each run (may fill once Metricool syncs posts it published).",
-   "Instagram per-reel metrics via Metricool (network instagram, connector reels).",
-   "Fallback for per-video YouTube + stayed-to-watch: YouTube Studio via the built-in browser on Omer's computer, if the device/browser tools are reachable in the run. If not reachable, report channel-level numbers and say per-video data was not available."
+   "Fallback for per-video YouTube + stayed-to-watch: YouTube Studio via the built-in browser on Omer's computer, if the device/browser tools are reachable in the run. If not reachable, report channel-level numbers and say per-video data was not available.",
+   "YouTube Studio via the built-in browser on Omer's computer is the PRIMARY per-video source (worked on 2026-11-28 in the analysis thread). Close tabs after."
   ]
  },
  "styles": {
