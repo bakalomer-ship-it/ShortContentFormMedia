@@ -1,5 +1,11 @@
 # Quality rubric (every video, every series)
 
+## Hard gates in qc.py (Omer, 2026-11-29): a failure is fixed and re-rendered before scheduling, never posted
+- **Opening:** a readable word on screen at frame 0 (OCR, text height >=55px), and motion through the whole first second (>=4 of 5 0.2s steps move). A single flash or shake at t=0 is not enough: use a push-in, a pulse, a bob or animated elements.
+- **Captions:** readable on-screen text in >=75% of the video (OCR on 8 samples).
+- **Sound:** -16..-12 LUFS, true peak <= -1 dBTP, no silence gap of 1s or more before the last 2.5s, voice >= 8 dB above music+SFX (generators write `<out>.mix.json` via kit.mix_report; copy it to quality/mix/<id>.json).
+- Format: 1080x1920, <=30s (the target is 20s; the Emu War 60s A/B is the one approved exception), has audio, frame 0 not blank.
+
 Run `python pipeline/quality/qc.py VIDEO --series SERIES`. Any **hard fail = not posted** (fix and re-render).
 Then Read the contact sheet and `refs/<series>.png` side by side and score 1-5:
 

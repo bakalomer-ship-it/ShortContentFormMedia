@@ -61,3 +61,6 @@ Merge them yourself, no need to ask Omer (Omer, 2026-11-29). gh GraphQL is block
 - Viewer country breakdown from YouTube Studio (Audience > Top geographies): what share is US? Goal: reach US viewers.
 - Slot comparison: 23:00 vs 03:00 Israel time (views, stayed-to-watch %, avg view %), with a keep/move recommendation.
 - Channel country setting stays Israel (do not change it).
+
+## Quality gates tightened (Omer, 2026-11-29)
+qc.py hard gates now cover the opening (word at frame 0 + motion through the first second), captions (OCR coverage), and the sound mix. See quality/rubric.md. Every new generator must call kit.mix_report and give its opening continuous motion. Videos already in the queue are re-checked with the same gates before they post.
