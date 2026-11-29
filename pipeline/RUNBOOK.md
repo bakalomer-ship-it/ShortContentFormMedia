@@ -56,3 +56,8 @@ If a render or schedule fails, still fill the slots with what works, and tell Om
 ## Pull requests to this repo
 Merge them yourself, no need to ask Omer (Omer, 2026-11-29). gh GraphQL is blocked, use REST:
 `gh api -X PUT repos/bakalomer-ship-it/ShortContentFormMedia/pulls/<N>/merge -f merge_method=squash`
+
+## Friday weekly report: extra sections (Omer, 2026-11-29)
+- Viewer country breakdown from YouTube Studio (Audience > Top geographies): what share is US? Goal: reach US viewers.
+- Slot comparison: 23:00 vs 03:00 Israel time (views, stayed-to-watch %, avg view %), with a keep/move recommendation.
+- Channel country setting stays Israel (do not change it).
