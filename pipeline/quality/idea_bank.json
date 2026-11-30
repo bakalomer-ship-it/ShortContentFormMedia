@@ -86,5 +86,13 @@
   "hook": "Cleopatra is closer to the iPhone than to the pyramids",
   "opening": "chalkboard timeline with pyramid, question mark and phone",
   "at": "2026-11-29"
+ },
+ {
+  "id": "sci01",
+  "series": "science-why",
+  "topic": "Why cutting onions makes you cry",
+  "hook": "Your onion is gassing you",
+  "opening": "low-poly 3D onion leaking green gas, GAS ATTACK title",
+  "at": "2026-11-30"
  }
 ]

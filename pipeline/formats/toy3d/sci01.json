@@ -1,0 +1,11 @@
+{"id":"sci01","voice":"am_michael","speed":1.15,"scenes_module":"sci01_scenes.py","end_hold":0.9,
+ "drafts":["Why do we forget our dreams? (science still debated: rejected)","Why onions make you cry: a chemical weapon","Every time you cut an onion, it gasses you (chosen)"],
+ "sources":["Imai et al., Nature 2002 (lachrymatory-factor synthase, syn-propanethial-S-oxide)","Library of Congress, Everyday Mysteries: Why does cutting onions make you cry?","Britannica: chilling onions reduces the irritant"],
+ "beats":[
+  {"vo":"Every time you cut an onion, it gasses you.","scene":"hook","sub":"Every time you cut an onion, it *gasses* *you.*","top":"GAS ATTACK","callouts":[{"anchor":"onion","text":"ONION","at":0}]},
+  {"vo":"The knife breaks its cells, and releases an enzyme.","scene":"chop","sub":"The knife breaks its cells and releases an *enzyme.*","callouts":[{"anchor":"enz3","text":"ENZYME RELEASED","at":0.9}],"sfx":[[0.75,"chop"]]},
+  {"vo":"It turns sulfur into a gas, that floats up to your eyes.","scene":"gas","sub":"It turns sulfur into a *gas* that floats up to your *eyes.*","callouts":[{"anchor":"cloud","text":"SULFUR GAS"}],"sfx":[[0.3,"pop"],[1.2,"pop"]]},
+  {"vo":"Your eyes fight back, with tears to wash it out.","scene":"eye","sub":"Your eyes fight back with *tears* to wash it out.","callouts":[{"anchor":"eye","text":"DEFENSE MODE"}],"sfx":[[0.4,"drip"],[1.0,"drip"],[1.6,"drip"]]},
+  {"vo":"Tip: chill the onion first. Less gas.","scene":"ice","sub":"Tip: *chill* the onion first. *Less gas.*","top":"COLD = LESS GAS","top_sz":90,"sfx":[[0.5,"clink"],[0.8,"clink"],[1.1,"thud"]]},
+  {"vo":"Did you know this? Yes, or no?","scene":"vote","sub":"Did you know this? *YES* or *NO?*","top":"COMMENT","top_sz":100}
+ ]}

@@ -94,5 +94,21 @@
   "passed": true,
   "note": "chalkboard timeline; lower third sparse, CTA text small",
   "at": "2026-11-29T09:03+00:00"
+ },
+ {
+  "id": "sci01",
+  "series": "science-why",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 5,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33,
+  "passed": true,
+  "note": "toy3d Blender, onion gas",
+  "at": "2026-11-30T09:12+00:00"
  }
 ]

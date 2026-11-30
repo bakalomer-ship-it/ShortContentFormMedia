@@ -72,5 +72,17 @@
    "originality": 5
   },
   "avg": 4.0
+ },
+ "science-why": {
+  "id": "sci01",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 5,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33
  }
 }
