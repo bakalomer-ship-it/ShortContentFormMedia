@@ -5,7 +5,7 @@ that Claude then scores with rubric.md, side by side with refs/<series>.png."""
 import argparse, json, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--series', required=True); ap.add_argument('--out')
+ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--series', required=True); ap.add_argument('--out'); ap.add_argument('--allow-long', action='store_true')
 a = ap.parse_args(); V = a.video
 def probe(entry):
     return subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', entry, '-show_entries', 'stream=width,height,r_frame_rate,codec_name', '-show_entries', 'format=duration', '-of', 'json', V])
@@ -78,7 +78,9 @@ checks = {
     'no_silence_gap_mid_video(>=1s)': not mid_sil,
     'voice_over_music(>=8dB)': vo_margin is None or vo_margin >= 8,
 }
-HARD = [k for k in checks if k != 'duration_le_20s_target']
+# <=20s is a HARD gate for Shorts (Omer's rule; enforced 2026-11-30 after a 28s Petty Court slipped through).
+# Only an explicit length A/B test may pass --allow-long (e.g. actually-happened emu-war-60s).
+HARD = [k for k in checks if k != 'duration_le_30s_hard' and not (a.allow_long and k == 'duration_le_20s_target')]
 hard_fail = [k for k in HARD if not checks[k]]
 warnings = [] if vo_margin is not None else ['voice margin not measured (no .mix.json from generator): judge VO clarity by ear in rubric']
 if _ocr is None: warnings.append('OCR unavailable: pip install rapidocr-onnxruntime')

@@ -15,6 +15,12 @@ Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max
 **HOOK RULE: the first second must be explosive** — content on screen at frame 0, shaking banner, flash + bass hit. No title cards, no fade-ins, no slow intros.
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
 
+## History episodes (Omer, 2026-11-30)
+The chalkboard style (hist01 Cleopatra) is retired. History episodes must look like Omer's earlier Colosseum and Da Vinci Shorts: characters and animation, with on-screen motion that matches what the narration is saying at that moment. Build them with the actually-happened engine or another character-animated generator, never static diagrams.
+
+## Shorts length is a hard gate (2026-11-30)
+qc.py fails anything over 20s. Only an explicit length A/B test may pass `--allow-long`.
+
 ## Week plan
 Follow state.json `week_plan` (category x format x visual style per slot). Categories: humor, explainer (incl. Claude/AI), history, engagement. Visual styles from `styles` (Blender Cycles CPU works for 3D; Eevee does not). Build 2+ new formats per run when the next 48h needs them. After the week, the Friday report compares categories, formats and styles.
 
@@ -39,7 +45,7 @@ For each new episode N (`state.json` next_episode):
 3. Add an `EPISODES[N]` spec to `episodes.py` (same 9-beat template: 8 lines, crowd beat at index 4, last line ends with "Court is" for the gavel). Advance the sock running gag in custody_text + last line.
 4. Render in a scratch dir with copies of the .py files:
    `python3 vo_ep.py N && python3 engine.py N epNN.mp4 3 12 20` (extra args dump stills at those seconds).
-5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Video 25-40s.
+5. QC: look at the stills (Read the PNGs). Text must fit on screen, characters visible. Keep lines short; render, then speed 1.1x (setpts/atempo) and kit.loudnorm so the episode is <=20s.
 6. Copy to `media/petty-court/epNN.mp4`, commit + push to main.
 7. `createScheduledPost` with media `https://raw.githubusercontent.com/bakalomer-ship-it/shortcontentformmedia/main/media/petty-court/epNN.mp4`, providers youtube ONLY (Instagram dropped 2026-11-29), youtubeData {type: short, privacy public, madeForKids false, isAiGeneratedContent true, category COMEDY, title "The People vs. The X <emoji> <curiosity phrase>" (NO hashtags)}, firstCommentText "Guilty or not guilty? 👇", text = description in the descriptions.md style.
 8. Metricool copies media to its own storage at schedule time (verified: media URL becomes static.metricool.com). Still, to be safe, only `git rm` mp4s whose post has ACTUALLY PUBLISHED (status published in Metricool), never ones still pending.

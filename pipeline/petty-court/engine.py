@@ -21,21 +21,21 @@ random.seed(7)
 # ------------------------------------------------------------------ timeline
 # (line index, gap before, visual)
 plan = [
-    (0, 0.15, "hook"),
-    (1, 0.25, "judge"),
-    (2, 0.20, "exhibit"),
-    (3, 0.20, "defendant"),
+    (0, 0.03, "hook"),
+    (1, 0.15, "judge"),
+    (2, 0.12, "exhibit"),
+    (3, 0.12, "defendant"),
     (4, 0.05, "gasp"),
     (5, 0.10, "witness"),
     (None, 0.10, "bean"),
-    (6, 0.15, "lean"),
-    (7, 0.20, "end"),
+    (6, 0.10, "lean"),
+    (7, 0.12, "end"),
 ]
 segs = []
 t = 0.0
 for li, gap, vis in plan:
     if li is None:
-        dur = 1.9
+        dur = 1.0  # short beat keeps Shorts <=20s
         segs.append(dict(vis=vis, start=t, vo_start=None, end=t + gap + dur, line=None))
     else:
         d = meta[li]["dur"]
@@ -47,7 +47,7 @@ NF = int(math.ceil(TOTAL * FPS))
 print("total", round(TOTAL, 2), "s")
 
 # ---------------------------------------------------------------- captions
-KEY = E["keys"] | {"GUILTY,", "GUILTY?", "NOT", "OOOOOOH!"}
+KEY = E["keys"] | {"GUILTY,", "GUILTY?", "GUILTY", "NOT", "NOT?", "OOOOOOH!"}
 caps = []  # (t0, t1, text)
 for s in segs:
     if s["line"] is None:
@@ -144,6 +144,11 @@ def text_block(img, txt, cy, size, fill, stroke=10, rot=0, scale=1.0, bgfill=Non
     if size * scale < 6:
         return
     f = font(int(size * scale))
+    # never let a slammed/oversized line run off the frame (hook was cropped at frame 0)
+    tw = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(txt, font=f) + 2 * stroke + (60 if bgfill else 0)
+    if tw > W - 70:
+        scale *= (W - 70) / tw
+        f = font(max(6, int(size * scale)))
     tmp = Image.new("RGBA", (W, int(size * scale * 2.2)), (0, 0, 0, 0))
     d = ImageDraw.Draw(tmp)
     if bgfill:
@@ -256,10 +261,10 @@ def scene(t):
             z = 1.0 + 0.35 * ease_out(lt / 2.5)
             paste(img, judge_lean, 540, 640 + 80 * (z - 1), 1.05 * z)
         elif v == "end":
-            paste(img, judge_shout if 1.6 < vt < 3.0 else judge_bored, 540, 700, 0.95)
-            if vt > 3.2:
+            paste(img, judge_shout if 0.3 < vt < 1.6 else judge_bored, 540, 700, 0.95)
+            if vt > 1.0:  # running gag lives on screen only (keeps the episode <=20s)
                 paste(img, custody, 930, 790, 0.32, rot=-10)
-                text_block(img, E["custody_text"], 925, 44, "white", stroke=8, bgfill=(30, 30, 30), scale=slam(vt - 3.2))
+                text_block(img, E["custody_text"], 925, 44, "white", stroke=8, bgfill=(30, 30, 30), scale=slam(vt - 1.0))
         else:
             paste(img, judge_bored, 540, 610, 0.95)
         if v != "lean":
