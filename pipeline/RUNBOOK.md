@@ -16,7 +16,7 @@ Format experiment: 2 videos/day (23:00 + 03:00 Israel), 2 DIFFERENT formats, max
 Every run, if fewer than ~8 formats are live, build one new format generator from state.json "ideas-to-build" (in pipeline/formats/<name>/, using common/kit.py), QC it, and put it in rotation.
 
 ## History episodes (Omer, 2026-11-30)
-The chalkboard style (hist01 Cleopatra) is retired. History episodes must look like Omer's earlier Colosseum and Da Vinci Shorts: characters and animation, with on-screen motion that matches what the narration is saying at that moment. Build them with the actually-happened engine or another character-animated generator, never static diagrams.
+The chalkboard style (hist01 Cleopatra) is retired. History episodes must look like Omer's earlier Colosseum and Da Vinci Shorts: characters and animation, with on-screen motion that matches what the narration is saying at that moment. Build them with the actually-happened engine or another character-animated generator, never static diagrams. Follow `pipeline/formats/history-3d/SPEC.md` (Omer's spec: minimal toy-like 3D in Blender, 50-60s so run qc.py with `--allow-long`, native 9:16 framing, and deliver the timed script + storyboard table + Blender notes to Omer with each episode).
 
 ## Shorts length is a hard gate (2026-11-30)
 qc.py fails anything over 20s. Only an explicit length A/B test may pass `--allow-long`.
