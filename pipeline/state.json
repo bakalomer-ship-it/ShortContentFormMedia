@@ -294,16 +294,16 @@
   },
   {
    "slot": "2026-12-02 23:00",
-   "cat": "humor",
-   "format": "character comedy duo (recurring pair)",
-   "style": "clay-3d (Blender)",
+   "cat": "history",
+   "format": "history-3d ep1 per pipeline/formats/history-3d/SPEC.md (50-60s, Blender minimal 3D)",
+   "style": "minimal toy-like 3D (Blender Cycles), 9:16 native framing",
    "status": "to build"
   },
   {
    "slot": "2026-12-03 03:00",
-   "cat": "history",
-   "format": "history-3d explainer per pipeline/formats/history-3d/SPEC.md (50-60s, Blender minimal 3D)",
-   "style": "minimal toy-like 3D (Blender Cycles), 9:16 native framing",
+   "cat": "humor",
+   "format": "character comedy duo (recurring pair)",
+   "style": "clay-3d (Blender)",
    "status": "to build"
   },
   {
@@ -334,6 +334,13 @@
    "style": "cartoon 3D",
    "status": "scheduled",
    "metricool_uuid": "-4716177268762000712"
+  },
+  {
+   "slot": "2026-12-05 23:00",
+   "cat": "history",
+   "format": "history-3d ep2 per pipeline/formats/history-3d/SPEC.md (different era/topic from ep1); Omer 2026-11-30 asked for more history-3d AND keep science",
+   "style": "minimal toy-like 3D (Blender Cycles), 9:16 native framing",
+   "status": "to build"
   }
  ],
  "published": [
