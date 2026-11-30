@@ -126,7 +126,8 @@
   ],
   "anti_template_rule": "YouTube can demonetize repetitive template channels. Within a format, vary every episode: different visual theme/colors, characters, script structure, voice, music/sfx, hook style. Never reuse the same intro or layout twice in a row. Mix formats every day.",
   "categories": "Omer 2026-11-28: compare 3 CATEGORIES (humor, explainer incl. explaining Claude/AI, history) plus engagement games, each with several formats. Past best: history fact (da Vinci) 46% stayed.",
-  "history_rule": "Omer 2026-11-30: chalkboard history (hist01 Cleopatra) was not good. History episodes must look like Omer's earlier Colosseum and Da Vinci Shorts on the channel: characters + animation, with motion matching what the narration says at each moment. Chalk generator retired from rotation; use the actually-happened engine (3D characters) or an equivalent character-animated generator. 2026-11-30: full spec in pipeline/formats/history-3d/SPEC.md (minimal toy-like 3D, Blender, 50-60s, qc --allow-long). Reference: https://youtube.com/shorts/YR6F5JzprfQ (overflows sides; frame natively 9:16)."
+  "history_rule": "Omer 2026-11-30: chalkboard history (hist01 Cleopatra) was not good. History episodes must look like Omer's earlier Colosseum and Da Vinci Shorts on the channel: characters + animation, with motion matching what the narration says at each moment. Chalk generator retired from rotation; use the actually-happened engine (3D characters) or an equivalent character-animated generator. 2026-11-30: full spec in pipeline/formats/history-3d/SPEC.md (minimal toy-like 3D, Blender, 50-60s, qc --allow-long). Reference: https://youtube.com/shorts/YR6F5JzprfQ (overflows sides; frame natively 9:16).",
+  "science_rule": "Omer 2026-11-30: science 'why?' episodes use the history-3d visual language (minimal toy-like 3D, characters, motion synced to narration) instead of comic-book; <=20s Shorts."
  },
  "formats": {
   "petty-court": {
@@ -289,7 +290,7 @@
    "slot": "2026-12-02 03:00",
    "cat": "explainer",
    "format": "science 'why?' question (e.g. why we forget dreams) - facts verified",
-   "style": "comic-book",
+   "style": "minimal toy-like 3D like pipeline/formats/history-3d/SPEC.md (characters, animation synced to narration, callouts/counters), Blender Cycles, native 9:16. Length stays <=20s (normal qc, no --allow-long). Omer 2026-11-30 chose this over comic-book.",
    "status": "to build"
   },
   {
