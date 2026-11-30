@@ -1,344 +1,351 @@
 {
-  "metricool": {
-    "blogId": "7388276",
-    "timezone": "Asia/Jerusalem",
-    "networks": [
-      "youtube"
-    ],
-    "note": "Instagram DROPPED by Omer on 2026-11-29: YouTube Shorts only. Do not include instagram provider or instagramData."
-  },
-  "slots_israel_time": [
-    "23:00",
-    "03:00"
+ "metricool": {
+  "blogId": "7388276",
+  "timezone": "Asia/Jerusalem",
+  "networks": [
+   "youtube"
   ],
-  "slots_note": "2/day (Omer, 2026-11-28). 23:00 = 4 PM US Eastern (after school), 03:00 = 8 PM Eastern / 5 PM Pacific. The 03:00 slot belongs to the previous Israel day's batch.",
-  "series": {
-    "petty-court": {
-      "next_episode": 6,
-      "running_gag": "Sock escaped (ep5). Continue the sock saga in each ending line / custody card.",
-      "cases_done": [
-        "sock (ep1)",
-        "phone charger (ep2)",
-        "wi-fi router (ep3)",
-        "alarm clock (ep4)",
-        "fridge/pizza (ep5)"
-      ],
-      "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats).",
-      "hook_fix": "Open directly on the crime or verdict moment (e.g. the sock alone in the dryer / gavel slam 'GUILTY?'), not the case card. ep1 kept only 24% of viewers."
-    }
+  "note": "Instagram DROPPED by Omer on 2026-11-29: YouTube Shorts only. Do not include instagram provider or instagramData."
+ },
+ "slots_israel_time": [
+  "23:00",
+  "03:00"
+ ],
+ "slots_note": "2/day (Omer, 2026-11-28). 23:00 = 4 PM US Eastern (after school), 03:00 = 8 PM Eastern / 5 PM Pacific. The 03:00 slot belongs to the previous Israel day's batch.",
+ "series": {
+  "petty-court": {
+   "next_episode": 6,
+   "running_gag": "Sock escaped (ep5). Continue the sock saga in each ending line / custody card.",
+   "cases_done": [
+    "sock (ep1)",
+    "phone charger (ep2)",
+    "wi-fi router (ep3)",
+    "alarm clock (ep4)",
+    "fridge/pizza (ep5)"
+   ],
+   "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats).",
+   "hook_fix": "Open directly on the crime or verdict moment (e.g. the sock alone in the dryer / gavel slam 'GUILTY?'), not the case card. ep1 kept only 24% of viewers."
+  }
+ },
+ "scheduled": [
+  {
+   "id": "would-you-rather/wyr01",
+   "when": "2026-11-28T23:00",
+   "uuid": "-6601052195393156076"
   },
-  "scheduled": [
-    {
-      "id": "would-you-rather/wyr01",
-      "when": "2026-11-28T23:00",
-      "uuid": "-6601052195393156076"
-    },
-    {
-      "id": "marble-race/race01",
-      "when": "2026-11-29T03:00",
-      "uuid": "2381653422768865632"
-    },
-    {
-      "id": "petty-court/ep02",
-      "when": "2026-11-29T23:00",
-      "uuid": "4242404754206378538"
-    },
-    {
-      "id": "petty-court/ep05",
-      "when": "2026-12-04T23:00",
-      "uuid": "-3191701288534261215"
-    },
-    {
-      "id": "petty-court/ep03",
-      "when": "2026-12-06T23:00",
-      "uuid": "-5884640275015645892"
-    },
-    {
-      "id": "petty-court/ep04",
-      "when": "2026-12-07T23:00",
-      "uuid": "-6813555624282994174"
-    },
-    {
-      "id": "emu-war-20s",
-      "series": "actually-happened",
-      "slot": "2026-12-01 23:00",
-      "metricool_id": 446110963,
-      "uuid": "8700124589751879406",
-      "network": "youtube"
-    },
-    {
-      "id": "emu-war-60s",
-      "series": "actually-happened",
-      "slot": "2026-12-05 03:00",
-      "metricool_id": 446110993,
-      "uuid": "-4716177268762000712",
-      "network": "youtube"
-    },
-    {
-      "id": "hist01",
-      "slot": "2026-11-30 03:00",
-      "uuid": "7589314241706279596",
-      "network": "youtube"
-    },
-    {
-      "id": "ai01",
-      "slot": "2026-11-30 23:00",
-      "uuid": "1475184836950508368",
-      "network": "youtube"
-    },
-    {
-      "id": "text01",
-      "slot": "2026-12-01 03:00",
-      "uuid": "-1876051222873159297",
-      "network": "youtube"
-    }
+  {
+   "id": "marble-race/race01",
+   "when": "2026-11-29T03:00",
+   "uuid": "2381653422768865632"
+  },
+  {
+   "id": "petty-court/ep02",
+   "when": "2026-11-29T23:00",
+   "uuid": "4242404754206378538"
+  },
+  {
+   "id": "petty-court/ep05",
+   "when": "2026-12-04T23:00",
+   "uuid": "-3191701288534261215",
+   "file": "media/petty-court/ep05_v4.mp4",
+   "note": "v4 2026-11-30: cut to <=20s, hook text fits frame"
+  },
+  {
+   "id": "petty-court/ep03",
+   "when": "2026-12-06T23:00",
+   "uuid": "-5884640275015645892",
+   "file": "media/petty-court/ep03_v4.mp4",
+   "note": "v4 2026-11-30: cut to <=20s, hook text fits frame"
+  },
+  {
+   "id": "petty-court/ep04",
+   "when": "2026-12-07T23:00",
+   "uuid": "-6813555624282994174",
+   "file": "media/petty-court/ep04_v4.mp4",
+   "note": "v4 2026-11-30: cut to <=20s, hook text fits frame"
+  },
+  {
+   "id": "emu-war-20s",
+   "series": "actually-happened",
+   "slot": "2026-12-01 23:00",
+   "metricool_id": 446110963,
+   "uuid": "8700124589751879406",
+   "network": "youtube"
+  },
+  {
+   "id": "emu-war-60s",
+   "series": "actually-happened",
+   "slot": "2026-12-05 03:00",
+   "metricool_id": 446110993,
+   "uuid": "-4716177268762000712",
+   "network": "youtube"
+  },
+  {
+   "id": "hist01",
+   "slot": "2026-11-30 03:00",
+   "uuid": "7589314241706279596",
+   "network": "youtube"
+  },
+  {
+   "id": "ai01",
+   "slot": "2026-11-30 23:00",
+   "uuid": "1475184836950508368",
+   "network": "youtube"
+  },
+  {
+   "id": "text01",
+   "slot": "2026-12-01 03:00",
+   "uuid": "-1876051222873159297",
+   "network": "youtube"
+  }
+ ],
+ "strategy": {
+  "mode": "format experiment (Omer, 2026-11-28): test as many content types as possible for the next few weeks, then double down on winners. Quantity over quality, but quality must not erode over time.",
+  "hook_rule": "Every video must open with something explosive in the FIRST SECOND: content already on screen at frame 0, big shaking banner, flash + bass hit, no title cards or fade-ins.",
+  "rules": [
+   "2 posts/day, 2 different formats AND ideally different categories per day.",
+   "Follow week_plan; Petty Court max 1-2 per week.",
+   "Build as many new formats as needed to fill the next 48h of week_plan (2+ per run), quality gate still mandatory.",
+   "Each new video also varies the visual STYLE (styles list) - anti-template.",
+   "Merge PRs to the media repo yourself without asking (Omer, 2026-11-29). Use REST: gh api -X PUT repos/bakalomer-ship-it/ShortContentFormMedia/pulls/N/merge (GraphQL is blocked)."
   ],
-  "strategy": {
-    "mode": "format experiment (Omer, 2026-11-28): test as many content types as possible for the next few weeks, then double down on winners. Quantity over quality, but quality must not erode over time.",
-    "hook_rule": "Every video must open with something explosive in the FIRST SECOND: content already on screen at frame 0, big shaking banner, flash + bass hit, no title cards or fade-ins.",
-    "rules": [
-      "2 posts/day, 2 different formats AND ideally different categories per day.",
-      "Follow week_plan; Petty Court max 1-2 per week.",
-      "Build as many new formats as needed to fill the next 48h of week_plan (2+ per run), quality gate still mandatory.",
-      "Each new video also varies the visual STYLE (styles list) - anti-template.",
-      "Merge PRs to the media repo yourself without asking (Omer, 2026-11-29). Use REST: gh api -X PUT repos/bakalomer-ship-it/ShortContentFormMedia/pulls/N/merge (GraphQL is blocked)."
-    ],
-    "shorts_rules": [
-      "Target <=20s (hard max 30s).",
-      "Hook in the first 1-2s (see hook_rule).",
-      "Title: NO hashtags; curiosity + natural keywords.",
-      "Description: exactly ~3 hashtags at the end (#shorts + 2 niche).",
-      "Tags: 3-4 post-specific + 3-4 niche + 3-4 broad (viral, shorts, for you).",
-      "NO deletes and NO re-uploads of published Shorts (Omer, 2026-11-28). Low performers stay up as data."
-    ],
-    "content_rules": [
-      "Pick a search-friendly topic with built-in curiosity (things people actually search: 'would you rather hard', 'which wins', 'weird facts').",
-      "Hook = a curiosity-gap opening LINE (spoken + on screen) in the first 1-2s, not just visual noise.",
-      "Scripts: never one-shot. Write at least 3 drafts of hook + script, critique each, keep the best. Log the chosen hook in the spec JSON.",
-      "Packaging: curiosity-gap title (no hashtags) + SEO description (keywords in first line, ~3 hashtags at end).",
-      "ALWAYS set youtubeData.isAiGeneratedContent=true and instagramData.isAiGenerated=true (Omer's rule)."
-    ],
-    "anti_template_rule": "YouTube can demonetize repetitive template channels. Within a format, vary every episode: different visual theme/colors, characters, script structure, voice, music/sfx, hook style. Never reuse the same intro or layout twice in a row. Mix formats every day.",
-    "categories": "Omer 2026-11-28: compare 3 CATEGORIES (humor, explainer incl. explaining Claude/AI, history) plus engagement games, each with several formats. Past best: history fact (da Vinci) 46% stayed."
-  },
-  "formats": {
-    "petty-court": {
-      "status": "live",
-      "generator": "pipeline/petty-court/",
-      "media": "media/petty-court/",
-      "next": 6
-    },
-    "would-you-rather": {
-      "status": "live",
-      "generator": "pipeline/formats/wyr/wyr.py spec.json out.mp4",
-      "media": "media/would-you-rather/",
-      "next": 2
-    },
-    "marble-race": {
-      "status": "live",
-      "generator": "pipeline/formats/marble/race.py spec.json out.mp4 (themes: snacks, countries, animals, school subjects, etc.)",
-      "media": "media/marble-race/",
-      "next": 2
-    },
-    "actually-happened": {
-      "status": "ready (ep1 rendered, generator in repo)",
-      "generator": "pipeline/formats/actually-happened/make.sh <ep> <script> out.mp4 (see its README; new story = scripts/<name>.json + ep/<story>.js)",
-      "media": "media/actually-happened/",
-      "next": 2,
-      "note": "Ep1 Emu War A/B: emu-war-20s.mp4 + emu-war-60s.mp4 (titles/desc/tags in media/actually-happened/PACKAGING.md). Schedule 20s Tue 2026-12-01 23:00 and 60s Sat 2026-12-05 03:00 (same story, compare stayed-to-watch % and avg view duration). Both still go through qc.py (60s exempt from duration check)."
-    },
-    "ideas-to-build": [
-      "3 facts that sound fake but are true (kinetic text + TTS; facts must be verified real)",
-      "fake text-message story (generic chat UI, original story)",
-      "emoji quiz: guess the word/phrase in 3 seconds",
-      "tier list / ranking (rank teen-life things)",
-      "satisfying physics sim (balls/escape-the-circle) with a question to comment on",
-      "curiosity explainer ('why do we forget dreams?') with animated diagrams; facts verified before posting",
-      "serialized micro-drama with recurring cast (Part 1/Part 2 cliffhangers, 'in a world where...' rules)",
-      "character comedy duo (two recurring characters, e.g. talking pet + owner) built with script -> character -> storyboard -> animate -> captions"
-    ],
-    "celebrity-commentary": {
-      "status": "to build (Omer 2026-11-28)",
-      "what": "Weekly critique / hot take on what big names did THIS WEEK (MrBeast videos, Messi, Ronaldo, Hollywood stars, other high-interest names). Category: commentary.",
-      "guardrails": [
-        "Only real events from the past 7 days, verified with WebSearch in 2+ reliable sources; keep source links in the spec JSON.",
-        "Frame as opinion ('my take', 'hot take'), never as fact; never invent quotes, numbers or events.",
-        "NO likeness of real people: no photos, no AI faces, no caricatures, no voice clones, no deepfakes. Use text, icons, generic graphics, stats, or an original narrator character.",
-        "No copyrighted clips, thumbnails, logos or music.",
-        "Criticize what they DID (the video, the match, the movie choice), never personal attacks, appearance, family, or anything defamatory.",
-        "Avoid sensitive topics (health, legal accusations, tragedies) entirely.",
-        "AI disclosure on, like every post."
-      ]
-    },
-    "history-fact": {
-      "generator": "pipeline/formats/chalk/chalk.py",
-      "style": "chalkboard",
-      "spec": "hist01.json",
-      "notes": "beats with chalk-drawn elements; 'until' erases; ~3.5 min render"
-    },
-    "ai-explained": {
-      "generator": "pipeline/formats/pixel/pixel.py",
-      "style": "pixel-art 8-bit",
-      "spec": "ai01.json",
-      "notes": "180x320 canvas x6; scenes hook/typing/voice/pixels/upload/vote"
-    },
-    "text-story": {
-      "generator": "pipeline/formats/textstory/textstory.py",
-      "style": "original dark chat UI",
-      "spec": "text01.json",
-      "notes": "two TTS voices; needs 'hook' banner for frame 0"
-    }
-  },
-  "open_slots_note": "See week_plan; every 'to build' slot must be filled by the daily run (build 2+ formats per run if needed).",
-  "kpi": {
-    "main": "Stayed-to-watch % (YouTube Studio 'Shown in feed -> chose to view'). <35% = fix the hook; 45%+ = promising. Secondary: avg % viewed, views, comments, shares.",
-    "baselines": {
-      "petty-court ep1": "505 views in 80 min, 24.1% stayed, ~5s avg of 28s (hook too weak)",
-      "best past short": "45.6% stayed, 1,412 views"
-    },
-    "data_sources": [
-      "Metricool per-video YouTube metrics (YTVV*/YTVP*) came back EMPTY on 2026-11-28; only channel-level daily views (YTEV02) work. Retry each run (may fill once Metricool syncs posts it published).",
-      "Fallback for per-video YouTube + stayed-to-watch: YouTube Studio via the built-in browser on Omer's computer, if the device/browser tools are reachable in the run. If not reachable, report channel-level numbers and say per-video data was not available.",
-      "YouTube Studio via the built-in browser on Omer's computer is the PRIMARY per-video source (worked on 2026-11-28 in the analysis thread). Close tabs after."
-    ]
-  },
-  "styles": {
-    "source": "Omer's reference Short (10 animation styles): Pixel Art, Watercolor, Chalkboard, Comic Book, PS2 3D, Flat Vector, Shadow Puppet, 3D CGI, Lego Style, Clay 3D",
-    "how": {
-      "pixel-art": "PIL low-res canvas + nearest upscale",
-      "watercolor": "PIL soft shapes + paper texture + edge bleed filters",
-      "chalkboard": "dark green board, chalk-texture strokes, hand-drawn reveal",
-      "comic-book": "panels, halftone dots, thick ink lines, speech bubbles, POW text",
-      "flat-vector": "current PIL style",
-      "shadow-puppet": "black silhouettes on warm backlit cloth",
-      "ps2-3d": "Blender Cycles CPU, low-poly, low-res textures, upscale nearest",
-      "3d-cgi": "Blender Cycles CPU, smooth shading",
-      "lego": "Blender, bricks from primitives with studs",
-      "clay-3d": "Blender, soft subsurf blobs, matte clay material, fingerprint noise"
-    },
-    "blender": "pip install bpy works (Blender 5.3). Eevee FAILS (no GPU). Use Cycles CPU: ~4s/frame at 540x960 16 samples simple scene -> render 12-15fps at 540x960 and upscale, or keep 3D scenes simple. No paid tool needed; AI-video tools (Kling/Veo/Runway) would need a paid account Omer does not have connected."
-  },
-  "week_plan": [
-    {
-      "note": "Commentary also gets a 2nd slot early: 2026-12-01 23:00 if Actually Happened isn't ready."
-    },
-    {
-      "slot": "2026-11-28 23:00",
-      "cat": "engagement",
-      "format": "would-you-rather",
-      "style": "flat-vector",
-      "status": "published"
-    },
-    {
-      "slot": "2026-11-29 03:00",
-      "cat": "engagement",
-      "format": "marble-race",
-      "style": "flat-vector",
-      "status": "published"
-    },
-    {
-      "slot": "2026-11-29 23:00",
-      "cat": "humor",
-      "format": "petty-court ep02",
-      "style": "flat-vector",
-      "status": "scheduled"
-    },
-    {
-      "slot": "2026-11-30 03:00",
-      "cat": "history",
-      "format": "one crazy history fact (curiosity explainer)",
-      "style": "chalkboard",
-      "status": "scheduled",
-      "video": "history-fact hist01: Cleopatra closer to the iPhone than to the pyramids",
-      "metricool_uuid": "7589314241706279596"
-    },
-    {
-      "slot": "2026-11-30 23:00",
-      "cat": "explainer",
-      "format": "Claude/AI explained (e.g. 'Claude made this whole video. Here's how.')",
-      "style": "pixel-art",
-      "status": "scheduled",
-      "video": "ai-explained ai01: No human edited this video",
-      "metricool_uuid": "1475184836950508368"
-    },
-    {
-      "slot": "2026-12-01 03:00",
-      "cat": "humor",
-      "format": "text-message story (original chat UI)",
-      "style": "flat UI",
-      "status": "scheduled",
-      "video": "text-story text01: pizza kidnapped by seagulls",
-      "metricool_uuid": "-1876051222873159297"
-    },
-    {
-      "slot": "2026-12-01 23:00",
-      "cat": "history",
-      "format": "actually-happened ep1 Emu War - 20s version (A/B test A)",
-      "style": "cartoon 3D",
-      "status": "scheduled",
-      "metricool_uuid": "8700124589751879406"
-    },
-    {
-      "slot": "2026-12-02 03:00",
-      "cat": "explainer",
-      "format": "science 'why?' question (e.g. why we forget dreams) - facts verified",
-      "style": "comic-book",
-      "status": "to build"
-    },
-    {
-      "slot": "2026-12-02 23:00",
-      "cat": "humor",
-      "format": "character comedy duo (recurring pair)",
-      "style": "clay-3d (Blender)",
-      "status": "to build"
-    },
-    {
-      "slot": "2026-12-03 03:00",
-      "cat": "history",
-      "format": "ranking / tier list (e.g. worst jobs in history)",
-      "style": "pixel-art or watercolor",
-      "status": "to build"
-    },
-    {
-      "slot": "2026-12-03 23:00",
-      "cat": "explainer",
-      "format": "AI/Claude tool tip or 'what if' explainer",
-      "style": "ps2-3d or lego (Blender)",
-      "status": "to build"
-    },
-    {
-      "slot": "2026-12-04 03:00",
-      "cat": "commentary",
-      "format": "celebrity-commentary: hot take on a big name's move this week",
-      "style": "comic-book or flat-vector, text + icons only",
-      "status": "to build"
-    },
-    {
-      "slot": "2026-12-04 23:00",
-      "cat": "humor",
-      "format": "petty-court ep05",
-      "style": "flat-vector",
-      "status": "scheduled"
-    },
-    {
-      "slot": "2026-12-05 03:00",
-      "cat": "history",
-      "format": "actually-happened ep1 Emu War - 60s version (A/B test B; exempt from <=30s rule for this test only)",
-      "style": "cartoon 3D",
-      "status": "scheduled",
-      "metricool_uuid": "-4716177268762000712"
-    }
+  "shorts_rules": [
+   "Target <=20s (hard max 30s).",
+   "Hook in the first 1-2s (see hook_rule).",
+   "Title: NO hashtags; curiosity + natural keywords.",
+   "Description: exactly ~3 hashtags at the end (#shorts + 2 niche).",
+   "Tags: 3-4 post-specific + 3-4 niche + 3-4 broad (viral, shorts, for you).",
+   "NO deletes and NO re-uploads of published Shorts (Omer, 2026-11-28). Low performers stay up as data."
   ],
-  "published": [
-    {
-      "id": "wyr01",
-      "url": "https://www.youtube.com/shorts/q6LL4HstNwk",
-      "at": "2026-11-28 23:00"
-    },
-    {
-      "id": "race01",
-      "url": "https://www.youtube.com/shorts/F-ZUzkAygcc",
-      "at": "2026-11-29 03:00"
-    }
+  "content_rules": [
+   "Pick a search-friendly topic with built-in curiosity (things people actually search: 'would you rather hard', 'which wins', 'weird facts').",
+   "Hook = a curiosity-gap opening LINE (spoken + on screen) in the first 1-2s, not just visual noise.",
+   "Scripts: never one-shot. Write at least 3 drafts of hook + script, critique each, keep the best. Log the chosen hook in the spec JSON.",
+   "Packaging: curiosity-gap title (no hashtags) + SEO description (keywords in first line, ~3 hashtags at end).",
+   "ALWAYS set youtubeData.isAiGeneratedContent=true and instagramData.isAiGenerated=true (Omer's rule)."
+  ],
+  "anti_template_rule": "YouTube can demonetize repetitive template channels. Within a format, vary every episode: different visual theme/colors, characters, script structure, voice, music/sfx, hook style. Never reuse the same intro or layout twice in a row. Mix formats every day.",
+  "categories": "Omer 2026-11-28: compare 3 CATEGORIES (humor, explainer incl. explaining Claude/AI, history) plus engagement games, each with several formats. Past best: history fact (da Vinci) 46% stayed.",
+  "history_rule": "Omer 2026-11-30: chalkboard history (hist01 Cleopatra) was not good. History episodes must look like Omer's earlier Colosseum and Da Vinci Shorts on the channel: characters + animation, with motion matching what the narration says at each moment. Chalk generator retired from rotation; use the actually-happened engine (3D characters) or an equivalent character-animated generator."
+ },
+ "formats": {
+  "petty-court": {
+   "status": "live",
+   "generator": "pipeline/petty-court/",
+   "media": "media/petty-court/",
+   "next": 6
+  },
+  "would-you-rather": {
+   "status": "live",
+   "generator": "pipeline/formats/wyr/wyr.py spec.json out.mp4",
+   "media": "media/would-you-rather/",
+   "next": 2
+  },
+  "marble-race": {
+   "status": "live",
+   "generator": "pipeline/formats/marble/race.py spec.json out.mp4 (themes: snacks, countries, animals, school subjects, etc.)",
+   "media": "media/marble-race/",
+   "next": 2
+  },
+  "actually-happened": {
+   "status": "ready (ep1 rendered, generator in repo)",
+   "generator": "pipeline/formats/actually-happened/make.sh <ep> <script> out.mp4 (see its README; new story = scripts/<name>.json + ep/<story>.js)",
+   "media": "media/actually-happened/",
+   "next": 2,
+   "note": "Ep1 Emu War A/B: emu-war-20s.mp4 + emu-war-60s.mp4 (titles/desc/tags in media/actually-happened/PACKAGING.md). Schedule 20s Tue 2026-12-01 23:00 and 60s Sat 2026-12-05 03:00 (same story, compare stayed-to-watch % and avg view duration). Both still go through qc.py (60s exempt from duration check)."
+  },
+  "ideas-to-build": [
+   "3 facts that sound fake but are true (kinetic text + TTS; facts must be verified real)",
+   "fake text-message story (generic chat UI, original story)",
+   "emoji quiz: guess the word/phrase in 3 seconds",
+   "tier list / ranking (rank teen-life things)",
+   "satisfying physics sim (balls/escape-the-circle) with a question to comment on",
+   "curiosity explainer ('why do we forget dreams?') with animated diagrams; facts verified before posting",
+   "serialized micro-drama with recurring cast (Part 1/Part 2 cliffhangers, 'in a world where...' rules)",
+   "character comedy duo (two recurring characters, e.g. talking pet + owner) built with script -> character -> storyboard -> animate -> captions"
+  ],
+  "celebrity-commentary": {
+   "status": "to build (Omer 2026-11-28)",
+   "what": "Weekly critique / hot take on what big names did THIS WEEK (MrBeast videos, Messi, Ronaldo, Hollywood stars, other high-interest names). Category: commentary.",
+   "guardrails": [
+    "Only real events from the past 7 days, verified with WebSearch in 2+ reliable sources; keep source links in the spec JSON.",
+    "Frame as opinion ('my take', 'hot take'), never as fact; never invent quotes, numbers or events.",
+    "NO likeness of real people: no photos, no AI faces, no caricatures, no voice clones, no deepfakes. Use text, icons, generic graphics, stats, or an original narrator character.",
+    "No copyrighted clips, thumbnails, logos or music.",
+    "Criticize what they DID (the video, the match, the movie choice), never personal attacks, appearance, family, or anything defamatory.",
+    "Avoid sensitive topics (health, legal accusations, tragedies) entirely.",
+    "AI disclosure on, like every post."
+   ]
+  },
+  "history-fact": {
+   "generator": "pipeline/formats/chalk/chalk.py",
+   "style": "chalkboard",
+   "spec": "hist01.json",
+   "notes": "beats with chalk-drawn elements; 'until' erases; ~3.5 min render"
+  },
+  "ai-explained": {
+   "generator": "pipeline/formats/pixel/pixel.py",
+   "style": "pixel-art 8-bit",
+   "spec": "ai01.json",
+   "notes": "180x320 canvas x6; scenes hook/typing/voice/pixels/upload/vote"
+  },
+  "text-story": {
+   "generator": "pipeline/formats/textstory/textstory.py",
+   "style": "original dark chat UI",
+   "spec": "text01.json",
+   "notes": "two TTS voices; needs 'hook' banner for frame 0"
+  }
+ },
+ "open_slots_note": "See week_plan; every 'to build' slot must be filled by the daily run (build 2+ formats per run if needed).",
+ "kpi": {
+  "main": "Stayed-to-watch % (YouTube Studio 'Shown in feed -> chose to view'). <35% = fix the hook; 45%+ = promising. Secondary: avg % viewed, views, comments, shares.",
+  "baselines": {
+   "petty-court ep1": "505 views in 80 min, 24.1% stayed, ~5s avg of 28s (hook too weak)",
+   "best past short": "45.6% stayed, 1,412 views"
+  },
+  "data_sources": [
+   "Metricool per-video YouTube metrics (YTVV*/YTVP*) came back EMPTY on 2026-11-28; only channel-level daily views (YTEV02) work. Retry each run (may fill once Metricool syncs posts it published).",
+   "Fallback for per-video YouTube + stayed-to-watch: YouTube Studio via the built-in browser on Omer's computer, if the device/browser tools are reachable in the run. If not reachable, report channel-level numbers and say per-video data was not available.",
+   "YouTube Studio via the built-in browser on Omer's computer is the PRIMARY per-video source (worked on 2026-11-28 in the analysis thread). Close tabs after."
   ]
+ },
+ "styles": {
+  "source": "Omer's reference Short (10 animation styles): Pixel Art, Watercolor, Chalkboard, Comic Book, PS2 3D, Flat Vector, Shadow Puppet, 3D CGI, Lego Style, Clay 3D",
+  "how": {
+   "pixel-art": "PIL low-res canvas + nearest upscale",
+   "watercolor": "PIL soft shapes + paper texture + edge bleed filters",
+   "chalkboard": "dark green board, chalk-texture strokes, hand-drawn reveal",
+   "comic-book": "panels, halftone dots, thick ink lines, speech bubbles, POW text",
+   "flat-vector": "current PIL style",
+   "shadow-puppet": "black silhouettes on warm backlit cloth",
+   "ps2-3d": "Blender Cycles CPU, low-poly, low-res textures, upscale nearest",
+   "3d-cgi": "Blender Cycles CPU, smooth shading",
+   "lego": "Blender, bricks from primitives with studs",
+   "clay-3d": "Blender, soft subsurf blobs, matte clay material, fingerprint noise"
+  },
+  "blender": "pip install bpy works (Blender 5.3). Eevee FAILS (no GPU). Use Cycles CPU: ~4s/frame at 540x960 16 samples simple scene -> render 12-15fps at 540x960 and upscale, or keep 3D scenes simple. No paid tool needed; AI-video tools (Kling/Veo/Runway) would need a paid account Omer does not have connected."
+ },
+ "week_plan": [
+  {
+   "note": "Commentary also gets a 2nd slot early: 2026-12-01 23:00 if Actually Happened isn't ready."
+  },
+  {
+   "slot": "2026-11-28 23:00",
+   "cat": "engagement",
+   "format": "would-you-rather",
+   "style": "flat-vector",
+   "status": "published"
+  },
+  {
+   "slot": "2026-11-29 03:00",
+   "cat": "engagement",
+   "format": "marble-race",
+   "style": "flat-vector",
+   "status": "published"
+  },
+  {
+   "slot": "2026-11-29 23:00",
+   "cat": "humor",
+   "format": "petty-court ep02",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-11-30 03:00",
+   "cat": "history",
+   "format": "one crazy history fact (curiosity explainer)",
+   "style": "chalkboard",
+   "status": "scheduled",
+   "video": "history-fact hist01: Cleopatra closer to the iPhone than to the pyramids",
+   "metricool_uuid": "7589314241706279596"
+  },
+  {
+   "slot": "2026-11-30 23:00",
+   "cat": "explainer",
+   "format": "Claude/AI explained (e.g. 'Claude made this whole video. Here's how.')",
+   "style": "pixel-art",
+   "status": "scheduled",
+   "video": "ai-explained ai01: No human edited this video",
+   "metricool_uuid": "1475184836950508368"
+  },
+  {
+   "slot": "2026-12-01 03:00",
+   "cat": "humor",
+   "format": "text-message story (original chat UI)",
+   "style": "flat UI",
+   "status": "scheduled",
+   "video": "text-story text01: pizza kidnapped by seagulls",
+   "metricool_uuid": "-1876051222873159297"
+  },
+  {
+   "slot": "2026-12-01 23:00",
+   "cat": "history",
+   "format": "actually-happened ep1 Emu War - 20s version (A/B test A)",
+   "style": "cartoon 3D",
+   "status": "scheduled",
+   "metricool_uuid": "8700124589751879406"
+  },
+  {
+   "slot": "2026-12-02 03:00",
+   "cat": "explainer",
+   "format": "science 'why?' question (e.g. why we forget dreams) - facts verified",
+   "style": "comic-book",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-02 23:00",
+   "cat": "humor",
+   "format": "character comedy duo (recurring pair)",
+   "style": "clay-3d (Blender)",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-03 03:00",
+   "cat": "history",
+   "format": "ranking / tier list (e.g. worst jobs in history)",
+   "style": "character animation synced to narration (like Omer's Colosseum / Da Vinci Shorts); NOT chalkboard",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-03 23:00",
+   "cat": "explainer",
+   "format": "AI/Claude tool tip or 'what if' explainer",
+   "style": "ps2-3d or lego (Blender)",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-04 03:00",
+   "cat": "commentary",
+   "format": "celebrity-commentary: hot take on a big name's move this week",
+   "style": "comic-book or flat-vector, text + icons only",
+   "status": "to build"
+  },
+  {
+   "slot": "2026-12-04 23:00",
+   "cat": "humor",
+   "format": "petty-court ep05",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-12-05 03:00",
+   "cat": "history",
+   "format": "actually-happened ep1 Emu War - 60s version (A/B test B; exempt from <=30s rule for this test only)",
+   "style": "cartoon 3D",
+   "status": "scheduled",
+   "metricool_uuid": "-4716177268762000712"
+  }
+ ],
+ "published": [
+  {
+   "id": "wyr01",
+   "url": "https://www.youtube.com/shorts/q6LL4HstNwk",
+   "at": "2026-11-28 23:00"
+  },
+  {
+   "id": "race01",
+   "url": "https://www.youtube.com/shorts/F-ZUzkAygcc",
+   "at": "2026-11-29 03:00"
+  }
+ ]
 }
