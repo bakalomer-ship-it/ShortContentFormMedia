@@ -70,3 +70,13 @@ Merge them yourself, no need to ask Omer (Omer, 2026-11-29). gh GraphQL is block
 
 ## Quality gates tightened (Omer, 2026-11-29)
 qc.py hard gates now cover the opening (word at frame 0 + motion through the first second), captions (OCR coverage), and the sound mix. See quality/rubric.md. Every new generator must call kit.mix_report and give its opening continuous motion. Videos already in the queue are re-checked with the same gates before they post.
+
+## Skills every video goes through (Omer approved, 2026-11-30)
+Load each with the Skill tool at the step below. They guide the work; they do not replace the quality gate (qc.py + rubric still decide).
+1. **Idea:** `social-media-skills:viral-reverse-engineering`: once per run, study 1-2 successful Shorts in the slot's category and note the pattern you borrow (hook type, pacing, payoff). Never copy content.
+2. **Script:** `social-media-skills:short-form-video-script` for the 3+ drafts, then `social-media-skills:hook-writer` for the first line + frame-0 word.
+3. **Packaging + retention:** `social-media-skills:youtube-shorts` for title, description, tags, loop/payoff and retention checks.
+4. **Voice:** `social-media-skills:ai-voiceover` to pick the Kokoro voice, pace and delivery per format (write for the ear).
+5. **Sound:** `social-media-skills:ai-music-and-sound` for the SFX/music bed. Only self-generated or licensed-safe audio; never trending or copyrighted music.
+6. **3D formats (science, history-3d, clay/lego/PS2):** `anthropic-skills:3d-engineering-animation-guide` for scene, camera and animation choices before writing the scenes module.
+Record in the episode spec JSON which skills were used (`"skills": [...]`) and one line on what each changed.
