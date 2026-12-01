@@ -141,7 +141,7 @@ def main():
         for tt, kind in b.get('sfx', []): mix_place(A, SFX[kind](), b['t0'] + tt)
     pad_t = np.arange(k) / SR  # minimal tension bed: soft low drone + pulse
     bed = (np.sin(2 * np.pi * 55 * pad_t) * .02 + np.sin(2 * np.pi * 82.4 * pad_t) * .012) * (0.6 + 0.4 * (np.sin(2 * np.pi * 2 * pad_t) > 0))
-    A[:k] += bed.astype(np.float32)
+    A[:k] += (bed * s.get('bed_gain', 1.0)).astype(np.float32)
     print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
     cache = {}
     def frame(f):
