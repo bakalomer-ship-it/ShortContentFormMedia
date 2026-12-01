@@ -7,17 +7,78 @@ EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 _k = None
 def font(sz): return ImageFont.truetype(FONT, sz)
 
+_LET = dict(A='Ay', B='Bee', C='See', D='Dee', E='Ee', F='Eff', G='Gee', H='Aitch', J='Jay', K='Kay', X='Ex', Y='Why', Z='Zee')
+def normalize(text):
+    """Spoken form of a script line, ONLY for TTS (captions keep the original text).
+    Fixes: standalone option letters ('A or B' was swallowed), %, $, &, #N, degrees, vs, x-multipliers."""
+    import re
+    L = lambda m: _LET.get(m.group(0), m.group(0))
+    t = re.sub(r'\b([A-HJ-Z])\s+(or|and|vs\.?|versus)\s+([A-HJ-Z])\b', lambda m: f"{_LET.get(m.group(1), m.group(1))} {m.group(2)} {_LET.get(m.group(3), m.group(3))}", text)
+    t = re.sub(r'(?i)\b(option|plan|button|door|choice|team|side|box|answer|card|exhibit|room|line)\s+([A-HJ-Z])\b', lambda m: f"{m.group(1)} {_LET.get(m.group(2), m.group(2))}", t)
+    t = re.sub(r'\b([A-HJ-Z])([?!.,])(\s|$)', lambda m: f"{_LET.get(m.group(1), m.group(1))}{m.group(2)}{m.group(3)}", t) if re.search(r'\b[A-HJ-Z]\s+(or|and)\b', text) else t
+    t = re.sub(r'\$\s?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|trillion|k|m|bn)?\b', lambda m: f"{m.group(1)} {({'k': 'thousand', 'm': 'million', 'bn': 'billion'}.get((m.group(2) or '').lower(), m.group(2) or '')).strip()} dollars".replace('  ', ' '), t)
+    t = re.sub(r'(\d)\s?%', r'\1 percent', t).replace('%', ' percent')
+    t = re.sub(r'#(\d+)', r'number \1', t); t = t.replace('&', ' and ').replace('°', ' degrees')
+    t = re.sub(r'\bvs\.?\b', 'versus', t); t = re.sub(r'(?<![\w])[x×](\d)', r'times \1', t); t = re.sub(r'(\d)[x×]\b', r'\1 times', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
 def tts(text, out, voice="am_puck", speed=1.05, pitch=1.0):
-    """Kokoro TTS -> 48k mono wav, trimmed. Returns duration (s)."""
+    """Kokoro TTS -> 48k mono wav, trimmed gently (no clipped syllable edges). Text is normalize()d first. Returns duration (s)."""
     global _k
     if _k is None:
         from kokoro_onnx import Kokoro
         T = os.environ.get('TTS_DIR', os.path.expanduser('~/.cache/kokoro')) + '/'
         _k = Kokoro(T + 'kokoro.onnx', T + 'voices.bin')
-    a, sr = _k.create(text, voice=voice, speed=speed, lang='en-us'); raw = out + '.raw.wav'; sf.write(raw, a, sr)
-    af = f"asetrate={int(24000*pitch)},aresample=48000,atempo={1/pitch:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    a, sr = _k.create(normalize(text), voice=voice, speed=speed, lang='en-us'); raw = out + '.raw.wav'; sf.write(raw, a, sr)
+    af = (f"asetrate={int(24000*pitch)},aresample=48000,atempo={1/pitch:.4f},silenceremove=start_periods=1:start_threshold=-55dB,"
+          "areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,adelay=30,apad=pad_dur=0.12,afade=t=in:d=0.01")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', af, '-ac', '1', '-ar', str(SR), out], check=True)
     return len(sf.read(out)[0]) / SR
+
+def compress_vo(vo):
+    """Light compression on the voice track (3:1 above -20 dBFS, fast attack) so character switches sound produced, not raw."""
+    import tempfile
+    d = tempfile.mkdtemp(); i, o = d + '/i.wav', d + '/o.wav'; sf.write(i, vo.astype(np.float32), SR)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', i, '-af', 'acompressor=threshold=0.1:ratio=3:attack=5:release=90:makeup=1.6:knee=4', o], check=True)
+    y = sf.read(o)[0].astype(np.float32); return np.pad(y, (0, max(0, len(vo) - len(y))))[:len(vo)]
+
+def duck(rest, vo, depth_db=7, attack=.04, release=.35):
+    """Sidechain auto-ducking: lower music/SFX bed while the voice is talking."""
+    win = int(.03 * SR); env = np.sqrt(np.convolve(vo.astype(np.float64) ** 2, np.ones(win) / win, 'same'))
+    on = (env > 10 ** (-38 / 20)).astype(np.float64); g = np.empty_like(on); a_c, r_c = 1 / (attack * SR), 1 / (release * SR); v = 0.
+    for k in range(0, len(on), 240):  # 5ms control rate
+        tgt = on[k:k + 240].max(); v += (tgt - v) * min(1, (a_c if tgt > v else r_c) * 240); g[k:k + 240] = v
+    return (rest * (1 - g * (1 - 10 ** (-depth_db / 20)))).astype(np.float32)
+
+def ensure_punct(line):
+    """Every script line ends in full punctuation (clean TTS cadence, no trailing-off last word)."""
+    line = line.rstrip(); return line if line[-1:] in '.!?…"\'' else line + '.'
+
+def backdrop(img, box, radius=28, blur=18, dark=.45):
+    """No-text-overlap rule: any hook/CTA/caption sits on its own blurred + darkened panel, never straight on the content."""
+    from PIL import ImageFilter
+    x0, y0, x1, y1 = [int(round(v)) for v in box]; x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(img.width, x1), min(img.height, y1)
+    reg = img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(blur)); reg = Image.eval(reg, lambda v: int(v * (1 - dark)))
+    m = Image.new('L', reg.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, reg.width - 1, reg.height - 1], radius, fill=255); img.paste(reg, (x0, y0), m)
+
+def sfx(name, sr=None):
+    """Synthesised sound effects for sound-words: never let the TTS *read* a sound ('Squawk', 'Achoo', 'Woof'). Play this instead."""
+    sr = sr or SR; rs = np.random.default_rng(7)
+    def call(f0, f1, d, harm=(1, 2, 3), v=.25):
+        t = np.arange(int(d * sr)) / sr; f = np.linspace(f0, f1, len(t)) * (1 + .03 * np.sin(2 * np.pi * 28 * t))
+        ph = 2 * np.pi * np.cumsum(f) / sr; y = sum(np.sin(h * ph) / h for h in harm) + rs.normal(0, .15, len(t))
+        return (y * np.sin(np.linspace(0, np.pi, len(t))) ** .6 * v).astype(np.float32)
+    cat = lambda *xs: np.concatenate(xs).astype(np.float32); gap = lambda d: np.zeros(int(d * sr), np.float32)
+    if name in ('seagull', 'squawk', 'gull'): return cat(call(1900, 1300, .28), gap(.05), call(2000, 1250, .22), gap(.05), call(2100, 1200, .3))
+    if name in ('sneeze', 'achoo'): return cat(call(300, 500, .25, (1, 2), .12), (rs.normal(0, 1, int(.35 * sr)) * np.exp(-np.arange(int(.35 * sr)) / sr * 9) * .4).astype(np.float32))
+    if name in ('bark', 'woof'): return cat(call(500, 350, .14, (1, 2, 3, 4), .35), gap(.08), call(520, 330, .16, (1, 2, 3, 4), .35))
+    if name in ('honk', 'horn'): return call(420, 400, .5, (1, 2, 3, 4, 5), .25)
+    if name in ('ding', 'bell'): return tone(1320, 1.0, .3, 4) + tone(2640, 1.0, .1, 6)
+    raise KeyError(name)
+
+def polish(vo, rest):
+    """Standard voice chain for every format: compress voice, duck the bed under it. Returns (vo, rest, mix)."""
+    v = compress_vo(vo); r = duck(rest, v); return v, r, v + r
 
 _emo = {}
 def emoji(ch, size):
@@ -84,7 +145,7 @@ def loudnorm(path, target=-14.0, _second=False):
             shutil.move(tmp, path)
     return I
 
-def mix_report(out, vo, rest):
+def mix_report(out, vo, rest, script=None):
     """Write <out>.mix.json with how far the voice sits above music+SFX (dB, median over voiced 0.25s windows).
     qc.py hard-fails a video whose voice margin is under 8 dB. Call with the VO stem and everything-else stem."""
     import json
@@ -93,4 +154,7 @@ def mix_report(out, vo, rest):
         v = float(np.sqrt((vo[i:i+n] ** 2).mean())); r = float(np.sqrt((rest[i:i+n] ** 2).mean()))
         if v > 0.01: m.append(20 * np.log10(v / (r + 1e-5)))
     rep = dict(vo_margin_db=round(float(np.median(m)), 1) if m else None, vo_margin_p10=round(float(np.percentile(m, 10)), 1) if m else None)
+    loud = np.nonzero(np.abs(vo) > 10 ** (-45 / 20))[0]
+    rep['vo_end_s'] = round(float(loud[-1]) / SR, 2) if len(loud) else None; rep['audio_len_s'] = round(len(vo) / SR, 2)
+    if script: rep['script'] = script
     json.dump(rep, open(out + '.mix.json', 'w')); return rep

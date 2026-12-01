@@ -8,7 +8,8 @@ Spec: {id, voice, speed, scenes_module, beats:[{vo, scene, sub, top?, callouts:[
 3D renders at 540x960 (fps3d), overlays + audio composed at 1080x1920 30fps. Frame 0 always has subtitle + top text."""
 import sys, os, json, importlib.util, subprocess, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, font, wrap
+from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, font, wrap, polish, backdrop, ensure_punct
+from asr import align_words
 from PIL import Image, ImageDraw, ImageFont
 GOLD, WHITE = (255, 200, 60), (255, 255, 255)
 
@@ -77,21 +78,24 @@ def render_beat(mod, scene, nframes, outdir, anchors_out):
     bpy.ops.render.render(animation=True)
 
 # ---------------- compositing ----------------
-def subtitle(img, text, y=1380):
+def subtitle(img, text, y=1380, upto=None):
+    """Caption from the ORIGINAL script; words appear as they are spoken (upto = number of words said so far)."""
     d = ImageDraw.Draw(img); f = font(66); plain = text.replace('*', '')
     lines = wrap(d, plain, f, 900); lh = 82; bh = len(lines) * lh + 40
-    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov); od.rounded_rectangle([60, y - 20, W - 60, y - 20 + bh], 26, fill=(10, 10, 20, 165)); img.paste(ov, (0, 0), ov)
+    backdrop(img, (60, y - 20, W - 60, y - 20 + bh))
     gold = set(); on = False; words = []
     for tok in text.split():
         st = tok.startswith('*'); en = tok.endswith('*') or tok.endswith('*.') or tok.endswith('*,') or tok.endswith('*?') or tok.endswith('*!')
         if st: on = True
         words.append((tok.replace('*', ''), on))
         if en: on = False
-    wi = 0
+    wi = 0; _cnt = [0]
     for i, l in enumerate(lines):
         n = len(l.split()); seg = words[wi:wi + n]; wi += n
         tw = d.textlength(l, font=f); x = (W - tw) / 2; yy = y + i * lh
         for wd, g in seg:
+            if upto is not None and _cnt[0] >= upto: x += d.textlength(wd + ' ', font=f); _cnt[0] += 1; continue
+            _cnt[0] += 1
             d.text((x, yy), wd, font=f, fill=GOLD if g else WHITE, stroke_width=3, stroke_fill=(0, 0, 0)); x += d.textlength(wd + ' ', font=f)
 
 def callout(img, xy, text, side=1):
@@ -102,7 +106,8 @@ def callout(img, xy, text, side=1):
     d.text((tx, ty), text, font=f, fill=WHITE, stroke_width=4, stroke_fill=(0, 0, 0))
 
 def top_text(img, txt, sz=120):
-    d = ImageDraw.Draw(img); d.text((W // 2, 200), txt, font=font(sz), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0))
+    d = ImageDraw.Draw(img); f = font(sz); tw = d.textlength(txt, font=f)
+    backdrop(img, (W // 2 - tw / 2 - 34, 200 - sz * .62 - 18, W // 2 + tw / 2 + 34, 200 + sz * .62 + 18)); d.text((W // 2, 200), txt, font=font(sz), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0))
 
 def main():
     if sys.argv[1] == '--blender':  # child process: render one beat
@@ -114,10 +119,16 @@ def main():
     spec_p, out = sys.argv[1], sys.argv[2]; f3 = 15
     s = json.load(open(spec_p)); B = s['beats']; work = out + '_w'; os.makedirs(work, exist_ok=True); t = 0.0
     for i, b in enumerate(B):
+        b['vo'] = ensure_punct(b['vo'])
         b['dur'] = tts(b['vo'], f'{work}/vo{i}.wav', b.get('voice', s.get('voice', 'am_michael')), b.get('speed', s.get('speed', 1.12))); b['t0'] = t; t += b['dur'] + s.get('gap', .05)
-    total = t + s.get('end_hold', .9); B[-1]['dur'] += s.get('end_hold', .9)
+    s['end_hold'] = max(.6, s.get('end_hold', .9))  # tail padding: last word never gets cut
+    total = t + s['end_hold']; B[-1]['dur'] += s['end_hold']
+    for i, b in enumerate(B):  # word timings from forced alignment of the VO against the script caption
+        b['wt'] = align_words(f'{work}/vo{i}.wav', b['sub'].replace('*', '').split())
     for i, b in enumerate(B):
         n = int(np.ceil((b['dur'] + .1) * f3)) + 1; d_ = f'{work}/b{i}'
+        have = len([x for x in os.listdir(d_) if x.startswith('f_')]) if os.path.isdir(d_) else 0
+        if have >= n - 6 and os.path.exists(f'{d_}/anchors.json'): n = min(n, have)  # reuse a cached beat that is a few frames short (last frame holds)
         if not os.path.exists(f'{d_}/f_{n:04d}.png'):
             subprocess.run([sys.executable, os.path.abspath(__file__), '--blender', spec_p, str(i), str(n), d_], check=True, stdout=subprocess.DEVNULL)
         b['n'] = n; b['anch'] = json.load(open(f'{d_}/anchors.json'))
@@ -142,7 +153,8 @@ def main():
     pad_t = np.arange(k) / SR  # minimal tension bed: soft low drone + pulse
     bed = (np.sin(2 * np.pi * 55 * pad_t) * .02 + np.sin(2 * np.pi * 82.4 * pad_t) * .012) * (0.6 + 0.4 * (np.sin(2 * np.pi * 2 * pad_t) > 0))
     A[:k] += (bed * s.get('bed_gain', 1.0)).astype(np.float32)
-    print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
+    v2, r2, mx = polish(vo[:k], A[:k] - vo[:k]); A[:k] = mx
+    print('mix', mix_report(out, v2, r2, ' '.join(b['sub'].replace('*', '') for b in B)))
     cache = {}
     def frame(f):
         tt = f / FPS; i = max(j for j, b in enumerate(B) if tt >= b['t0'] or j == 0); b = B[i]; lt = max(0, tt - b['t0'])
@@ -158,7 +170,7 @@ def main():
             if lt >= c.get('at', .25 if i else 0):
                 xy = b['anch'][str(fi)].get(c['anchor']);
                 if xy: callout(img, xy, c['text'], c.get('side', 1 if j % 2 == 0 else -1))
-        subtitle(img, b['sub'])
+        subtitle(img, b['sub'], upto=max(1, sum(1 for w in b['wt'] if w <= lt + .04)))
         if f > 0 and tt < .25: img = Image.blend(img, Image.new('RGB', (W, H), 'white'), (.25 - tt) / .25 * .35)
         return img
     encode(frame, N, A[:k], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))

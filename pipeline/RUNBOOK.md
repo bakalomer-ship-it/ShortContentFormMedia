@@ -80,3 +80,20 @@ Load each with the Skill tool at the step below. They guide the work; they do no
 5. **Sound:** `social-media-skills:ai-music-and-sound` for the SFX/music bed. Only self-generated or licensed-safe audio; never trending or copyrighted music.
 6. **3D formats (science, history-3d, clay/lego/PS2):** `anthropic-skills:3d-engineering-animation-guide` for scene, camera and animation choices before writing the scenes module.
 Record in the episode spec JSON which skills were used (`"skills": [...]`) and one line on what each changed.
+
+## Hard production constraints (Omer, 2026-12-01, from outside feedback on published videos). Apply to EVERY format.
+Scripting:
+1. Every script line ends in full punctuation (`kit.ensure_punct` enforces it). Never end on a dangling phrase ("Court is..."): finish the sentence.
+2. Sound-words are never read by the TTS ("Squawk", "Achoo", "Woof"): use a real SFX (`kit.sfx('seagull'|'sneeze'|'bark'|'honk'|'ding')`; textstory msg `"sfx": "seagull"`).
+3. On-screen claims match the visuals exactly: if the title/hook says "2 seconds", the timer is 2 seconds; numbers on screen = numbers said.
+4. Question/trivia/choice videos reveal text in sync with the narration (word-by-word or block-by-block); option B appears only when the narrator reaches it. Never the whole question at once.
+TTS + captions:
+5. TTS gets `kit.normalize(text)` (done inside `kit.tts`): option letters spelled phonetically ("A or B" -> "Ay or Bee"), %, $, &, #N, vs, x10 spoken. Captions are ALWAYS built from the original script (keep %, $), never from ASR.
+6. Caption timing comes from forced alignment (`asr.align_words`, offline sherpa-onnx model, GitHub release, cached in ~/.cache/asr); toy3d shows words as they are spoken.
+7. Gentle trim (-55 dB) with pre/post pad so syllable edges are never clipped; >= 0.5 s of silence after the last word before the video ends (toy3d end_hold >= 0.6; Petty Court end tail 0.55 s).
+Mix:
+8. `kit.polish(vo, rest)` on every mix: light VO compression (3:1) + sidechain auto-ducking (-7 dB) of music/SFX under speech.
+Layout:
+9. No text over the active content layer: hook banners, CTAs and caption boxes sit on a blurred + darkened backdrop (`kit.backdrop`) or in a dedicated screen zone. Final CTA in chat formats goes on a blurred full-frame layer.
+QC (qc.py, hard gates): `script_words_voiced(asr>=70%)`, `last_sentence_not_cut`, `tail_padding(>=0.4s)`. Pass `--script` when the generator does not write the script into the mix sidecar. Read the "ASR did not hear" warning and judge by ear-proxy (the ASR is small; proper nouns like Pfeffernuesse/1630s show up there harmlessly).
+Rubric adds a manual check: claims on screen match visuals (timers, counts) + staged reveal on question videos.
