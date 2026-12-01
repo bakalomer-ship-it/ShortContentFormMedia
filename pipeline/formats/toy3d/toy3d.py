@@ -18,7 +18,7 @@ def blender_helpers():
     H_ = {}
     def reset():
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 16; s.cycles.use_denoising = True
+        s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = int(os.environ.get('TOY3D_SAMPLES', 16)); s.cycles.use_denoising = True
         s.render.resolution_x, s.render.resolution_y = 540, 960; s.render.image_settings.file_format = 'PNG'
         s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Punchy'
         w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.55, 0.42, 0.3, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .35
@@ -64,7 +64,7 @@ def render_beat(mod, scene, nframes, outdir, anchors_out):
     from bpy_extras.object_utils import world_to_camera_view
     Hh = blender_helpers(); s = Hh['reset'](); s.frame_start, s.frame_end = 1, nframes; s.render.fps = 15
     class Ctx: pass
-    ctx = Ctx(); ctx.nframes = nframes; ctx.h = Hh
+    ctx = Ctx(); ctx.nframes = nframes; ctx.h = Hh; ctx.args = getattr(render_beat, 'args', {})
     anchors = getattr(mod, 'build_' + scene)(ctx) or []
     if s.rigidbody_world: s.rigidbody_world.point_cache.frame_end = nframes; bpy.ops.ptcache.bake_all(bake=True)
     os.makedirs(outdir, exist_ok=True); s.render.filepath = os.path.join(outdir, 'f_####')
@@ -109,11 +109,12 @@ def main():
         spec, i, n, outdir = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
         s = json.load(open(spec)); mp = os.path.join(os.path.dirname(os.path.abspath(spec)), s['scenes_module'])
         sp = importlib.util.spec_from_file_location('scenes', mp); mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+        render_beat.args = s['beats'][i].get('args', {}); s_ = s.get('samples')
         render_beat(mod, s['beats'][i]['scene'], n, outdir, os.path.join(outdir, 'anchors.json')); return
     spec_p, out = sys.argv[1], sys.argv[2]; f3 = 15
     s = json.load(open(spec_p)); B = s['beats']; work = out + '_w'; os.makedirs(work, exist_ok=True); t = 0.0
     for i, b in enumerate(B):
-        b['dur'] = tts(b['vo'], f'{work}/vo{i}.wav', s.get('voice', 'am_michael'), s.get('speed', 1.12)); b['t0'] = t; t += b['dur'] + s.get('gap', .05)
+        b['dur'] = tts(b['vo'], f'{work}/vo{i}.wav', b.get('voice', s.get('voice', 'am_michael')), b.get('speed', s.get('speed', 1.12))); b['t0'] = t; t += b['dur'] + s.get('gap', .05)
     total = t + s.get('end_hold', .9); B[-1]['dur'] += s.get('end_hold', .9)
     for i, b in enumerate(B):
         n = int(np.ceil((b['dur'] + .1) * f3)) + 1; d_ = f'{work}/b{i}'
@@ -131,14 +132,16 @@ def main():
     def noise(d, v, dec): n = rs.normal(0, 1, int(d * SR)).astype(np.float32); return n * np.exp(-np.arange(len(n)) / SR * dec) * v
     SFX = {'hit': lambda: tone(50, .8, .55, 4) + tone(100, .8, .2, 6), 'whoosh': lambda: noise(.35, .05, 3) * np.sin(np.linspace(0, np.pi, int(.35 * SR))).astype(np.float32),
            'chop': lambda: add(noise(.08, .3, 50), tone(160, .12, .25, 30)), 'clink': lambda: add(tone(2400, .25, .1, 12), tone(3100, .2, .06, 14)),
-           'drip': lambda: tone(900, .12, .12, 25), 'pop': lambda: tone(600, .1, .15, 30), 'thud': lambda: tone(70, .3, .4, 12)}
+           'drip': lambda: tone(900, .12, .12, 25), 'pop': lambda: tone(600, .1, .15, 30), 'thud': lambda: tone(70, .3, .4, 12),
+           'stamp': lambda: add(noise(.06, .35, 60), tone(90, .25, .45, 18)), 'coins': lambda: add(*[np.pad(tone(2000 + 300 * j, .2, .07, 15), (int(j * .05 * SR), 0)) for j in range(6)]),
+           'riser': lambda: (noise(1.0, .05, 0) * np.linspace(0, 1, SR)).astype(np.float32)}
     mix_place(A, SFX['hit'](), 0)
     for i, b in enumerate(B):
         if i: mix_place(A, SFX['whoosh'](), max(0, b['t0'] - .12))
         for tt, kind in b.get('sfx', []): mix_place(A, SFX[kind](), b['t0'] + tt)
     pad_t = np.arange(k) / SR  # minimal tension bed: soft low drone + pulse
     bed = (np.sin(2 * np.pi * 55 * pad_t) * .02 + np.sin(2 * np.pi * 82.4 * pad_t) * .012) * (0.6 + 0.4 * (np.sin(2 * np.pi * 2 * pad_t) > 0))
-    A[:k] += bed.astype(np.float32)
+    A[:k] += (bed * s.get('bed_gain', 1.0)).astype(np.float32)
     print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
     cache = {}
     def frame(f):
@@ -149,7 +152,7 @@ def main():
         img = cache[key_].copy()
         if b.get('top'):
             tp = b['top']
-            if isinstance(tp, list): v = tp[0] + (tp[1] - tp[0]) * min(1, lt / max(.5, b['dur'] * .7)); top_text(img, f"{int(round(v))}{tp[2]}")
+            if isinstance(tp, list): v = tp[0] + (tp[1] - tp[0]) * min(1, lt / max(.5, b['dur'] * .7)); top_text(img, f"{tp[3] if len(tp) > 3 else ''}{int(round(v))}{tp[2]}", b.get('top_sz', 110))
             else: top_text(img, tp, b.get('top_sz', 110))
         for j, c in enumerate(b.get('callouts', [])):
             if lt >= c.get('at', .25 if i else 0):

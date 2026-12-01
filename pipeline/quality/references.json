@@ -85,6 +85,18 @@
   },
   "avg": 4.33
  },
+ "comedy-duo": {
+  "id": "duo01",
+  "scores": {
+   "hook": 4,
+   "pacing": 5,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 5
+  },
+  "avg": 4.33
+ },
  "visual-loops": {
   "id": "vl01_ocean",
   "scores": {
