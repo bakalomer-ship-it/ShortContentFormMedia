@@ -111,6 +111,14 @@
    "network": "youtube",
    "post_id": 449108241,
    "title": "Pepper Tried to Win This Argument"
+  },
+  {
+   "id": "hist3d01",
+   "slot": "2026-12-02 23:00",
+   "uuid": "-1511405650320669727",
+   "network": "youtube",
+   "post_id": 449160008,
+   "title": "This Flower Cost as Much as a House"
   }
  ],
  "strategy": {
@@ -338,7 +346,7 @@
    "cat": "history",
    "format": "history-3d ep1 per pipeline/formats/history-3d/SPEC.md (50-60s, Blender minimal 3D)",
    "style": "minimal toy-like 3D (Blender Cycles), 9:16 native framing",
-   "status": "to build",
+   "status": "scheduled",
    "plan": "ep01 Tulip Mania: script+storyboard in pipeline/formats/history-3d/ep01_tulips.md; render with toy3d in the 2026-12-01 run"
   },
   {
@@ -346,7 +354,7 @@
    "cat": "humor",
    "format": "character comedy duo (recurring pair)",
    "style": "clay-3d (Blender)",
-   "status": "to build"
+   "status": "scheduled"
   },
   {
    "slot": "2026-12-03 23:00",
