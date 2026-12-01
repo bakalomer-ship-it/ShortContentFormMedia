@@ -5,7 +5,7 @@ frame 0 = first panel complete with burst + caption (hook rule)."""
 import sys, os, json, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, emoji, wrap
+from kit import polish, ensure_punct, mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm, emoji, wrap
 FD = os.path.join(os.path.dirname(__file__), '..', 'common', 'fonts')
 def BANG(sz): return ImageFont.truetype(os.path.join(FD, 'Bangers-Regular.ttf'), sz)
 def CAP(sz): return ImageFont.truetype(os.path.join(FD, 'ComicNeue-Bold.ttf'), sz)
@@ -48,7 +48,7 @@ def main():
     s = json.load(open(sys.argv[1])); out = sys.argv[2]; tmp = out + '_vo'; os.makedirs(tmp, exist_ok=True)
     B = s['beats']; t = 0.0
     for i, b in enumerate(B):
-        b['dur'] = tts(b['vo'], f'{tmp}/{i}.wav', s.get('voice', 'af_nicole'), s.get('speed', 1.15)); b['t0'] = t; t += b['dur'] + s.get('gap', .1)
+        b['dur'] = tts(ensure_punct(b['vo']), f'{tmp}/{i}.wav', s.get('voice', 'af_nicole'), s.get('speed', 1.15)); b['t0'] = t; t += b['dur'] + s.get('gap', .1)
     total = t + s.get('end_hold', 1.2); N = int(total * FPS); k = int(total * SR)
     A = np.zeros(k + SR, np.float32)
     for i, b in enumerate(B): mix_place(A, sf.read(f'{tmp}/{i}.wav')[0].astype(np.float32), b['t0'])
@@ -83,7 +83,7 @@ def main():
         if f > 0 and tt < .3:  # hit flash
             cur = Image.blend(cur, Image.new('RGB', (W, H), 'white'), (.3 - tt) / .3 * .5)
         return cur
-    print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
+    _v, _r, A[:k] = polish(vo[:k], A[:k] - vo[:k]); print('mix', mix_report(out, _v, _r, ' '.join(b['vo'] for b in B)))
     encode(frame, N, A[:k], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
 
 if __name__ == '__main__': main()

@@ -27,7 +27,7 @@ plan = [
     (3, 0.12, "defendant"),
     (4, 0.05, "gasp"),
     (5, 0.10, "witness"),
-    (None, 0.10, "bean"),
+    # (None, 0.10, "bean"),  custody gag dropped 2026-12-01 to fit "Court is adjourned." + 0.55s tail inside 20s
     (6, 0.10, "lean"),
     (7, 0.12, "end"),
 ]
@@ -35,12 +35,13 @@ segs = []
 t = 0.0
 for li, gap, vis in plan:
     if li is None:
-        dur = 1.0  # short beat keeps Shorts <=20s
+        # end segment carries a 0.55s tail so the last word is never cut (Omer 2026-12-01)
+        dur = 0.6  # short beat keeps Shorts <=20s
         segs.append(dict(vis=vis, start=t, vo_start=None, end=t + gap + dur, line=None))
     else:
         d = meta[li]["dur"]
         pre = gap  # room for the stamp
-        segs.append(dict(vis=vis, start=t, vo_start=t + pre, end=t + pre + d + (0.0 if vis == "end" else 0.12), line=li))
+        segs.append(dict(vis=vis, start=t, vo_start=t + pre, end=t + pre + d + (0.55 if vis == "end" else 0.07), line=li))
     t = segs[-1]["end"]
 TOTAL = t
 NF = int(math.ceil(TOTAL * FPS))

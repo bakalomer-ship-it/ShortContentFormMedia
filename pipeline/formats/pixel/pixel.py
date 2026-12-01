@@ -4,7 +4,7 @@ Scenes: hook, typing, voice, pixels, upload, vote. Frame 0 = hook scene fully on
 import sys, os, json, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from kit import mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm
+from kit import polish, ensure_punct, mix_report, W, H, FPS, SR, tts, tone, mix_place, encode, loudnorm
 FD = os.path.join(os.path.dirname(__file__), '..', 'common', 'fonts')
 S = 6; w, h = W // S, H // S
 def F(sz): return ImageFont.truetype(os.path.join(FD, 'PressStart2P-Regular.ttf'), sz)
@@ -54,7 +54,7 @@ def main():
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]; tmp = out + '_vo'; os.makedirs(tmp, exist_ok=True)
     B = spec['beats']; t = 0.0
     for i, b in enumerate(B):
-        p = f'{tmp}/{i}.wav'; b['dur'] = tts(b['vo'], p, spec.get('voice', 'am_eric'), spec.get('speed', 1.15)); b['t0'] = t; t += b['dur'] + b.get('gap', .12)
+        p = f'{tmp}/{i}.wav'; b['dur'] = tts(ensure_punct(b['vo']), p, spec.get('voice', 'am_eric'), spec.get('speed', 1.15)); b['t0'] = t; t += b['dur'] + b.get('gap', .12)
     total = t + spec.get('tail', 1.0); N = int(total * FPS)
     A = np.zeros(int(total * SR) + SR, np.float32); vo = np.zeros_like(A)
     for i, b in enumerate(B): mix_place(vo, sf.read(f'{tmp}/{i}.wav')[0].astype(np.float32), b['t0'])
@@ -119,7 +119,7 @@ def main():
         big = im.resize((W, H), Image.NEAREST)
         if f == 0 or tt < .12: pass
         return big
-    k = int(total * SR); print('mix', mix_report(out, vo[:k], A[:k] - vo[:k]))
+    k = int(total * SR); _v, _r, A[:k] = polish(vo[:k], A[:k] - vo[:k]); print('mix', mix_report(out, _v, _r, ' '.join(b['vo'] for b in B)))
     encode(frame, N, A[:k], out); print('LUFS before', loudnorm(out), 'dur', round(total, 2))
 
 if __name__ == '__main__': main()
