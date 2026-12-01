@@ -1,4 +1,4 @@
-{"id":"hist3d01","voice":"bm_fable","speed":1.05,"scenes_module":"hist3d01_scenes.py","end_hold":1.2,"gap":0.08,
+{"id":"hist3d01","voice":"bm_fable","speed":1.05,"scenes_module":"hist3d01_scenes.py","end_hold":2.4,"gap":0.08,
  "skills":{"viral-reverse-engineering":"object-as-thesis + running counter + debatable closing question (pipeline/research/2026-12-01_viral_teardown.md)",
    "short-form-video-script":"17 beats, 4-8 word captions, visual change every 2-4s, ending loops back to the opening tulip",
    "hook-writer":"chose a specificity hook ('as much as a house') over a question hook; frame-0 words '1 FLOWER = 1 HOUSE?'",

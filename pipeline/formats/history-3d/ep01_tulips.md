@@ -1,16 +1,28 @@
-# History-3D ep1: Tulip Mania (target 54s, 129 words)
+# History-3D ep1: Tulip Mania (final 50s)
 
 **Title:** This Flower Cost as Much as a House
 **Hook (0-3s):** a single striped tulip on a plinth next to a tiny canal house, same size. Word on screen at frame 0: "1 FLOWER = 1 HOUSE?"
 
-## 1. Timed VO script
-| Time | VO |
-|---|---|
-| 00:00-00:03 | This flower once cost as much as a house in Amsterdam. |
-| 00:03-00:12 | In the 1630s, tulips were the hottest luxury in the Dutch Republic. The rarest had wild flame stripes, caused, we now know, by a virus. |
-| 00:13-00:24 | Soon people traded bulbs they had never seen. Contracts for bulbs still in the ground changed hands in taverns, again and again. Prices climbed every week. |
-| 00:25-00:44 | Then, in February 1637, at a bulb auction in Haarlem, buyers simply did not show up. Nobody wanted to pay. Contracts worth fortunes became paper, and the trade froze. |
-| 00:45-00:56 | But here is the twist. When historians checked the records, they found almost no one went bankrupt. Most of the panic came from pamphlets and sermons. So... was Tulip Mania even real? |
+## 1. Timed VO script (final, as rendered: 50.0s, 111 words, voice bm_fable @1.05)
+| Start | VO | Top text |
+|---|---|---|
+| 00:00.0 | This flower once cost as much as a house. | 1 FLOWER = 1 HOUSE? |
+| 00:03.0 | The Dutch Republic, the sixteen-thirties. | 1630s |
+| 00:05.6 | Tulips were the hottest luxury in town. |  |
+| 00:08.3 | The rarest ones had wild flame stripes. |  |
+| 00:11.3 | We now know a virus caused them. |  |
+| 00:13.6 | Soon, people traded bulbs they'd never seen. |  |
+| 00:16.8 | Contracts changed hands in taverns, again and again. | [1, 9, ' TRADES'] |
+| 00:20.3 | The bulbs were still in the ground. |  |
+| 00:22.5 | And prices climbed, every week. | [1, 10, '', 'WEEK '] |
+| 00:25.0 | Then, February sixteen thirty-seven. An auction in Haarlem. | FEB 1637 |
+| 00:29.1 | The buyers didn't show up. |  |
+| 00:31.1 | Nobody wanted to pay. | [100, 5, '%', 'PRICE '] |
+| 00:33.0 | Contracts worth fortunes became paper. |  |
+| 00:36.0 | But here's the twist. |  |
+| 00:37.5 | Historians checked the records. Almost no one went bankrupt. | BANKRUPTCIES: ALMOST NONE |
+| 00:41.6 | The panic mostly came from pamphlets and sermons. |  |
+| 00:44.9 | So... was Tulip Mania even real? | REAL OR MYTH? |
 
 Sources: Anne Goldgar, *Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age* (2007); Britannica "Tulip mania"; Smithsonian Magazine "There Never Was a Real Tulip Fever" (2018). Prices are "reportedly"/"as much as" (contemporary accounts compare a Semper Augustus bulb with a canal house).
 

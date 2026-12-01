@@ -76,6 +76,12 @@ def loudnorm(path, target=-14.0, _second=False):
         m2 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
         I2 = [float(l.split()[1]) for l in m2.splitlines() if l.strip().startswith('I:')][-1]
         if abs(I2 - target) > .8: loudnorm(path, target, _second=True)
+        m3 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        tp = [float(l.split()[1]) for l in m3.splitlines() if l.strip().startswith('Peak:')]
+        if tp and tp[-1] > -1.3:  # AAC/intersample overshoot: true-peak-aware loudnorm as a safety pass
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-c:v', 'copy', '-af', f'loudnorm=I={target - .5}:TP=-2.0:LRA=11',
+                            '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp], check=True)
+            shutil.move(tmp, path)
     return I
 
 def mix_report(out, vo, rest):
