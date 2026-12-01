@@ -102,7 +102,8 @@
    "id": "sci01",
    "slot": "2026-12-02 03:00",
    "uuid": "-1926629791797065271",
-   "network": "youtube"
+   "network": "youtube",
+   "file": "media/science-why/sci01_v2.mp4"
   },
   {
    "id": "duo01",
@@ -110,7 +111,8 @@
    "uuid": "7020438643137331768",
    "network": "youtube",
    "post_id": 449108241,
-   "title": "Pepper Tried to Win This Argument"
+   "title": "Pepper Tried to Win This Argument",
+   "file": "media/comedy-duo/duo01_v2.mp4"
   },
   {
    "id": "hist3d01",
@@ -118,7 +120,8 @@
    "uuid": "-1511405650320669727",
    "network": "youtube",
    "post_id": 449160008,
-   "title": "This Flower Cost as Much as a House"
+   "title": "This Flower Cost as Much as a House",
+   "file": "media/history-3d/hist3d01_v2.mp4"
   }
  ],
  "strategy": {
@@ -129,7 +132,8 @@
    "Follow week_plan; Petty Court max 1-2 per week.",
    "Build as many new formats as needed to fill the next 48h of week_plan (2+ per run), quality gate still mandatory.",
    "Each new video also varies the visual STYLE (styles list) - anti-template.",
-   "Merge PRs to the media repo yourself without asking (Omer, 2026-11-29). Use REST: gh api -X PUT repos/bakalomer-ship-it/ShortContentFormMedia/pulls/N/merge (GraphQL is blocked)."
+   "Merge PRs to the media repo yourself without asking (Omer, 2026-11-29). Use REST: gh api -X PUT repos/bakalomer-ship-it/ShortContentFormMedia/pulls/N/merge (GraphQL is blocked).",
+   "2026-12-01 Omer: hard production constraints (RUNBOOK 'Hard production constraints'): punctuation + finished sentences, >=0.5s tail, kit.normalize for TTS, script captions word-synced via forced alignment, staged reveal, claims match visuals, SFX for sound-words, kit.polish ducking/compression, no text over content (kit.backdrop)."
   ],
   "shorts_rules": [
    "Target <=20s (hard max 30s).",
