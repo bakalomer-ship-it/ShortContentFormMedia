@@ -23,3 +23,9 @@ Fail -> fix the specific issue and re-render (max 2 retries); still failing -> d
 A new episode that scores **higher** than the reference on average becomes the new reference (`score.py --promote`).
 
 Record every score: `python pipeline/quality/score.py VIDEO_ID --series S --hook 4 --pacing 4 --captions 5 --sound 4 --payoff 4 --originality 4 [--promote] [--note "..."]`
+
+## Added 2026-12-01 (Omer): also fail the video (fix before posting) if
+- text on screen promises something the visuals do not do (title says 2 seconds, timer counts 3);
+- a question/choice video shows all the text at once instead of revealing it with the narration;
+- a hook/CTA sits directly on busy content without a blurred/dark backdrop;
+- the TTS reads a sound-word instead of a real SFX, or the last sentence is cut off (qc.py also gates this).
