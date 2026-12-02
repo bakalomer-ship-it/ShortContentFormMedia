@@ -58,7 +58,24 @@ def scatter():
         i = int(rng.random() * 1.2 * SR); s = peck() * 0.8; out[i:i + len(s)] += s
     return out + whoosh(0.6, 300, 2500)[:len(out)] * 1.0 if False else out + np.pad(whoosh(0.6, 300, 2500), (0, len(out) - int(0.6 * SR)))
 
+def oink():
+    d = 0.32; tt = t_(d); f = 140 + 60 * np.sin(2 * np.pi * 3 * tt); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sign(np.sin(ph)) * 0.5 + lp(noise(d), 900) * 1.2; return np.tanh(bp(x, 200, 1600) * 2) * env(len(tt), 0.02, 0.1) * 0.5
+def oinks(): return np.concatenate([oink(), np.zeros(int(0.06 * SR)), oink() * 0.8])
+def rifle(): x = shot1() * 1.3; return np.concatenate([x, lp(noise(0.5), 500) * np.exp(-t_(0.5) * 6) * 0.4])
+def cannon(): return boom(1.1, 40) * 1.1
+def drums(d=2.2):
+    out = np.zeros(int((d + 0.2) * SR)); s = hp(noise(0.07), 1500) * np.exp(-t_(0.07) * 45) * 0.5
+    for k in range(int(d / 0.18)): i = int(k * 0.18 * SR); out[i:i + len(s)] += s * (1.0 if k % 4 == 0 else 0.55)
+    return out
+def coin(): return np.concatenate([np.sin(2 * np.pi * 2400 * t_(0.25)) * np.exp(-t_(0.25) * 12) * 0.3, np.zeros(1)])
+def harp():
+    out = np.zeros(int(1.6 * SR))
+    for k, m in enumerate([72, 76, 79, 84, 88]):
+        f = 440 * 2 ** ((m - 69) / 12); x = np.sin(2 * np.pi * f * t_(1.0)) * np.exp(-t_(1.0) * 3.5) * 0.18; i = int(k * 0.09 * SR); out[i:i + len(x)] += x
+    return out
 BANK = {
+    'oink': oinks, 'rifle': rifle, 'cannon': cannon, 'drums': drums, 'coin': coin, 'harp': harp,
     'mg_burst_long': lambda: burst(2.0, 15), 'mg_burst': lambda: burst(0.8, 15), 'sad_trombone': trombone, 'peck': peck,
     'crate_slam': lambda: boom(0.7, 50) + np.pad(whoosh(0.3, 1500, 300), (0, int(0.4 * SR))) * 0 , 'truck_arrive': lambda: engine(1.9, 45, 30),
     'ammo_thud': lambda: boom(0.4, 70) * 0.8, 'mg_click': lambda: np.concatenate([burst(0.25, 15), click()]), 'jam_clunk': clunk,
@@ -76,10 +93,10 @@ for e in SFX: add(sfx, BANK[e['name']](), e['t'], e['gain'])
 for l in tl['lines'][1:]: add(sfx, whoosh(0.3), l['t0'] - 0.2, 0.35)
 
 # --- original music bed: bouncy comic march, 132 bpm, C major-ish with a cheeky minor turn
-bpm = 132; beat = 60 / bpm; mus = np.zeros(N)
+MU = tl.get('music', {}); bpm = MU.get('bpm', 132); TR = MU.get('transpose', 0); beat = 60 / bpm; mus = np.zeros(N)
 prog = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (43, [55, 59, 62])]
 def note(midi, d, kind):
-    f = 440 * 2 ** ((midi - 69) / 12); tt = t_(d)
+    f = 440 * 2 ** ((midi + TR - 69) / 12); tt = t_(d)
     if kind == 'bass': x = np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(4 * np.pi * f * tt); return x * np.exp(-tt * 5) * 0.45
     if kind == 'pluck': x = sum(np.sin(2 * np.pi * f * h * tt) / h ** 1.5 for h in range(1, 6)); return x * np.exp(-tt * 14) * 0.18
     if kind == 'whistle': return np.sin(2 * np.pi * f * tt + 0.3 * np.sin(2 * np.pi * 5.5 * tt)) * env(len(tt), 0.02, 0.06) * 0.09
@@ -104,7 +121,12 @@ for i, l in enumerate(tl['lines']):
 vo = np.tanh(vo * 1.6) / 1.2
 # duck music under voice
 envv = np.abs(vo); k = int(0.08 * SR); sm = np.convolve(envv, np.ones(k) / k, 'same'); duck = 1 - 0.55 * np.clip(sm / 0.05, 0, 1)
-mix = vo * 1.0 + mus * duck * 0.55 + sfx * 0.42
+rest = mus * duck * 0.36 + sfx * 0.34
+import os as _os; sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'common'))
+from kit import duck as _duck, mix_report as _mr
+rest = _duck(rest.astype(np.float32), vo.astype(np.float32), depth_db=6)  # extra sidechain ducking on top of the music duck (SFX too)
+mix = vo * 1.0 + rest
+_sc = 0.95 / (np.max(np.abs(mix)) + 1e-9); print('mix', _mr(OUT, (vo * _sc).astype(np.float32), (rest * _sc).astype(np.float32), ' '.join(l['text'] for l in tl['lines'])))
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.95
 sf.write(OUT, np.stack([mix, mix], 1), SR)
 print('ok', OUT, round(len(mix) / SR, 2))

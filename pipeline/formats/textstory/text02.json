@@ -1,0 +1,30 @@
+{
+ "id": "text02",
+ "contact": "Little Brother",
+ "avatar": "😇",
+ "them_voice": "am_puck",
+ "me_voice": "af_nova",
+ "speed": 1.22,
+ "gap": 0.06,
+ "end_hold": 1.6,
+ "skills": ["viral-reverse-engineering","short-form-video-script","hook-writer","youtube-shorts","ai-voiceover","ai-music-and-sound"],
+ "drafts": [
+  "Grandma joins the family group chat and replies-all to everything (slow start)",
+  "Roommate 'borrowed' your car for a quick trip... to another state (good, saved for later)",
+  "Little brother traded your PS5 for something 'way better' (chosen: conflict in message 1, relatable sibling complaint)"
+ ],
+ "theme": {"bg": [14, 20, 28], "head": [24, 34, 46], "them": [44, 60, 74], "me": [32, 150, 110], "text": [250, 250, 250], "sub": [150, 165, 175]},
+ "msgs": [
+  {"who": "them", "t": "good news. i traded your PS5", "vo": "Good news. I traded your P S five."},
+  {"who": "me", "t": "YOU WHAT", "vo": "You what?!"},
+  {"who": "them", "t": "for something WAY better", "vo": "For something way better."},
+  {"who": "me", "t": "what is it", "vo": "What is it?"},
+  {"who": "them", "t": "a rock", "vo": "A rock."},
+  {"who": "them", "t": "but it has a face", "vo": "But it has a face."},
+  {"who": "me", "t": "MOM", "vo": "Mom!"},
+  {"who": "them", "t": "she said it's a fair trade", "vo": "She said it's a fair trade."},
+  {"who": "them", "t": "", "emoji": "🪨", "sfx": "ding"}
+ ],
+ "end": {"text": "Keep the rock or get revenge?", "emoji": "👇"},
+ "hook": "HE TRADED MY PS5"
+}

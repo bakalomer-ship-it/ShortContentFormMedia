@@ -18,6 +18,12 @@ def normalize(text):
     t = re.sub(r'\b([A-HJ-Z])([?!.,])(\s|$)', lambda m: f"{_LET.get(m.group(1), m.group(1))}{m.group(2)}{m.group(3)}", t) if re.search(r'\b[A-HJ-Z]\s+(or|and)\b', text) else t
     t = re.sub(r'\$\s?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|trillion|k|m|bn)?\b', lambda m: f"{m.group(1)} {({'k': 'thousand', 'm': 'million', 'bn': 'billion'}.get((m.group(2) or '').lower(), m.group(2) or '')).strip()} dollars".replace('  ', ' '), t)
     t = re.sub(r'(\d)\s?%', r'\1 percent', t).replace('%', ' percent')
+    def _yr(m):
+        n = int(m.group(1)); o = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+        tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+        two = lambda k: o[k] if k < 20 else tens[k // 10] + ('-' + o[k % 10] if k % 10 else '')
+        hi, lo = divmod(n, 100); return two(hi) + (' hundred' if lo == 0 else (' oh ' + o[lo] if lo < 10 else ' ' + two(lo)))
+    t = re.sub(r'(?<![\d,.$])\b(1[1-9]\d\d)\b(?!\d|,\d|\s*(?:%|percent|people|soldiers|men|dollars|miles|bullets|emus))', _yr, t)  # years are said 'eighteen fifty-nine'
     t = re.sub(r'#(\d+)', r'number \1', t); t = t.replace('&', ' and ').replace('°', ' degrees')
     t = re.sub(r'\bvs\.?\b', 'versus', t); t = re.sub(r'(?<![\w])[x×](\d)', r'times \1', t); t = re.sub(r'(\d)[x×]\b', r'\1 times', t)
     return re.sub(r'\s+', ' ', t).strip()

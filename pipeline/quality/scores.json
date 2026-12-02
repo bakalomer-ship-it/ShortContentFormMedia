@@ -142,5 +142,21 @@
   "passed": true,
   "note": "first Blender toy-3D history ep, 50s allow-long per SPEC; underground callout weak",
   "at": "2026-12-01T10:26+00:00"
+ },
+ {
+  "id": "text02",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "sibling PS5->rock; fixes applied: CTA on blurred layer, SFX ding instead of a sound-word",
+  "at": "2026-12-02T08:56+00:00"
  }
 ]

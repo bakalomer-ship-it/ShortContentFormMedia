@@ -1,0 +1,45 @@
+{
+ "lines": [
+  "In 1859, America and Britain almost went to war over a pig.",
+  "A farmer shot a British pig for eating his potatoes.",
+  "He offered $10. The British wanted $100.",
+  "So America sent soldiers.",
+  "Britain sent warships.",
+  "Soon, 461 soldiers faced five warships.",
+  "Then a British admiral refused to fight over a pig.",
+  "The only casualty? The pig."
+ ],
+ "beats": {
+  "hook": 0,
+  "shot": 1,
+  "offer": 2,
+  "troops": 3,
+  "ships": 4,
+  "standoff": 5,
+  "admiral": 6,
+  "end": 7
+ },
+ "gap": 0.12,
+ "voice": "am_michael",
+ "speed": 1.4,
+ "episode": "ep/pig.js",
+ "skills": [
+  "viral-reverse-engineering",
+  "short-form-video-script",
+  "hook-writer",
+  "youtube-shorts",
+  "ai-voiceover",
+  "ai-music-and-sound",
+  "anthropic-skills:3d-engineering-animation-guide"
+ ],
+ "drafts": [
+  "Britain and America nearly fought a war... over one pig (chosen: conflict in second 1)",
+  "A pig ate some potatoes. Then 2,600 soldiers showed up.",
+  "The Pig War: 12 years, 0 human casualties"
+ ],
+ "facts": "Pig War, San Juan Island, 1859: on June 15 American settler Lyman Cutlar shot a Hudson's Bay Company pig rooting in his potato garden; he offered $10, the British demanded $100 and threatened arrest. US Army Capt. George Pickett landed 64 men; by late August 461 Americans with 14 cannons faced 5 British warships (70 guns, ~2,140 men). Rear Admiral Robert L. Baynes refused Governor Douglas's order to engage, saying he would not 'involve two great nations in a war over a squabble about a pig'. Joint occupation until 1872 arbitration by Kaiser Wilhelm I gave the islands to the US. The only casualty was the pig. Sources: US National Park Service (San Juan Island NHP, 'The Pig War'); Britannica 'Pig War'; Wikipedia 'Pig War (1859)'.",
+ "music": {
+  "bpm": 118,
+  "transpose": -3
+ }
+}
