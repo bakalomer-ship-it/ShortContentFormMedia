@@ -124,6 +124,22 @@
    "file": "media/history-3d/hist3d01_v2.mp4"
   },
   {
+   "id": 450656521,
+   "date": "2026-12-03T23:00",
+   "series": "actually-happened",
+   "ep": "pig20",
+   "file": "media/actually-happened/pig20.mp4",
+   "title": "America Almost Went to War Over a Pig"
+  },
+  {
+   "id": 450656535,
+   "date": "2026-12-04T03:00",
+   "series": "text-story",
+   "ep": "text02",
+   "file": "media/text-story/text02.mp4",
+   "title": "My Brother Traded My PS5 for... This"
+  },
+  {
    "id": "visual-loops/vl01_ocean",
    "when": "2026-12-06T03:00",
    "uuid": "595140140985633052",
@@ -187,6 +203,22 @@
     "anthropic-skills:3d-engineering-animation-guide (3D formats)"
    ],
    "see": "RUNBOOK.md 'Skills every video goes through'"
+  },
+  "direction_2026_12_02": {
+   "decided_by": "Omer 2026-12-02 ('the Emu video went great, this should be the channel direction')",
+   "evidence": "Emu War 20s: 42% stayed-to-watch, best so far; top performers have character conflict/twist in second 1",
+   "main_format": "actually-happened (crazy true story, cartoon 3D, fast narration) at the 23:00 slot EVERY day",
+   "second_slot_03": "rotate the next-best: petty-court (relatable-complaint hooks), text-message stories, would-you-rather (staged reveal)",
+   "dropped": [
+    "marble/satisfying races",
+    "question-opening explainers",
+    "AI-explains-itself"
+   ],
+   "on_hold": [
+    "history-3d (decide after Tulip Mania stats)",
+    "celebrity commentary (not tested; low priority)"
+   ],
+   "every_episode": "character conflict or twist inside second 1; new world/palette/cast/music per episode (anti-template)"
   }
  },
  "formats": {
@@ -383,18 +415,20 @@
   },
   {
    "slot": "2026-12-03 23:00",
-   "cat": "explainer",
-   "format": "AI/Claude tool tip or 'what if' explainer",
-   "style": "ps2-3d or lego (Blender)",
-   "status": "to build"
+   "cat": "history (crazy true story)",
+   "format": "actually-happened ep2: The Pig War (1859)",
+   "style": "cartoon 3D (three.js)",
+   "status": "scheduled",
+   "note": "replaces AI-tip slot after Omer 2026-12-02 pivot"
   },
   {
    "slot": "2026-12-04 03:00",
-   "cat": "commentary",
-   "format": "celebrity-commentary: hot take on a big name's move this week",
-   "style": "comic-book or flat-vector, text + icons only",
-   "status": "to build",
-   "generator_ready": "pipeline/formats/comic/comic.py (comic-book panels, built 2026-11-30)"
+   "cat": "humor",
+   "format": "text-message story ep2 (with 2026-12-01 fixes)",
+   "style": "flat UI",
+   "status": "scheduled",
+   "generator_ready": "pipeline/formats/comic/comic.py (comic-book panels, built 2026-11-30)",
+   "note": "replaces celebrity-comic slot after pivot"
   },
   {
    "slot": "2026-12-04 23:00",
@@ -413,10 +447,11 @@
   },
   {
    "slot": "2026-12-05 23:00",
-   "cat": "history",
-   "format": "history-3d ep2 per pipeline/formats/history-3d/SPEC.md (different era/topic from ep1); Omer 2026-11-30 asked for more history-3d AND keep science",
-   "style": "minimal toy-like 3D (Blender Cycles), 9:16 native framing",
-   "status": "to build"
+   "cat": "history (crazy true story)",
+   "format": "actually-happened ep3",
+   "style": "cartoon 3D (three.js)",
+   "status": "planned",
+   "note": "replaces history-3d ep2; history-3d continues only if Tulip Mania performs"
   },
   {
    "slot": "2026-12-06 03:00",

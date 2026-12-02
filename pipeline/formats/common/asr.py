@@ -49,14 +49,37 @@ def match(script_words, heard):
             if best is not None and difflib.SequenceMatcher(None, w, b[best]).ratio() >= .6: out[i] = best
     return out
 
+_ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def _num(n):
+    if n < 20: return [_ONES[n]]
+    if n < 100: return [_TENS[n // 10]] + ([_ONES[n % 10]] if n % 10 else [])
+    if n < 1000: return [_ONES[n // 100], 'hundred'] + (_num(n % 100) if n % 100 else [])
+    if 1100 <= n <= 1999 and n % 100: return _num(n // 100) + (['oh'] if n % 100 < 10 else []) + _num(n % 100)  # years: eighteen fifty nine
+    return _num(n // 1000) + ['thousand'] + (_num(n % 1000) if n % 1000 else [])
+
+def spoken(word):
+    """How the TTS says a script word, as a list of plain lowercase tokens (for alignment only)."""
+    w = word.strip()
+    m = re.fullmatch(r'[$]?([0-9][0-9,]*)(%|s)?[.,?!:;]*', w)
+    if m:
+        n = int(m.group(1).replace(',', '')); toks = _num(n) if n < 10000 else [m.group(1)]
+        return toks + (['percent'] if m.group(2) == '%' else []) + (['dollars'] if w.startswith('$') else [])
+    return [_norm(w)] if _norm(w) else []
+
 def align_words(wav, words, dur=None):
     """Start time (s) for each script word inside one VO clip. Unmatched words are interpolated by character length."""
     import soundfile as sf
     dur = dur or sf.info(wav).duration
     try: heard = transcribe(wav)
     except Exception: heard = []
-    m = match(words, heard) if heard else [None] * len(words)
-    st = [heard[j][1] if j is not None else None for j in m]
+    toks, owner = [], []
+    for i, w in enumerate(words):
+        for tk in spoken(w) or ['']: toks.append(tk); owner.append(i)
+    mt = match(toks, heard) if heard else [None] * len(toks)
+    st = [None] * len(words)
+    for k, j in enumerate(mt):
+        if j is not None and st[owner[k]] is None and (k == 0 or owner[k - 1] != owner[k] or all(mt[q] is None for q in range(k) if owner[q] == owner[k])): st[owner[k]] = heard[j][1]
     if st and st[0] is None: st[0] = 0.0
     cl = np.cumsum([0] + [len(w) + 1 for w in words]); tot = cl[-1]
     for i in range(len(st)):
