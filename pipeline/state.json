@@ -219,6 +219,16 @@
     "celebrity commentary (not tested; low priority)"
    ],
    "every_episode": "character conflict or twist inside second 1; new world/palette/cast/music per episode (anti-template)"
+  },
+  "cadence_test_2026_12_03": {
+   "by": "Omer",
+   "rule": "3 uploads/day: 23:00 Actually Happened, 03:00 + 07:00 rotate Petty Court / text story / WYR (no same format twice in a day or in consecutive slots). Measure views/day vs 2/day baseline; Friday report gives keep/revert verdict for Omer.",
+   "slots_il": [
+    "23:00",
+    "03:00",
+    "07:00"
+   ],
+   "started": "2026-12-04 07:00"
   }
  },
  "formats": {
@@ -431,10 +441,17 @@
    "note": "replaces celebrity-comic slot after pivot"
   },
   {
-   "slot": "2026-12-04 23:00",
+   "slot": "2026-12-04 07:00",
    "cat": "humor",
-   "format": "petty-court ep05",
+   "format": "petty-court ep05 (moved from Dec 4 23:00, rebalance 2026-12-03)",
    "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-12-04 23:00",
+   "cat": "history (crazy true story)",
+   "format": "actually-happened ep3: Wojtek the soldier bear (moved from Dec 5 23:00)",
+   "style": "cartoon 3D (three.js)",
    "status": "scheduled"
   },
   {
@@ -446,12 +463,54 @@
    "metricool_uuid": "-4716177268762000712"
   },
   {
+   "slot": "2026-12-05 07:00",
+   "cat": "humor",
+   "format": "text-message story ep3: roommate took my car to Ohio",
+   "style": "flat UI",
+   "status": "scheduled"
+  },
+  {
    "slot": "2026-12-05 23:00",
    "cat": "history (crazy true story)",
-   "format": "actually-happened ep3: Wojtek the soldier bear (WWII)",
+   "format": "actually-happened ep4",
    "style": "cartoon 3D (three.js)",
-   "status": "scheduled",
+   "status": "planned",
    "note": "replaces history-3d ep2; history-3d continues only if Tulip Mania performs"
+  },
+  {
+   "slot": "2026-12-06 07:00",
+   "cat": "humor",
+   "format": "petty-court ep03 (moved from Dec 6 23:00)",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-12-06 23:00",
+   "cat": "history (crazy true story)",
+   "format": "actually-happened ep5",
+   "style": "cartoon 3D (three.js)",
+   "status": "planned"
+  },
+  {
+   "slot": "2026-12-07 07:00",
+   "cat": "humor",
+   "format": "petty-court ep04 (moved from Dec 7 23:00)",
+   "style": "flat-vector",
+   "status": "scheduled"
+  },
+  {
+   "slot": "2026-12-07 23:00",
+   "cat": "history (crazy true story)",
+   "format": "actually-happened ep6",
+   "style": "cartoon 3D (three.js)",
+   "status": "planned"
+  },
+  {
+   "slot": "2026-12-08 07:00",
+   "cat": "humor",
+   "format": "would-you-rather (staged reveal, needs wyr.py rework to the 2026-12-01 rules)",
+   "style": "flat",
+   "status": "planned"
   },
   {
    "slot": "2026-12-06 03:00",

@@ -1,0 +1,29 @@
+{
+ "id": "text03",
+ "contact": "Roommate Jake",
+ "avatar": "🙂",
+ "them_voice": "am_echo",
+ "me_voice": "af_bella",
+ "speed": 1.22,
+ "gap": 0.06,
+ "end_hold": 1.6,
+ "skills": ["viral-reverse-engineering","short-form-video-script","hook-writer","youtube-shorts","ai-voiceover","ai-music-and-sound"],
+ "drafts": [
+  "Grandma joins the family group chat and replies-all to everything (slow start)",
+  "Mom texts 'we need to talk' then sends a photo of the dog (weak payoff)",
+  "Roommate borrowed my car for a quick trip... he's in another state (chosen: conflict in message 1, escalation, honk payoff)"
+ ],
+ "theme": {"bg": [20, 16, 30], "head": [34, 28, 48], "them": [58, 52, 80], "me": [210, 90, 60], "text": [250, 250, 250], "sub": [165, 160, 180]},
+ "msgs": [
+  {"who": "them", "t": "quick question. how far can your car go on empty", "vo": "Quick question. How far can your car go on empty?"},
+  {"who": "me", "t": "WHY", "vo": "Why?!"},
+  {"who": "them", "t": "no reason", "vo": "No reason."},
+  {"who": "me", "t": "WHERE ARE YOU", "vo": "Where are you?!"},
+  {"who": "them", "t": "ohio", "vo": "Ohio."},
+  {"who": "me", "t": "WE LIVE IN TEXAS", "vo": "We live in Texas!"},
+  {"who": "them", "t": "i know. say hi to your car", "vo": "I know. Say hi to your car."},
+  {"who": "them", "t": "", "emoji": "🚗", "sfx": "honk"}
+ ],
+ "end": {"text": "Forgive him or change the locks?", "emoji": "👇"},
+ "hook": "HE TOOK MY CAR"
+}
