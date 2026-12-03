@@ -109,6 +109,18 @@
   },
   "avg": 4.0
  },
+ "actually-happened": {
+  "id": "bear20",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0
+ },
  "visual-loops": {
   "id": "vl01_ocean",
   "scores": {

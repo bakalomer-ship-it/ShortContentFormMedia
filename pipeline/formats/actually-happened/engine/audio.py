@@ -74,7 +74,13 @@ def harp():
     for k, m in enumerate([72, 76, 79, 84, 88]):
         f = 440 * 2 ** ((m - 69) / 12); x = np.sin(2 * np.pi * f * t_(1.0)) * np.exp(-t_(1.0) * 3.5) * 0.18; i = int(k * 0.09 * SR); out[i:i + len(x)] += x
     return out
+def growl():
+    d = 0.9; tt = t_(d); f = 85 + 25 * np.sin(2 * np.pi * 1.3 * tt) + 8 * lp(noise(d), 30) * 20; ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (2 * ((ph / (2 * np.pi)) % 1) - 1) * (0.7 + 0.6 * lp(np.abs(noise(d)), 60) * 3) + lp(noise(d), 600) * 0.8
+    return np.tanh(bp(x, 70, 1400) * 2.5) * env(len(tt), 0.06, 0.25) * 0.6
+def clink(): d = 0.4; tt = t_(d); return (np.sin(2 * np.pi * 3150 * tt) + 0.7 * np.sin(2 * np.pi * 4380 * tt)) * np.exp(-tt * 14) * 0.22
 BANK = {
+    'growl': growl, 'clink': clink,
     'oink': oinks, 'rifle': rifle, 'cannon': cannon, 'drums': drums, 'coin': coin, 'harp': harp,
     'mg_burst_long': lambda: burst(2.0, 15), 'mg_burst': lambda: burst(0.8, 15), 'sad_trombone': trombone, 'peck': peck,
     'crate_slam': lambda: boom(0.7, 50) + np.pad(whoosh(0.3, 1500, 300), (0, int(0.4 * SR))) * 0 , 'truck_arrive': lambda: engine(1.9, 45, 30),
@@ -121,7 +127,7 @@ for i, l in enumerate(tl['lines']):
 vo = np.tanh(vo * 1.6) / 1.2
 # duck music under voice
 envv = np.abs(vo); k = int(0.08 * SR); sm = np.convolve(envv, np.ones(k) / k, 'same'); duck = 1 - 0.55 * np.clip(sm / 0.05, 0, 1)
-rest = mus * duck * 0.36 + sfx * 0.34
+_M = tl.get('music', {}); rest = mus * duck * _M.get('mus_gain', 0.36) + sfx * _M.get('sfx_gain', 0.34)
 import os as _os; sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'common'))
 from kit import duck as _duck, mix_report as _mr
 rest = _duck(rest.astype(np.float32), vo.astype(np.float32), depth_db=6)  # extra sidechain ducking on top of the music duck (SFX too)

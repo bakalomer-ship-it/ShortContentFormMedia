@@ -160,6 +160,22 @@
   "at": "2026-12-02T08:56+00:00"
  },
  {
+  "id": "bear20",
+  "series": "actually-happened",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "Wojtek ep3; QC pass, margin 9.9dB; framing fixed after stills",
+  "at": "2026-12-03T09:01+00:00"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "scores": {
