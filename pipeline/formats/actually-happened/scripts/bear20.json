@@ -1,0 +1,49 @@
+{
+ "lines": [
+  "In World War Two, the Polish army enlisted a bear.",
+  "Soldiers adopted the cub in 1942 and named him Wojtek.",
+  "He drank beer. He wrestled soldiers.",
+  "Then the ship to Italy said: no animals allowed.",
+  "So the army made him a private.",
+  "At Monte Cassino, he helped carry artillery shells.",
+  "He retired as a corporal. In a zoo."
+ ],
+ "beats": {
+  "hook": 0,
+  "cub": 1,
+  "beer": 2,
+  "ship": 3,
+  "private": 4,
+  "cassino": 5,
+  "end": 6
+ },
+ "say": {
+  "Wojtek": "Voytek"
+ },
+ "gap": 0.12,
+ "voice": "am_michael",
+ "speed": 1.35,
+ "episode": "ep/bear.js",
+ "skills": [
+  "viral-reverse-engineering",
+  "short-form-video-script",
+  "hook-writer",
+  "youtube-shorts",
+  "ai-voiceover",
+  "ai-music-and-sound",
+  "anthropic-skills:3d-engineering-animation-guide"
+ ],
+ "mechanism": "From Emu War (42% stayed-to-watch): an animal colliding with a military institution, stated as a conflict in second 1, escalating absurd specifics, and a deadpan twist ending. Same mechanism, new story and world.",
+ "drafts": [
+  "In World War Two, the Polish army enlisted a bear. (chosen: absurd conflict in second 1, true)",
+  "This soldier drank beer, wrestled his friends, and carried artillery shells. He was a bear.",
+  "A bear was a corporal in World War Two. Here's how."
+ ],
+ "facts": "Wojtek was a Syrian brown bear cub bought by soldiers of the Polish II Corps (Anders' Army) in Iran in 1942. He was raised by the 22nd Artillery Supply Company, drank beer, ate cigarettes and wrestled with the soldiers. Because British transport rules did not allow pets/animals on the ship to Italy, he was officially enlisted as a private in 1944. At the Battle of Monte Cassino (1944) he reportedly helped carry crates of artillery shells; the company emblem became a bear carrying a shell. He was later promoted to corporal; after the war he lived at Edinburgh Zoo until his death in 1963. Sources: Wikipedia 'Wojtek (bear)'; Imperial War Museums 'Wojtek the soldier bear'; BBC News 'Wojtek the bear: Statue for WWII soldier bear' (2015); Britannica.",
+ "music": {
+  "bpm": 124,
+  "transpose": 2,
+  "mus_gain": 0.26,
+  "sfx_gain": 0.24
+ }
+}
