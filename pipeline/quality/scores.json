@@ -174,5 +174,21 @@
   "passed": true,
   "note": "Wojtek ep3; QC pass, margin 9.9dB; framing fixed after stills",
   "at": "2026-12-03T09:01+00:00"
+ },
+ {
+  "id": "text03",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "roommate car to Ohio; real honk sfx; CTA on blurred frame",
+  "at": "2026-12-03T15:05+00:00"
  }
 ]
