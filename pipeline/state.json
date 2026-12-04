@@ -474,8 +474,11 @@
    "cat": "history (crazy true story)",
    "format": "actually-happened ep4",
    "style": "cartoon 3D (three.js)",
-   "status": "planned",
-   "note": "replaces history-3d ep2; history-3d continues only if Tulip Mania performs"
+   "status": "scheduled",
+   "note": "replaces history-3d ep2; history-3d continues only if Tulip Mania performs",
+   "id": "dance20",
+   "title": "A Whole City Couldn't Stop Dancing",
+   "metricool_id": 453779356
   },
   {
    "slot": "2026-12-06 07:00",
