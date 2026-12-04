@@ -1,0 +1,25 @@
+{
+ "lines": [
+  "In 1518, a woman started dancing in the street, and couldn't stop.",
+  "Within a week, 34 people had joined her.",
+  "The city's solution? More music.",
+  "They built a stage and hired a band.",
+  "By August, hundreds were dancing.",
+  "So the city banned music.",
+  "Over 500 years later, nobody knows why."
+ ],
+ "beats": {"hook": 0, "join": 1, "plan": 2, "stage": 3, "worse": 4, "ban": 5, "end": 6},
+ "gap": 0.12,
+ "voice": "am_michael",
+ "speed": 1.35,
+ "episode": "ep/dance.js",
+ "skills": ["viral-reverse-engineering", "short-form-video-script", "hook-writer", "youtube-shorts", "ai-voiceover", "ai-music-and-sound", "anthropic-skills:3d-engineering-animation-guide"],
+ "mechanism": "Emu War mechanism: an absurd true conflict stated in second 1, escalating specifics, and a deadpan twist (the authorities' fix makes it worse). New world: medieval Strasbourg.",
+ "drafts": [
+  "In 1518, a woman started dancing in the street, and couldn't stop. (chosen: conflict in second 1, true)",
+  "A whole city caught a disease... that made them dance.",
+  "The cure for the dancing plague? The doctors prescribed more dancing."
+ ],
+ "facts": "Dancing plague of 1518, Strasbourg (then Holy Roman Empire): in July 1518 a woman, Frau Troffea, began dancing in the street; within about a week some 34 others had joined, and by August reports put the number of dancers at around 400. Physicians and the city council believed it was 'hot blood' and prescribed more dancing: they opened guild halls, built a wooden stage and hired musicians. When it got worse, the council reversed course, banned public music and dancing, and sent the dancers to a shrine of St Vitus. The cause is still debated (mass psychogenic illness, ergot poisoning theories). Sources: Britannica 'dancing plague of 1518'; John Waller, 'A Time to Dance, a Time to Die' (2008); Wikipedia 'Dancing plague of 1518'; History.com.",
+ "music": {"bpm": 140, "transpose": 5, "mute_from_line": 5, "mus_gain": 0.3, "sfx_gain": 0.26}
+}

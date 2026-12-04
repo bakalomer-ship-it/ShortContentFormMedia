@@ -79,7 +79,11 @@ def growl():
     x = (2 * ((ph / (2 * np.pi)) % 1) - 1) * (0.7 + 0.6 * lp(np.abs(noise(d)), 60) * 3) + lp(noise(d), 600) * 0.8
     return np.tanh(bp(x, 70, 1400) * 2.5) * env(len(tt), 0.06, 0.25) * 0.6
 def clink(): d = 0.4; tt = t_(d); return (np.sin(2 * np.pi * 3150 * tt) + 0.7 * np.sin(2 * np.pi * 4380 * tt)) * np.exp(-tt * 14) * 0.22
+def scratch():
+    d = 0.45; tt = t_(d); f = 1800 * np.exp(-tt * 6) + 200; ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sign(np.sin(ph)) * 0.3 + bp(noise(d), 800, 4000) * 0.8) * np.exp(-tt * 4) * 0.5
 BANK = {
+    'scratch': scratch,
     'growl': growl, 'clink': clink,
     'oink': oinks, 'rifle': rifle, 'cannon': cannon, 'drums': drums, 'coin': coin, 'harp': harp,
     'mg_burst_long': lambda: burst(2.0, 15), 'mg_burst': lambda: burst(0.8, 15), 'sad_trombone': trombone, 'peck': peck,
@@ -118,6 +122,8 @@ for b in range(nb):
         mi = melody[(b * 2 + h) % len(melody)]
         if mi and bar % 8 >= 2: add(mus, note(mi, beat * 0.45, 'whistle'), t + h * beat / 2)
 # explanation section feels different: duck melody? keep simple. fade in/out
+if MU.get('mute_from_line') is not None:
+    _m0 = int(tl['lines'][MU['mute_from_line']]['t0'] * SR); _r = int(0.06 * SR); mus[_m0:_m0 + _r] *= np.linspace(1, 0, len(mus[_m0:_m0 + _r])); mus[_m0 + _r:] = 0
 fi = int(0.05 * SR); mus[:fi] *= np.linspace(0, 1, fi); fo = int(0.8 * SR); mus[N - fo:] *= np.linspace(1, 0, fo)
 
 # --- voice
