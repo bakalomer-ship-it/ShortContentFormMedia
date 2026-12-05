@@ -126,5 +126,29 @@
   "hook": "A con man sold the Eiffel Tower",
   "opening": "In 1925, a con man sold the Eiffel Tower.",
   "at": "2026-12-05"
+ },
+ {
+  "id": "vl01_ocean",
+  "series": "visual-loops",
+  "topic": "particle ocean of light waves",
+  "hook": "An ocean of 260,000 lights.",
+  "opening": "camera skims over a glowing particle ocean",
+  "at": "2026-11-30"
+ },
+ {
+  "id": "vl02_galaxy",
+  "series": "visual-loops",
+  "topic": "rippling spiral galaxy loop",
+  "hook": "This galaxy never ends.",
+  "opening": "top-down spiral galaxy rotating",
+  "at": "2026-11-30"
+ },
+ {
+  "id": "vl03_aurora",
+  "series": "visual-loops",
+  "topic": "aurora curtains made of particles",
+  "hook": "Northern lights made of code.",
+  "opening": "green-violet aurora curtains waving",
+  "at": "2026-11-30"
  }
 ]
