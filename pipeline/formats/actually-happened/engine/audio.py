@@ -82,7 +82,17 @@ def clink(): d = 0.4; tt = t_(d); return (np.sin(2 * np.pi * 3150 * tt) + 0.7 * 
 def scratch():
     d = 0.45; tt = t_(d); f = 1800 * np.exp(-tt * 6) + 200; ph = 2 * np.pi * np.cumsum(f) / SR
     return (np.sign(np.sin(ph)) * 0.3 + bp(noise(d), 800, 4000) * 0.8) * np.exp(-tt * 4) * 0.5
+def pwhistle(d=0.7):  # police whistle: ~2.9 kHz tone with a fast pea-trill
+    tt = t_(d); f = 2900 + 120 * np.sign(np.sin(2 * np.pi * 28 * tt)); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + 0.3 * np.sin(2 * ph)) * (0.75 + 0.25 * np.sin(2 * np.pi * 28 * tt)) + bp(noise(d), 2500, 4500) * 0.15
+    return x * env(len(tt), 0.01, 0.12) * 0.32
+def chuff(d=1.4):  # steam train pulling away: accelerating chuffs + whistle toot
+    tt = t_(d); out = np.zeros(len(tt)); t0 = 0.0; gap = 0.32
+    while t0 < d - 0.15: n = int(0.14 * SR); i = int(t0 * SR); seg = bp(noise(0.14), 300, 2400) * np.exp(-t_(0.14) * 22); out[i:i + n] += seg[:len(out[i:i + n])] * 0.8; t0 += gap; gap = max(0.14, gap * 0.85)
+    toot = np.sin(2 * np.pi * 620 * t_(0.5)) + 0.6 * np.sin(2 * np.pi * 780 * t_(0.5)); out[:len(toot)] += toot * env(len(toot), 0.03, 0.15) * 0.18
+    return out
 BANK = {
+    'pwhistle': pwhistle, 'chuff': chuff,
     'scratch': scratch,
     'growl': growl, 'clink': clink,
     'oink': oinks, 'rifle': rifle, 'cannon': cannon, 'drums': drums, 'coin': coin, 'harp': harp,

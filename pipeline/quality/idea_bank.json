@@ -96,6 +96,38 @@
   "at": "2026-11-30"
  },
  {
+  "id": "pig20",
+  "series": "actually-happened",
+  "topic": "Pig War 1859 San Juan Island US vs Britain over a shot pig",
+  "hook": "A pig almost started a war",
+  "opening": "In 1859, America and Britain almost went to war over a pig.",
+  "at": "2026-12-05"
+ },
+ {
+  "id": "bear20",
+  "series": "actually-happened",
+  "topic": "Wojtek the soldier bear Polish army WW2 Monte Cassino",
+  "hook": "The Polish army enlisted a bear",
+  "opening": "In World War Two, the Polish army enlisted a bear.",
+  "at": "2026-12-05"
+ },
+ {
+  "id": "dance20",
+  "series": "actually-happened",
+  "topic": "Dancing Plague 1518 Strasbourg Frau Troffea",
+  "hook": "A whole city couldn't stop dancing",
+  "opening": "In 1518, a woman started dancing in the street, and couldn't stop.",
+  "at": "2026-12-05"
+ },
+ {
+  "id": "eiffel20",
+  "series": "actually-happened",
+  "topic": "Victor Lustig con man sold the Eiffel Tower 1925 scrap dealers",
+  "hook": "A con man sold the Eiffel Tower",
+  "opening": "In 1925, a con man sold the Eiffel Tower.",
+  "at": "2026-12-05"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "topic": "particle ocean of light waves",

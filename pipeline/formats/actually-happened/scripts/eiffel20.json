@@ -1,0 +1,34 @@
+{
+ "lines": [
+  "In 1925, a con man sold the Eiffel Tower.",
+  "He told scrap dealers that Paris was tearing it down.",
+  "One dealer paid him, and he fled to Austria.",
+  "The buyer was too embarrassed to call the police.",
+  "So the con man came back, and tried to sell it again.",
+  "This time, the buyer called the police.",
+  "He escaped anyway."
+ ],
+ "beats": {"hook": 0, "pitch": 1, "paid": 2, "shame": 3, "again": 4, "police": 5, "end": 6},
+ "gap": 0.12,
+ "voice": "am_michael",
+ "speed": 1.35,
+ "episode": "ep/eiffel.js",
+ "skills": ["viral-reverse-engineering", "short-form-video-script", "hook-writer", "youtube-shorts", "ai-voiceover", "ai-music-and-sound", "anthropic-skills:3d-engineering-animation-guide"],
+ "mechanism": "Emu War / Wojtek mechanism: an absurd true conflict stated in second 1 (a famous landmark sold), escalating specifics, and a deadpan twist (he came back to do it again). New world: Paris 1925, con man vs scrap dealers.",
+ "drafts": [
+  "In 1925, a con man sold the Eiffel Tower. (chosen: absurd claim in second 1, true, concrete object)",
+  "A man walked into a Paris hotel and sold a 7,000-ton tower. To a scrap dealer.",
+  "The Eiffel Tower has been sold. The seller didn't own it.",
+  "Victor Lustig's best scam had one problem: he couldn't stop. (rejected: abstract, name means nothing)"
+ ],
+ "hook_on_screen": "SOLD (frame 0 stamp on a SOLD sign hanging on the tower)",
+ "facts": [
+  "Victor Lustig, posing as a French government official, told scrap-metal dealers in 1925 that the city would scrap the Eiffel Tower and invited bids (Wikipedia; Smithsonian).",
+  "Dealer Andre Poisson paid him (plus a bribe); Lustig left for Austria with the money (Wikipedia; Mental Floss).",
+  "Poisson was too humiliated to go to the police (Wikipedia; Smithsonian).",
+  "Lustig returned about a month later and tried the scheme again; this buyer went to the police, but Lustig escaped before arrest (Wikipedia; Ripley's).",
+  "Wording 'tried to sell it again' avoids the common overclaim 'sold it twice'."
+ ],
+ "sources": ["https://en.wikipedia.org/wiki/Victor_Lustig", "https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/", "https://www.mentalfloss.com/article/12809/smooth-operator-how-victor-lustig-sold-eiffel-tower", "https://www.ripleys.com/stories/sold-eiffel-tower", "https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower"],
+ "music": {"bpm": 116, "transpose": -3, "mus_gain": 0.3, "sfx_gain": 0.28}
+}

@@ -208,6 +208,22 @@
   "at": "2026-12-04T08:58+00:00"
  },
  {
+  "id": "eiffel20",
+  "series": "actually-happened",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "Lustig sells the Eiffel Tower 1925; new world Paris/hotel/station; framing fixed after stills; real police whistle + train chuff SFX",
+  "at": "2026-12-05T09:05+00:00"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "scores": {
