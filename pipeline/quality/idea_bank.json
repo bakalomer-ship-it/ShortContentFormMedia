@@ -134,5 +134,13 @@
   "hook": "The Olympic marathon winner rode in a car",
   "opening": "In 1904, the Olympic marathon winner rode in a car.",
   "at": "2026-12-06"
+ },
+ {
+  "id": "text04",
+  "series": "text-story",
+  "topic": "neighbor says my dog is in his pool, it's actually my brother",
+  "hook": "YOUR DOG IS IN MY POOL",
+  "opening": "hey your dog is in my pool again",
+  "at": "2026-12-06"
  }
 ]
