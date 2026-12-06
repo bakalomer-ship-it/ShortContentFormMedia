@@ -222,5 +222,21 @@
   "passed": true,
   "note": "Lustig sells the Eiffel Tower 1925; new world Paris/hotel/station; framing fixed after stills; real police whistle + train chuff SFX",
   "at": "2026-12-05T09:05+00:00"
+ },
+ {
+  "id": "marathon20",
+  "series": "actually-happened",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "1904 Olympic marathon (Lorz car, Hicks strychnine, Carvajal nap); new world road/stadium/orchard; new SFX horn/crowd/snore/pistol",
+  "at": "2026-12-06T08:55+00:00"
  }
 ]

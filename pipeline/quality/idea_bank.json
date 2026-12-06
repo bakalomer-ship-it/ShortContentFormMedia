@@ -126,5 +126,13 @@
   "hook": "A con man sold the Eiffel Tower",
   "opening": "In 1925, a con man sold the Eiffel Tower.",
   "at": "2026-12-05"
+ },
+ {
+  "id": "marathon20",
+  "series": "actually-happened",
+  "topic": "1904 St Louis Olympic marathon Fred Lorz car, Thomas Hicks strychnine",
+  "hook": "The Olympic marathon winner rode in a car",
+  "opening": "In 1904, the Olympic marathon winner rode in a car.",
+  "at": "2026-12-06"
  }
 ]
