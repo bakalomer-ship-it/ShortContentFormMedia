@@ -498,8 +498,9 @@
    "cat": "humor",
    "format": "text-message story ep4: neighbor, dog in the pool (WYR deferred: wyr.py rework pending)",
    "style": "flat",
-   "status": "rendered",
-   "id": "text04"
+   "status": "scheduled",
+   "id": "text04",
+   "metricool_id": 456186666
   }
  ],
  "published": [
