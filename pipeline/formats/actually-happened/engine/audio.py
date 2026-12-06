@@ -91,7 +91,26 @@ def chuff(d=1.4):  # steam train pulling away: accelerating chuffs + whistle too
     while t0 < d - 0.15: n = int(0.14 * SR); i = int(t0 * SR); seg = bp(noise(0.14), 300, 2400) * np.exp(-t_(0.14) * 22); out[i:i + n] += seg[:len(out[i:i + n])] * 0.8; t0 += gap; gap = max(0.14, gap * 0.85)
     toot = np.sin(2 * np.pi * 620 * t_(0.5)) + 0.6 * np.sin(2 * np.pi * 780 * t_(0.5)); out[:len(toot)] += toot * env(len(toot), 0.03, 0.15) * 0.18
     return out
+def ahooga():  # old car horn: two pitch-swept honks
+    out = []
+    for f0, f1, d in [(220, 300, 0.22), (300, 200, 0.32)]:
+        tt = t_(d); f = np.linspace(f0, f1, len(tt)); ph = 2 * np.pi * np.cumsum(f) / SR
+        out.append(np.tanh(3 * (np.sign(np.sin(ph)) * 0.6 + np.sin(2 * ph) * 0.3)) * env(len(tt), 0.01, 0.05) * 0.3)
+    return np.concatenate(out)
+def crowd(d=1.6):  # cheering crowd: band-passed noise swell + random whoops
+    tt = t_(d); x = bp(noise(d), 300, 3000) * np.sin(np.pi * tt / d) ** 0.6 * 0.5
+    r = np.random.default_rng(5)
+    for k in range(6):
+        t0 = r.uniform(0.1, d - 0.4); n = int(0.25 * SR); i = int(t0 * SR); f = np.linspace(r.uniform(500, 800), r.uniform(900, 1300), n)
+        x[i:i + n] += np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.02, 0.08) * 0.08
+    return x
+def snore(d=1.6):  # inhale rasp + whistle exhale
+    a = int(d * 0.55 * SR); tt = t_(d * 0.55); inh = bp(noise(d * 0.55), 80, 400) * (1 + np.sin(2 * np.pi * 32 * tt)) * np.sin(np.pi * tt / (d * 0.55)) * 0.6
+    t2 = t_(d * 0.45); exh = np.sin(2 * np.pi * np.cumsum(np.linspace(900, 600, len(t2))) / SR) * np.sin(np.pi * t2 / (d * 0.45)) * 0.12
+    return np.concatenate([inh, exh])
+def pistol(): return np.tanh(shot1() * 1.6) * 0.9
 BANK = {
+    'ahooga': ahooga, 'crowd': crowd, 'snore': snore, 'pistol': pistol,
     'pwhistle': pwhistle, 'chuff': chuff,
     'scratch': scratch,
     'growl': growl, 'clink': clink,
