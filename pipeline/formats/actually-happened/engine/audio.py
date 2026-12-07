@@ -109,7 +109,16 @@ def snore(d=1.6):  # inhale rasp + whistle exhale
     t2 = t_(d * 0.45); exh = np.sin(2 * np.pi * np.cumsum(np.linspace(900, 600, len(t2))) / SR) * np.sin(np.pi * t2 / (d * 0.45)) * 0.12
     return np.concatenate([inh, exh])
 def pistol(): return np.tanh(shot1() * 1.6) * 0.9
+def ping():  # phone notification: two soft sine blips
+    a = np.sin(2 * np.pi * 1320 * t_(0.12)) * env(int(0.12 * SR), 0.004, 0.08); b = np.sin(2 * np.pi * 1760 * t_(0.18)) * env(int(0.18 * SR), 0.004, 0.12)
+    return np.concatenate([a, np.zeros(int(0.04 * SR)), b]) * 0.3
+def shutter(): d = 0.12; x = hp(noise(d), 1500) * np.exp(-t_(d) * 60); return np.concatenate([x, np.zeros(int(0.05 * SR)), x * 0.7]) * 0.7
+def slide(d=0.6):  # sliding wooden door
+    tt = t_(d); return bp(noise(d), 200, 1400) * np.sin(np.pi * tt / d) * (0.8 + 0.2 * np.sin(2 * np.pi * 40 * tt)) * 0.45
+def shower(d=1.4):  # running water
+    tt = t_(d); return bp(noise(d), 1500, 7000) * np.minimum(1, tt / 0.1) * np.minimum(1, (d - tt) / 0.3) * 0.28
 BANK = {
+    'ping': ping, 'shutter': shutter, 'slide': slide, 'shower': shower,
     'ahooga': ahooga, 'crowd': crowd, 'snore': snore, 'pistol': pistol,
     'pwhistle': pwhistle, 'chuff': chuff,
     'scratch': scratch,
