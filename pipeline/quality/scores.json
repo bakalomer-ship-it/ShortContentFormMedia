@@ -286,5 +286,21 @@
   "passed": true,
   "note": "re-render: hook now opens on his shocked face at the open fridge from frame 0",
   "at": "2026-12-07T09:02+00:00"
+ },
+ {
+  "id": "text05",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "seagull steals dad's phone, seagull texting twist, squawk SFX; end card crossfades over blurred chat",
+  "at": "2026-12-07T09:03+00:00"
  }
 ]

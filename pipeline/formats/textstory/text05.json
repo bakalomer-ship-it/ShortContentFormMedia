@@ -1,0 +1,29 @@
+{
+ "id": "text05",
+ "contact": "Dad",
+ "avatar": "👨",
+ "them_voice": "am_eric",
+ "me_voice": "af_sarah",
+ "speed": 1.22,
+ "gap": 0.06,
+ "end_hold": 1.6,
+ "skills": ["viral-reverse-engineering","short-form-video-script","hook-writer","youtube-shorts","ai-voiceover","ai-music-and-sound"],
+ "drafts": [
+  "Dad discovers voice-to-text and narrates everything (no twist)",
+  "Dad sends a blurry photo of a 'ghost' that is his thumb (weak payoff)",
+  "A seagull steals Dad's sandwich, then his phone, and it's the seagull texting (chosen: conflict in message 1, escalation, squawk payoff)"
+ ],
+ "theme": {"bg": [16, 22, 40], "head": [26, 34, 60], "them": [52, 62, 96], "me": [60, 120, 220], "text": [250, 250, 250], "sub": [160, 170, 195]},
+ "msgs": [
+  {"who": "them", "t": "a seagull just stole my sandwich", "vo": "A seagull just stole my sandwich."},
+  {"who": "me", "t": "lol where are you", "vo": "Lol, where are you?"},
+  {"who": "them", "t": "the beach. it came back", "vo": "The beach. It came back."},
+  {"who": "me", "t": "for what??", "vo": "For what?"},
+  {"who": "them", "t": "my phone", "vo": "My phone."},
+  {"who": "me", "t": "DAD HOW ARE YOU TEXTING ME", "vo": "Dad, how are you texting me?!"},
+  {"who": "them", "t": "this is not dad", "vo": "This is not Dad."},
+  {"who": "them", "t": "", "emoji": "🐦", "sfx": "squawk"}
+ ],
+ "end": {"text": "Would you text back?", "emoji": "👇"},
+ "hook": "A SEAGULL STOLE DAD'S PHONE"
+}
