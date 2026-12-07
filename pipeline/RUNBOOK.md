@@ -81,6 +81,15 @@ Load each with the Skill tool at the step below. They guide the work; they do no
 6. **3D formats (science, history-3d, clay/lego/PS2):** `anthropic-skills:3d-engineering-animation-guide` for scene, camera and animation choices before writing the scenes module.
 Record in the episode spec JSON which skills were used (`"skills": [...]`) and one line on what each changed.
 
+## Data rules from the 2026-12-07 analytics pull (override the format-experiment rules above where they differ)
+Source: 26 Shorts, YouTube Studio lifetime stats (project memory youtube-analytics-baseline). Every Short gets a ~1K feed test; under ~25% stayed it is cut early, 35%+ all land near 1.2K, nothing broke out yet.
+1. **Slot mix (3/day):** 23:00 = Actually Happened (main direction). 03:00 and 07:00 rotate Petty Court, text story, and a side test (Salt-vs-Pepper style duo or Would You Rather). No new format builds until the next analytics pull says the core is stuck; the "<8 formats live" rule is paused.
+2. **Paused / dropped:** visual loops and 50s+ history-3D paused; marble race, chalkboard, science explainers and AI-about-itself dropped. Do not schedule them.
+3. **Hook = the absurd image or the grievance itself at frame 0.** Winners: "a whole city couldn't stop dancing", "army lost to birds", "charger promised 100%, delivered 12%", pizza guy's texts. Losers opened on setup or a question (roommate "how far on empty", the sock). Write 3 hook lines per video and pick the one that names the most concrete, visual, absurd thing in under 8 words.
+4. **Length:** <=20s stays default. Actually Happened may test one 30-45s cut a week, only of a story whose 20s version already did 45%+ stayed (Emu 60s did 59%; the new 54s Tulip never got pushed).
+5. **Subscribers (7 from 21.9K views):** end every Actually Happened / Petty Court episode with a series tag line and a reason to follow ("Next case: ..." / "Tomorrow: another thing that actually happened"). Keep it inside the 0.5s tail rule.
+6. **Feedback loop:** each daily report lists every Short that is 48h+ old with views and stayed %. Anything under 30% stayed = that format's next episode must change hook type. Repeat the full Studio pull weekly (Friday).
+
 ## Hard production constraints (Omer, 2026-12-01, from outside feedback on published videos). Apply to EVERY format.
 Scripting:
 1. Every script line ends in full punctuation (`kit.ensure_punct` enforces it). Never end on a dangling phrase ("Court is..."): finish the sentence.
