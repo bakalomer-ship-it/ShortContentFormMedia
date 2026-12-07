@@ -513,8 +513,9 @@
   {
    "slot": "2026-12-09 03:00",
    "format": "petty-court ep06 (TV remote)",
-   "status": "rendered",
-   "id": "ep06"
+   "status": "scheduled",
+   "id": "ep06",
+   "metricool_id": 457404012
   },
   {
    "slot": "2026-12-09 07:00",
