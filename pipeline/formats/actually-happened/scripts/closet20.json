@@ -1,0 +1,33 @@
+{
+ "lines": [
+  "In 2008, a man in Japan noticed his food kept disappearing.",
+  "He lived alone. So who was eating it?",
+  "He hid cameras that sent photos to his phone.",
+  "At work, his phone showed someone walking through his house.",
+  "Police searched, and opened a closet.",
+  "A woman had been living inside. For about a year.",
+  "She even took showers."
+ ],
+ "beats": {"hook": 0, "alone": 1, "cams": 2, "phone": 3, "police": 4, "reveal": 5, "end": 6},
+ "gap": 0.12,
+ "voice": "am_michael",
+ "speed": 1.35,
+ "episode": "ep/closet.js",
+ "skills": ["viral-reverse-engineering", "short-form-video-script", "hook-writer", "youtube-shorts", "ai-voiceover", "ai-music-and-sound", "anthropic-skills:3d-engineering-animation-guide"],
+ "mechanism": "Emu War / Wojtek mechanism: an absurd, concrete true problem in second 1 (food vanishing from a one-person home), escalating specifics (cameras, phone alert, police), deadpan twist (a stranger lived in the closet for a year, with showers). New world: modern Japanese home, office, oshiire closet.",
+ "drafts": [
+  "In 2008, a man in Japan noticed his food kept disappearing. (chosen: everyday mystery in second 1, true)",
+  "A woman lived in a stranger's closet for a year. He never noticed. (rejected: gives away the twist)",
+  "His yogurt kept vanishing. He lived alone.",
+  "This man's security camera caught something impossible. (rejected: vague bait)"
+ ],
+ "hook_on_screen": "2008 stamp + open, half-empty fridge at frame 0",
+ "facts": [
+  "In May 2008 in Kasuya, Fukuoka, a 57-year-old man living alone noticed food disappearing from his kitchen (AP via NBC News; Taipei Times).",
+  "He installed security cameras that sent images to his mobile phone; while at work he saw a person moving in the house and called police (AP; Gizmodo).",
+  "Police found a 58-year-old homeless woman, Tatsuko Horikawa, hiding in the top compartment of a closet (AP; Irish Examiner).",
+  "She told police she had been living there for about a year and had taken showers in the house (AP via NBC News; ABA Journal)."
+ ],
+ "sources": ["https://www.nbcnews.com/news/amp/wbna24889337", "https://www.taipeitimes.com/News/world/archives/2008/05/31/2003413390", "https://gizmodo.com/security-camera-system-busts-homeless-woman-who-lived-u-394396", "https://www.irishexaminer.com/world/arid-30526101.html", "https://abajournal.com/news/article/closet_dweller_arrested_in_japan"],
+ "music": {"bpm": 104, "transpose": -5, "mus_gain": 0.28, "sfx_gain": 0.28}
+}

@@ -1,0 +1,29 @@
+{
+ "id": "text04",
+ "contact": "Neighbor Dave",
+ "avatar": "🧔",
+ "them_voice": "bm_george",
+ "me_voice": "af_nicole",
+ "speed": 1.22,
+ "gap": 0.06,
+ "end_hold": 1.6,
+ "skills": ["viral-reverse-engineering","short-form-video-script","hook-writer","youtube-shorts","ai-voiceover","ai-music-and-sound"],
+ "drafts": [
+  "Neighbor texts that my cat is on his roof (no escalation)",
+  "Landlord texts 'did you order 40 pizzas' (payoff unclear)",
+  "Neighbor says my dog is in his pool; I don't have a dog; it's my brother, who then barks (chosen: conflict in message 1, twist, sound-word payoff)"
+ ],
+ "theme": {"bg": [12, 26, 34], "head": [20, 40, 52], "them": [44, 72, 88], "me": [40, 160, 120], "text": [250, 250, 250], "sub": [150, 175, 185]},
+ "msgs": [
+  {"who": "them", "t": "hey your dog is in my pool again", "vo": "Hey, your dog is in my pool again."},
+  {"who": "me", "t": "i don't have a dog", "vo": "I don't have a dog."},
+  {"who": "them", "t": "he's wearing your hoodie", "vo": "He's wearing your hoodie."},
+  {"who": "me", "t": "the grey one??", "vo": "The grey one?"},
+  {"who": "them", "t": "yes", "vo": "Yes."},
+  {"who": "me", "t": "THAT'S MY BROTHER", "vo": "That's my brother!"},
+  {"who": "them", "t": "oh. he just barked at me", "vo": "Oh. He just barked at me."},
+  {"who": "them", "t": "", "emoji": "🐕", "sfx": "bark"}
+ ],
+ "end": {"text": "Would you claim him?", "emoji": "👇"},
+ "hook": "YOUR DOG IS IN MY POOL"
+}

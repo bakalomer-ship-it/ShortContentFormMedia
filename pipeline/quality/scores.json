@@ -240,6 +240,38 @@
   "at": "2026-12-06T08:55+00:00"
  },
  {
+  "id": "text04",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "neighbor/dog-in-pool/brother twist, bark SFX payoff",
+  "at": "2026-12-06T08:56+00:00"
+ },
+ {
+  "id": "closet20",
+  "series": "actually-happened",
+  "scores": {
+   "hook": 3,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 3.83,
+  "passed": false,
+  "note": "2008 Fukuoka closet woman; new world Japanese home/office/bathroom; hook shot shows his back for ~1.8s",
+  "at": "2026-12-07T08:57+00:00"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "scores": {

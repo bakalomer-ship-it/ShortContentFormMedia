@@ -136,6 +136,22 @@
   "at": "2026-12-06"
  },
  {
+  "id": "text04",
+  "series": "text-story",
+  "topic": "neighbor says my dog is in his pool, it's actually my brother",
+  "hook": "YOUR DOG IS IN MY POOL",
+  "opening": "hey your dog is in my pool again",
+  "at": "2026-12-06"
+ },
+ {
+  "id": "closet20",
+  "series": "actually-happened",
+  "topic": "2008 Japan man food disappearing camera woman living in his closet a year",
+  "hook": "A woman was living in his closet",
+  "opening": "In 2008, a man in Japan noticed his food kept disappearing.",
+  "at": "2026-12-07"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "topic": "particle ocean of light waves",

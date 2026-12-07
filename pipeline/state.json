@@ -509,14 +509,19 @@
    "cat": "history (crazy true story)",
    "format": "actually-happened ep6",
    "style": "cartoon 3D (three.js)",
-   "status": "planned"
+   "status": "scheduled",
+   "id": "marathon20",
+   "title": "The Olympic Marathon Winner Rode in a Car",
+   "metricool_id": 456185269
   },
   {
    "slot": "2026-12-08 07:00",
    "cat": "humor",
-   "format": "would-you-rather (staged reveal, needs wyr.py rework to the 2026-12-01 rules)",
+   "format": "text-message story ep4: neighbor, dog in the pool (WYR deferred: wyr.py rework pending)",
    "style": "flat",
-   "status": "planned"
+   "status": "scheduled",
+   "id": "text04",
+   "metricool_id": 456186666
   },
   {
    "slot": "2026-12-06 03:00",
