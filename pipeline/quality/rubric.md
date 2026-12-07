@@ -29,3 +29,7 @@ Record every score: `python pipeline/quality/score.py VIDEO_ID --series S --hook
 - a question/choice video shows all the text at once instead of revealing it with the narration;
 - a hook/CTA sits directly on busy content without a blurred/dark backdrop;
 - the TTS reads a sound-word instead of a real SFX, or the last sentence is cut off (qc.py also gates this).
+
+## Added 2026-12-07 (from Studio data)
+- **Hook score 4+ requires** the frame-0 text/VO to name a concrete, visual, absurd thing or grievance (not a setup, not a question, not "did you know"). Hook 3 = setup-first opening; Hook below 3 = question or explainer opening. Videos with Hook < 4 are not posted in the 23:00 slot.
+- **Series follow line:** Actually Happened and Petty Court episodes score Payoff 4+ only with a closing line that gives a reason to follow the series.
