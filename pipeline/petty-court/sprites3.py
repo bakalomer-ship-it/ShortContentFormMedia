@@ -166,6 +166,42 @@ def pizza_box():
     return done(im)
 
 
+# ---------------------------------------------------------- ep.6 cast: TV Remote, Couch Cushion, Missing poster
+def remote(mood="smug"):
+    im = canvas(300, 520)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box(30, 20, 270, 500), radius=S(70), fill=(40, 42, 50), outline="black", width=S(8))
+    d.ellipse(box(125, 50, 175, 100), fill=(230, 50, 50), outline="black", width=S(4))
+    for r in range(2):
+        for c in range(3):
+            d.rounded_rectangle(box(70 + c * 60, 350 + r * 65, 110 + c * 60, 390 + r * 65), radius=S(10), fill=(120, 125, 140), outline="black", width=S(3))
+    face(d, 150, 200, mood, (40, 42, 50), r=30, gap=48, mouth_y=275)
+    return done(im)
+
+
+def cushion():
+    im = canvas(640, 460)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box(20, 60, 620, 440), radius=S(90), fill=(170, 80, 70), outline="black", width=S(8))
+    d.line([S(60), S(250), S(580), S(250)], fill=(130, 55, 50), width=S(6))
+    for x in (160, 320, 480):
+        d.ellipse(box(x - 12, 238, x + 12, 262), fill=(120, 50, 45))
+    face(d, 320, 180, "sad", (170, 80, 70), r=30, gap=60, mouth_y=300)
+    return done(im)
+
+
+def missing_poster():
+    im = canvas(460, 600)
+    d = ImageDraw.Draw(im)
+    d.rectangle(box(10, 10, 450, 590), fill=(250, 246, 225), outline="black", width=S(7))
+    d.text((S(230), S(70)), "MISSING", font=F(78), fill=(210, 30, 30), anchor="mm")
+    d.rounded_rectangle(box(180, 130, 280, 400), radius=S(30), fill=(40, 42, 50), outline="black", width=S(5))
+    d.ellipse(box(215, 150, 245, 180), fill=(230, 50, 50))
+    d.text((S(230), S(455)), "3 DAYS", font=F(56), fill="black", anchor="mm")
+    d.text((S(230), S(530)), "REWARD: 1 SNACK", font=F(34), fill="black", anchor="mm")
+    return done(im)
+
+
 if __name__ == "__main__":
     import sys
     items = [router("smug"), router("shock"), microwave(), alarm("smug"), alarm("shock"), snooze(), fridge("smug"), fridge("shock"),

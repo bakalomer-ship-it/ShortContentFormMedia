@@ -63,4 +63,23 @@ EPISODES = {
         keys={"PIZZA.", "GONE.", "SHAKING.", "EMPTY", "CRUST.", "COLD.", "QUESTIONS.", "SUSPICIOUS.", "LYING.",
               "SIBLING.", "ESCAPED."},
     ),
+    6: dict(
+        case="CASE #006  ·  THE TV REMOTE",
+        hook="MISSING FOR 3 DAYS",
+        defendant=lambda m: SP3.remote(m), def_voice=("am_onyx", 1.0, 0.95),
+        witness=SP3.cushion, wit_voice=("af_heart", 1.05, 1.1), wit_tag="THE WITNESS",
+        exhibit=SP3.missing_poster, def_word="I WAS RESTING", wit_word="NOT A WORD",
+        custody=lambda: SP.sock("nervous"), custody_text="SOCK SPOTTED IN THE COUCH",
+        lines=[
+            ("clip", "Three days missing. This remote hid in the couch."),
+            ("judge", "During the season finale? Cruel."),
+            ("clip", "Exhibit A. Missing poster. Reward, one snack."),
+            ("def", "I was resting."),
+            ("crowd", None),
+            ("wit", "He sat on me for three days. Not a word."),
+            ("judge", "Hiding from your family? Unforgivable."),
+            ("judge", "Guilty or not? Comments decide. Court is adjourned."),
+        ],
+        keys={"MISSING.", "COUCH.", "CRUEL.", "POSTER.", "SNACK.", "RESTING.", "THREE", "WORD.", "UNFORGIVABLE.", "COUCH"},
+    ),
 }
