@@ -14,14 +14,15 @@
  "slots_note": "2/day (Omer, 2026-11-28). 23:00 = 4 PM US Eastern (after school), 03:00 = 8 PM Eastern / 5 PM Pacific. The 03:00 slot belongs to the previous Israel day's batch.",
  "series": {
   "petty-court": {
-   "next_episode": 6,
-   "running_gag": "Sock escaped (ep5). Continue the sock saga in each ending line / custody card.",
+   "next_episode": 7,
+   "running_gag": "Sock spotted in the couch (ep6). Continue the sock saga.",
    "cases_done": [
     "sock (ep1)",
     "phone charger (ep2)",
     "wi-fi router (ep3)",
     "alarm clock (ep4)",
-    "fridge/pizza (ep5)"
+    "fridge/pizza (ep5)",
+    "tv remote (ep6)"
    ],
    "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats).",
    "hook_fix": "Open directly on the crime or verdict moment (e.g. the sock alone in the dryer / gavel slam 'GUILTY?'), not the case card. ep1 kept only 24% of viewers."
@@ -522,6 +523,27 @@
    "status": "scheduled",
    "id": "text04",
    "metricool_id": 456186666
+  },
+  {
+   "slot": "2026-12-08 23:00",
+   "format": "actually-happened ep7 (closet)",
+   "status": "scheduled",
+   "id": "closet20",
+   "metricool_id": 457398490
+  },
+  {
+   "slot": "2026-12-09 03:00",
+   "format": "petty-court ep06 (TV remote)",
+   "status": "scheduled",
+   "id": "ep06",
+   "metricool_id": 457404012
+  },
+  {
+   "slot": "2026-12-09 07:00",
+   "format": "text-message story ep5 (seagull)",
+   "status": "scheduled",
+   "id": "text05",
+   "metricool_id": 457400158
   },
   {
    "slot": "2026-12-06 03:00",

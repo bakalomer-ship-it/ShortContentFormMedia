@@ -272,6 +272,54 @@
   "at": "2026-12-07T08:57+00:00"
  },
  {
+  "id": "closet20",
+  "series": "actually-happened",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "re-render: hook now opens on his shocked face at the open fridge from frame 0",
+  "at": "2026-12-07T09:02+00:00"
+ },
+ {
+  "id": "text05",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "seagull steals dad's phone, seagull texting twist, squawk SFX; end card crossfades over blurred chat",
+  "at": "2026-12-07T09:03+00:00"
+ },
+ {
+  "id": "ep06",
+  "series": "petty-court",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "TV remote hid in couch; 19.2s after 1.1x; remote sprite shortened so hook banner sits above it",
+  "at": "2026-12-07T09:07+00:00"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "scores": {

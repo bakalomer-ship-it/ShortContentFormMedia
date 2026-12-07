@@ -152,6 +152,22 @@
   "at": "2026-12-07"
  },
  {
+  "id": "text05",
+  "series": "text-story",
+  "topic": "dad says a seagull stole his sandwich then his phone, seagull is texting",
+  "hook": "A SEAGULL STOLE DAD'S PHONE",
+  "opening": "a seagull just stole my sandwich",
+  "at": "2026-12-07"
+ },
+ {
+  "id": "ep06",
+  "series": "petty-court",
+  "topic": "TV remote hid in the couch for 3 days",
+  "hook": "MISSING FOR 3 DAYS",
+  "opening": "Three days missing. This remote hid in the couch.",
+  "at": "2026-12-07"
+ },
+ {
   "id": "vl01_ocean",
   "series": "visual-loops",
   "topic": "particle ocean of light waves",

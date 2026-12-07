@@ -112,22 +112,23 @@ export async function build(ctx, TL) {
   const turban = L.mesh(new THREE.SphereGeometry(0.42, 16, 10), 0xf4a8c0, { ink: 0.01 }); turban.scale.set(1, 0.8, 1); turban.position.y = 0.32; woman.headG.add(turban);
   const towel = L.mesh(new THREE.TorusGeometry(0.33, 0.1, 8, 18), 0xf4a8c0, { ink: 0.01 }); towel.rotation.x = Math.PI / 2; towel.position.y = 1.78; woman.body.add(towel);
   const cops = [0, 1].map(i => L.human({ shirt: 0x1a2a5a, pants: 0x1a2a4a, hat: 'cap', hatCol: 0x1a2a5a, skin: [0xf2d0b0, 0xe8c0a0][i] }));
+  const cup = L.mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.26, 14, 1, true), 0xf4f4f4, { ink: 0.01 }); cup.position.y = -0.82; man.armR.add(cup);
   const actors = [man, woman, ...cops];
   for (const h of actors) { scene.add(h.root); h.root.visible = false; }
   const place = (h, x, z, yaw, pose = {}) => { h.root.visible = true; h.root.position.set(x, pose.y || 0, z); h.root.rotation.set(0, yaw, 0); L.poseHuman(h, pose); };
   const sit = h => { h.legL.rotation.x = h.legR.rotation.x = -1.45; };
   const SFX = []; const sfx = (t, name, gain = 1) => SFX.push({ t: +t.toFixed(3), name, gain });
   function hideAll() { for (const a of actors) a.root.visible = false; PH.root.visible = false; drops.forEach(d => d.visible = false); steam.forEach(s => s.visible = false);
-    turban.visible = towel.visible = false; whair.visible = true; OS.setDoors(0); FR.pivot.rotation.y = 0; CAM.userData.led.visible = true; }
+    turban.visible = towel.visible = false; cup.visible = false; whair.visible = true; OS.setDoors(0); FR.pivot.rotation.y = 0; CAM.userData.led.visible = true; }
   const S = []; const shot = (beat, light, fn) => { if (has(beat)) S.push({ beat, t0: BT(beat), light, fn }); };
 
   // S0 HOOK — frame 0: the fridge door is swinging open on a half-empty fridge; the man stares
   const tDis = wt('hook', 'disappearing', 'food'); sfx(0, 'jam_clunk', 0.5); sfx(tDis, 'stamp', 0.7); sfx(tDis + 0.1, 'sad_trombone', 0.5);
   shot('hook', 'night', (t, lt) => {
     FR.pivot.rotation.y = -lerp(0.5, 1.9, ease(clamp(t / 0.9)));
-    const tT = Math.min(tDis, 1.8), turn = ease(clamp((t - tT) / 0.35));
-    place(man, -2.9, -3.0, lerp(-2.18, 0.25, turn), { expr: t > tT ? 'shocked' : 'worried', blink: blink(t, 1), armL: t > tT ? [-2.4, 0.5] : [-0.9, 0.1], armR: t > tT ? [-2.4, -0.5] : [-0.3, 0], look: [0, 0.2] });
-    return { cam: L.camAt([{ t: 0, p: [-2.0, 2.4, 2.4], l: [-3.9, 1.8, -3.6], fov: 46, roll: 2 }, { t: 3.2, p: [-2.2, 2.3, 1.6], l: [-3.8, 1.8, -3.5], fov: 44, roll: -1 }], lt), sun: v3(-3, 0, -3), shadowR: 8 };
+    const tT = -1, turn = ease(clamp((t - tT) / 0.35));
+    place(man, -2.9, -3.0, lerp(-2.18, 0.25, turn), { expr: t > tT ? 'shocked' : 'worried', blink: blink(t, 1), armL: [-0.4, 0.5], armR: [-1.35 - 0.2 * Math.sin(t * 6), 0.35], look: [0.3, -0.2] }); cup.visible = true;
+    return { cam: L.camAt([{ t: 0, p: [-2.0, 2.4, 2.4], l: [-3.5, 1.8, -3.6], fov: 46, roll: 2 }, { t: 3.2, p: [-2.2, 2.3, 1.6], l: [-3.4, 1.8, -3.5], fov: 44, roll: -1 }], lt), sun: v3(-3, 0, -3), shadowR: 8 };
   });
 
   // S1 alone: eats alone at the low table, empty cushions, side-eyes the room — WHO?

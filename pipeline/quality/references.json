@@ -24,18 +24,16 @@
   "avg": 3.83
  },
  "petty-court": {
-  "id": "ep02",
+  "id": "ep06",
   "scores": {
-   "hook": 3,
-   "pacing": 3,
-   "captions": 3,
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
    "sound": 4,
    "payoff": 4,
    "originality": 4
   },
-  "avg": 3.5,
-  "legacy_baseline": true,
-  "must_fix": "New episodes must beat this: hook text inside frame at t=0, <=20s (cut to ~5 beats), keep crowd + witness surprise. Open directly on the crime/verdict moment (ep1 stayed-to-watch was only 24%)."
+  "avg": 4.0
  },
  "ai-explained": {
   "id": "ai01",
