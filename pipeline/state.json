@@ -139,6 +139,27 @@
    "ep": "text02",
    "file": "media/text-story/text02.mp4",
    "title": "My Brother Traded My PS5 for... This"
+  },
+  {
+   "id": "visual-loops/vl01_ocean",
+   "when": "2026-12-06T03:00",
+   "uuid": "595140140985633052",
+   "network": "youtube",
+   "file": "media/visual-loops/vl01_ocean.mp4"
+  },
+  {
+   "id": "visual-loops/vl02_galaxy",
+   "when": "2026-12-07T03:00",
+   "uuid": "8367707756596906434",
+   "network": "youtube",
+   "file": "media/visual-loops/vl02_galaxy.mp4"
+  },
+  {
+   "id": "visual-loops/vl03_aurora",
+   "when": "2026-12-08T03:00",
+   "uuid": "-8408542256066640319",
+   "network": "youtube",
+   "file": "media/visual-loops/vl03_aurora.mp4"
   }
  ],
  "strategy": {
@@ -523,6 +544,33 @@
    "status": "scheduled",
    "id": "text05",
    "metricool_id": 457400158
+  },
+  {
+   "slot": "2026-12-06 03:00",
+   "cat": "visual",
+   "format": "visual-loops (space-wave particle loop)",
+   "style": "code-generated particles + bloom",
+   "status": "scheduled",
+   "video": "visual-loops/vl01_ocean",
+   "metricool_uuid": "595140140985633052"
+  },
+  {
+   "slot": "2026-12-07 03:00",
+   "cat": "visual",
+   "format": "visual-loops (space-wave particle loop)",
+   "style": "code-generated particles + bloom",
+   "status": "scheduled",
+   "video": "visual-loops/vl02_galaxy",
+   "metricool_uuid": "8367707756596906434"
+  },
+  {
+   "slot": "2026-12-08 03:00",
+   "cat": "visual",
+   "format": "visual-loops (space-wave particle loop)",
+   "style": "code-generated particles + bloom",
+   "status": "scheduled",
+   "video": "visual-loops/vl03_aurora",
+   "metricool_uuid": "-8408542256066640319"
   }
  ],
  "published": [
