@@ -366,5 +366,53 @@
   "passed": true,
   "note": "space-wave particle loop (aurora), seamless 18s, original synth audio",
   "at": "2026-11-30T19:39+00:00"
+ },
+ {
+  "id": "ep07",
+  "series": "petty-court",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "Toaster case. Frame-0 grievance hook 'BURNED MY TOAST. AGAIN.' (<8 words), toaster lowered so the hook text clears it. Ends 'Next case tomorrow.' series line. 19.3s after 1.1x.",
+  "at": "2026-12-08T08:58+00:00"
+ },
+ {
+  "id": "meat20",
+  "series": "actually-happened",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "Kentucky meat shower 1876. Frame 0: MEAT RAIN stamp + chunks falling + shocked woman. Ends with series line. 14.6s.",
+  "at": "2026-12-08T09:00+00:00"
+ },
+ {
+  "id": "text06",
+  "series": "text-story",
+  "scores": {
+   "hook": 4,
+   "pacing": 4,
+   "captions": 4,
+   "sound": 4,
+   "payoff": 4,
+   "originality": 4
+  },
+  "avg": 4.0,
+  "passed": true,
+  "note": "Cat orders 40 cans of tuna via smart speaker; concrete-image hook; meow SFX payoff (new kit sfx). 13.1s.",
+  "at": "2026-12-08T09:00+00:00"
  }
 ]

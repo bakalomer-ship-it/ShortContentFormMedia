@@ -78,6 +78,7 @@ def sfx(name, sr=None):
     if name in ('seagull', 'squawk', 'gull'): return cat(call(1900, 1300, .28), gap(.05), call(2000, 1250, .22), gap(.05), call(2100, 1200, .3))
     if name in ('sneeze', 'achoo'): return cat(call(300, 500, .25, (1, 2), .12), (rs.normal(0, 1, int(.35 * sr)) * np.exp(-np.arange(int(.35 * sr)) / sr * 9) * .4).astype(np.float32))
     if name in ('bark', 'woof'): return cat(call(500, 350, .14, (1, 2, 3, 4), .35), gap(.08), call(520, 330, .16, (1, 2, 3, 4), .35))
+    if name in ('meow', 'cat'): return cat(call(520, 820, .18, (1, 2, 3), .28), call(820, 430, .38, (1, 2, 3), .28))
     if name in ('honk', 'horn'): return call(420, 400, .5, (1, 2, 3, 4, 5), .25)
     if name in ('ding', 'bell'): return tone(1320, 1.0, .3, 4) + tone(2640, 1.0, .1, 6)
     raise KeyError(name)

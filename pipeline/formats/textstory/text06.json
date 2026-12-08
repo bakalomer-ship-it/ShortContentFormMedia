@@ -1,0 +1,30 @@
+{
+ "id": "text06",
+ "contact": "Mom",
+ "avatar": "👩",
+ "them_voice": "af_bella",
+ "me_voice": "am_echo",
+ "speed": 1.22,
+ "gap": 0.06,
+ "end_hold": 1.6,
+ "skills": ["viral-reverse-engineering","short-form-video-script","hook-writer","youtube-shorts","ai-voiceover","ai-music-and-sound"],
+ "drafts": [
+  "Mom texts a photo of 40 cans of tuna on the porch; the cat ordered them on the smart speaker (chosen: absurd concrete image in message 1, escalation, meow payoff)",
+  "Mom accidentally joins the family group chat as 'Unknown' (weak image)",
+  "Cat keeps sending texts from Mom's phone (seen before in seagull ep)"
+ ],
+ "hook_options": ["40 CANS OF TUNA JUST ARRIVED (chosen)", "THE CAT ORDERED GROCERIES", "WHO ORDERED ALL THIS TUNA"],
+ "theme": {"bg": [18, 30, 26], "head": [28, 46, 40], "them": [56, 78, 70], "me": [52, 150, 110], "text": [250, 250, 250], "sub": [160, 185, 175]},
+ "msgs": [
+  {"who": "them", "t": "why did 40 cans of tuna just show up", "vo": "Why did forty cans of tuna just show up?"},
+  {"who": "me", "t": "i didn't order that", "vo": "I didn't order that."},
+  {"who": "them", "t": "app says voice order. 3am", "vo": "App says voice order. Three A M."},
+  {"who": "me", "t": "we were all asleep??", "vo": "We were all asleep?"},
+  {"who": "them", "t": "the cat sleeps on the speaker", "vo": "The cat sleeps on the speaker."},
+  {"who": "me", "t": "MOM CATS CAN'T TALK", "vo": "Mom, cats can't talk!"},
+  {"who": "them", "t": "it just ordered 40 more", "vo": "It just ordered forty more."},
+  {"who": "them", "t": "", "emoji": "🐱", "sfx": "meow"}
+ ],
+ "end": {"text": "Would you cancel it?", "emoji": "👇"},
+ "hook": "40 CANS OF TUNA JUST ARRIVED"
+}

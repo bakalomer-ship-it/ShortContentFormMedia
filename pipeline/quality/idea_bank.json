@@ -190,5 +190,29 @@
   "hook": "Northern lights made of code.",
   "opening": "green-violet aurora curtains waving",
   "at": "2026-11-30"
+ },
+ {
+  "id": "meat20",
+  "series": "actually-happened",
+  "topic": "Kentucky meat shower 1876",
+  "hook": "It rained meat in Kentucky in 1876.",
+  "opening": "meat chunks falling on a farm, MEAT RAIN stamp",
+  "at": "2026-12-08"
+ },
+ {
+  "id": "ep07",
+  "series": "petty-court",
+  "topic": "toaster burned toast",
+  "hook": "Burned my toast. Again.",
+  "opening": "smug toaster under grievance banner",
+  "at": "2026-12-08"
+ },
+ {
+  "id": "text06",
+  "series": "text-story",
+  "topic": "cat orders tuna via smart speaker",
+  "hook": "40 cans of tuna just arrived",
+  "opening": "Mom text about 40 cans of tuna",
+  "at": "2026-12-08"
  }
 ]

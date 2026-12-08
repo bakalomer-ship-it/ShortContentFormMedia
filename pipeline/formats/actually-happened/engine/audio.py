@@ -117,7 +117,20 @@ def slide(d=0.6):  # sliding wooden door
     tt = t_(d); return bp(noise(d), 200, 1400) * np.sin(np.pi * tt / d) * (0.8 + 0.2 * np.sin(2 * np.pi * 40 * tt)) * 0.45
 def shower(d=1.4):  # running water
     tt = t_(d); return bp(noise(d), 1500, 7000) * np.minimum(1, tt / 0.1) * np.minimum(1, (d - tt) / 0.3) * 0.28
+def splat():  # wet meat slap: low thud + squelchy band noise
+    d = 0.28; tt = t_(d); return np.tanh((np.sin(2 * np.pi * 90 * tt * (1 - tt)) * 1.2 + bp(noise(d), 300, 2500) * 1.4) * np.exp(-tt * 22)) * 0.8
+def splats(n=5, d=1.4):
+    out = np.zeros(int(d * SR)); r = np.random.default_rng(11)
+    for k in range(n): x = splat() * r.uniform(0.5, 1.0); i = int(r.uniform(0, d - 0.3) * SR); out[i:i + len(x)] += x
+    return out
+def caw():  # vulture screech/hiss: harsh falling buzz
+    d = 0.6; tt = t_(d); f = np.linspace(900, 500, len(tt)); x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + bp(noise(d), 1200, 4000)
+    return bp(x, 400, 3500) * env(len(tt), 0.02, 0.2) * 0.45
+def retch():  # cartoon gag/throw-up: gurgling low buzz with rising-falling pitch
+    d = 0.7; tt = t_(d); f = 120 + 90 * np.sin(np.pi * tt / d); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + 0.6 * np.sin(2 * np.pi * 23 * tt)) + bp(noise(d), 200, 900) * 0.8
+    return np.tanh(x * 1.5) * env(len(tt), 0.03, 0.15) * 0.45
 BANK = {
+    'splat': splat, 'splats': splats, 'caw': caw, 'retch': retch,
     'ping': ping, 'shutter': shutter, 'slide': slide, 'shower': shower,
     'ahooga': ahooga, 'crowd': crowd, 'snore': snore, 'pistol': pistol,
     'pwhistle': pwhistle, 'chuff': chuff,

@@ -1,0 +1,59 @@
+{
+ "lines": [
+  "It rained meat in Kentucky in 1876.",
+  "A woman was making soap when red chunks fell from a clear sky.",
+  "Some pieces were four inches wide.",
+  "Two men tasted it. One said mutton. One said venison.",
+  "The leading theory? A flock of vultures threw up overhead.",
+  "Tomorrow: another thing that actually happened."
+ ],
+ "beats": {
+  "hook": 0,
+  "soap": 1,
+  "size": 2,
+  "taste": 3,
+  "vultures": 4,
+  "end": 5
+ },
+ "gap": 0.12,
+ "voice": "am_michael",
+ "speed": 1.35,
+ "episode": "ep/meat.js",
+ "skills": [
+  "viral-reverse-engineering",
+  "short-form-video-script",
+  "hook-writer",
+  "youtube-shorts",
+  "ai-voiceover",
+  "ai-music-and-sound",
+  "anthropic-skills:3d-engineering-animation-guide"
+ ],
+ "mechanism": "Dec 7 Studio pull: winners name a concrete absurd image at frame 0 (a dancing city, an army losing to birds). Here: raw meat raining on a farm, on screen and spoken in the first second. Escalation with specifics (size, two men tasting), deadpan gross-out payoff (vulture vomit), series follow line. New world: 1876 Kentucky farm, soap kettle, vultures.",
+ "drafts": [
+  "It rained meat in Kentucky in 1876. (chosen: names the absurd image in 4 words, true)",
+  "Raw meat fell from a clear Kentucky sky. (good, but no year stamp anchor)",
+  "A woman was making soap when meat started falling. (rejected: image arrives at word 7)",
+  "Two men ate meat that fell from the sky. (rejected: spoils the taste beat)"
+ ],
+ "hook_on_screen": "MEAT RAIN stamp + 1876 stamp, red chunks already falling on the farm at frame 0",
+ "facts": [
+  "On March 3, 1876, near Olympia Springs in Bath County, Kentucky, pieces of red meat fell from a clear sky for a few minutes (Scientific American, March 1876; Wikipedia 'Kentucky meat shower').",
+  "Mrs. Crouch was making soap outside her house when it fell (Scientific American; Mental Floss).",
+  "Most pieces were about 2 inches square; some were 3-4 inches (Scientific American; Atlas Obscura).",
+  "Two men tasted it and thought it was mutton or venison (Scientific American; Wikipedia).",
+  "Dr. L. D. Kastenbine proposed it was disgorged by a flock of vultures; this is the most widely accepted explanation (Louisville Medical News 1876 via Wikipedia; Skeptoid)."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Kentucky_meat_shower",
+  "https://www.scientificamerican.com/article/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/",
+  "https://www.mentalfloss.com/article/71617/kentucky-meat-shower-1876",
+  "https://www.atlasobscura.com/articles/kentucky-meat-shower",
+  "https://skeptoid.com/episodes/4569"
+ ],
+ "music": {
+  "bpm": 112,
+  "transpose": -3,
+  "mus_gain": 0.28,
+  "sfx_gain": 0.3
+ }
+}
