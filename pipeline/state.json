@@ -14,15 +14,16 @@
  "slots_note": "2/day (Omer, 2026-11-28). 23:00 = 4 PM US Eastern (after school), 03:00 = 8 PM Eastern / 5 PM Pacific. The 03:00 slot belongs to the previous Israel day's batch.",
  "series": {
   "petty-court": {
-   "next_episode": 7,
-   "running_gag": "Sock spotted in the couch (ep6). Continue the sock saga.",
+   "next_episode": 8,
+   "running_gag": "Sock still in the couch (ep7 custody card). Continue the sock saga.",
    "cases_done": [
     "sock (ep1)",
     "phone charger (ep2)",
     "wi-fi router (ep3)",
     "alarm clock (ep4)",
     "fridge/pizza (ep5)",
-    "tv remote (ep6)"
+    "tv remote (ep6)",
+    "toaster (ep7)"
    ],
    "note": "Existing eps are 27-32s; new Petty Court eps should be cut to <=20s (fewer beats).",
    "hook_fix": "Open directly on the crime or verdict moment (e.g. the sock alone in the dryer / gavel slam 'GUILTY?'), not the case card. ep1 kept only 24% of viewers."
@@ -571,6 +572,27 @@
    "status": "scheduled",
    "video": "visual-loops/vl03_aurora",
    "metricool_uuid": "-8408542256066640319"
+  },
+  {
+   "slot": "2026-12-09 23:00",
+   "format": "actually-happened ep8 (Kentucky meat shower)",
+   "status": "scheduled",
+   "id": "meat20",
+   "metricool_id": 459016980
+  },
+  {
+   "slot": "2026-12-10 03:00",
+   "format": "petty-court ep07 (toaster)",
+   "status": "scheduled",
+   "id": "ep07",
+   "metricool_id": 459017005
+  },
+  {
+   "slot": "2026-12-10 07:00",
+   "format": "text-message story ep6 (cat orders tuna)",
+   "status": "scheduled",
+   "id": "text06",
+   "metricool_id": 459017027
   }
  ],
  "published": [
